@@ -1,0 +1,74 @@
+name: Build Xtel APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      NDK_VERSION: 26.1.10909125
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip project
+        run: |
+          test -f Xtel-project.zip
+          unzip -o Xtel-project.zip -x ".github/*"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Check secrets
+        run: |
+          test -n "$TG_API_ID" || (echo "Add TG_API_ID secret" && exit 1)
+          test -n "$TG_API_HASH" || (echo "Add TG_API_HASH secret" && exit 1)
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y make git zlib1g-dev libssl-dev gperf php-cli cmake g++ perl
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Build TDLib
+        run: |
+          git clone --depth 1 https://github.com/tdlib/td.git /tmp/td
+          cd /tmp/td/example/android
+          mkdir -p third-party
+          ./build-openssl.sh "$ANDROID_SDK_ROOT" "$NDK_VERSION" third-party/openssl arm64-v8a armeabi-v7a || \
+            ./build-openssl.sh "$ANDROID_SDK_ROOT" "$NDK_VERSION" third-party/openssl
+          ./build-tdlib.sh "$ANDROID_SDK_ROOT" "$NDK_VERSION" third-party/openssl c++_static Java
+
+      - name: Copy TDLib into the app
+        run: |
+          set -e
+          cd /tmp/td/example/android
+          JAVA_DST="$GITHUB_WORKSPACE/app/src/main/java/org/drinkless/tdlib"
+          mkdir -p "$JAVA_DST"
+          cp "$(find . -name TdApi.java | head -n1)" "$JAVA_DST/"
+          CLIENT="$(find /tmp/td -name Client.java -path '*drinkless*' | head -n1)"
+          cp "$CLIENT" "$JAVA_DST/"
+          for abi in arm64-v8a armeabi-v7a; do
+            SO="$(find . -path "*$abi*" -name libtdjni.so | head -n1)"
+            test -n "$SO"
+            mkdir -p "$GITHUB_WORKSPACE/app/src/main/jniLibs/$abi"
+            cp "$SO" "$GITHUB_WORKSPACE/app/src/main/jniLibs/$abi/"
+          done
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Build APK
+        run: gradle :app:assembleRelease --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Xtel-apk
+          path: app/build/outputs/apk/release/*.apk
