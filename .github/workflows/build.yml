@@ -2,11 +2,14 @@ name: Build Xtel APK
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - Xtel-project.zip
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       TG_API_ID: ${{ secrets.TG_API_ID }}
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
@@ -29,6 +32,13 @@ jobs:
           test -n "$TG_API_ID" || (echo "Add TG_API_ID secret" && exit 1)
           test -n "$TG_API_HASH" || (echo "Add TG_API_HASH secret" && exit 1)
 
+      - name: Restore TDLib cache
+        id: tdcache
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/tdlib-out
+          key: tdlib-ndk26-v1
+
       - name: Install build tools
         run: |
           sudo apt-get update
@@ -37,26 +47,36 @@ jobs:
           "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build TDLib
+        if: steps.tdcache.outputs.cache-hit != 'true'
         run: |
           set -e
-          rm -rf /tmp/td /tmp/openssl-install
+          rm -rf /tmp/td /tmp/openssl-install /tmp/tdlib-out
           git clone --depth 1 https://github.com/tdlib/td.git /tmp/td
           cd /tmp/td/example/android
           rm -rf third-party
           ./build-openssl.sh "$ANDROID_SDK_ROOT" "$NDK_VERSION" /tmp/openssl-install
           ./build-tdlib.sh "$ANDROID_SDK_ROOT" "$NDK_VERSION" /tmp/openssl-install "" ""
-          ls -R tdlib | head -n 80
+          mkdir -p /tmp/tdlib-out
+          cp -r tdlib/libs tdlib/java /tmp/tdlib-out/
+          ls -R /tmp/tdlib-out | head -n 60
+
+      - name: Save TDLib cache
+        if: steps.tdcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/tdlib-out
+          key: tdlib-ndk26-v1
 
       - name: Copy TDLib into the app
         run: |
           set -e
-          cd /tmp/td/example/android
+          cd /tmp/tdlib-out
           JAVA_DST="$GITHUB_WORKSPACE/app/src/main/java/org/drinkless/tdlib"
           mkdir -p "$JAVA_DST"
-          cp "$(find tdlib -name TdApi.java | head -n1)" "$JAVA_DST/"
-          cp "$(find tdlib -name Client.java | head -n1)" "$JAVA_DST/"
+          cp "$(find . -name TdApi.java | head -n1)" "$JAVA_DST/"
+          cp "$(find . -name Client.java | head -n1)" "$JAVA_DST/"
           for abi in arm64-v8a armeabi-v7a; do
-            SO="$(find tdlib/libs -path "*$abi*" -name libtdjni.so | head -n1)"
+            SO="$(find libs -path "*$abi*" -name libtdjni.so | head -n1)"
             test -n "$SO"
             mkdir -p "$GITHUB_WORKSPACE/app/src/main/jniLibs/$abi"
             cp "$SO" "$GITHUB_WORKSPACE/app/src/main/jniLibs/$abi/"
