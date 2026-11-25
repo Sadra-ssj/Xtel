@@ -6,7 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       TG_API_ID: ${{ secrets.TG_API_ID }}
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
@@ -38,12 +38,14 @@ jobs:
 
       - name: Build TDLib
         run: |
+          set -e
+          rm -rf /tmp/td /tmp/openssl-install
           git clone --depth 1 https://github.com/tdlib/td.git /tmp/td
           cd /tmp/td/example/android
-          mkdir -p third-party
-          ./build-openssl.sh "$ANDROID_SDK_ROOT" "$NDK_VERSION" third-party/openssl arm64-v8a armeabi-v7a || \
-            ./build-openssl.sh "$ANDROID_SDK_ROOT" "$NDK_VERSION" third-party/openssl
-          ./build-tdlib.sh "$ANDROID_SDK_ROOT" "$NDK_VERSION" third-party/openssl c++_static Java
+          rm -rf third-party
+          ./build-openssl.sh "$ANDROID_SDK_ROOT" "$NDK_VERSION" /tmp/openssl-install
+          ./build-tdlib.sh "$ANDROID_SDK_ROOT" "$NDK_VERSION" /tmp/openssl-install "" ""
+          ls -R tdlib | head -n 80
 
       - name: Copy TDLib into the app
         run: |
@@ -51,11 +53,10 @@ jobs:
           cd /tmp/td/example/android
           JAVA_DST="$GITHUB_WORKSPACE/app/src/main/java/org/drinkless/tdlib"
           mkdir -p "$JAVA_DST"
-          cp "$(find . -name TdApi.java | head -n1)" "$JAVA_DST/"
-          CLIENT="$(find /tmp/td -name Client.java -path '*drinkless*' | head -n1)"
-          cp "$CLIENT" "$JAVA_DST/"
+          cp "$(find tdlib -name TdApi.java | head -n1)" "$JAVA_DST/"
+          cp "$(find tdlib -name Client.java | head -n1)" "$JAVA_DST/"
           for abi in arm64-v8a armeabi-v7a; do
-            SO="$(find . -path "*$abi*" -name libtdjni.so | head -n1)"
+            SO="$(find tdlib/libs -path "*$abi*" -name libtdjni.so | head -n1)"
             test -n "$SO"
             mkdir -p "$GITHUB_WORKSPACE/app/src/main/jniLibs/$abi"
             cp "$SO" "$GITHUB_WORKSPACE/app/src/main/jniLibs/$abi/"
