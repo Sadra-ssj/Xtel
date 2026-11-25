@@ -1,0 +1,20 @@
+name: Export TDLib API
+
+on:
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        id: c
+        with:
+          path: /tmp/tdlib-out
+          key: tdlib-ndk26-v1
+      - name: Check cache
+        run: test "${{ steps.c.outputs.cache-hit }}" = "true"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tdapi-java
+          path: /tmp/tdlib-out/java
