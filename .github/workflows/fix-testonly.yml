@@ -1,0 +1,142 @@
+name: Fix testOnly APK and publish it
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      XTEL_KEYSTORE_B64: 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
+    steps:
+      - name: Download the APK from the latest successful base build
+        run: |
+          RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow base-test.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')"
+          test -n "$RUN_ID"
+          echo "RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" -n Xtel-base-apk -D in
+          ls -lh in
+
+      - name: Write the patch script
+        run: |
+          cat > unset_testonly.py <<'PYEOF'
+          #!/usr/bin/env python3
+          """Set android:testOnly to false inside a binary AndroidManifest.xml of an APK.
+          usage: unset_testonly.py in.apk out.apk   (prints what it found; exit 3 if no testOnly attribute)"""
+          import struct, sys, zipfile
+
+          def find_string_index(b, wanted):
+              off = 8
+              t, hs, sz = struct.unpack_from('<HHI', b, off)
+              assert t == 1, "string pool not found"
+              scount, stcount, flags, sstart, ststart = struct.unpack_from('<IIIII', b, off + 8)
+              utf8 = bool(flags & 0x100)
+
+              def rl8(p):
+                  l = b[p]
+                  if l & 0x80:
+                      return ((l & 0x7F) << 8) | b[p + 1], p + 2
+                  return l, p + 1
+
+              for i in range(scount):
+                  so = struct.unpack_from('<I', b, off + hs + 4 * i)[0]
+                  p = off + sstart + so
+                  if utf8:
+                      _, p = rl8(p)
+                      bl, p = rl8(p)
+                      s = bytes(b[p:p + bl]).decode('utf-8', 'replace')
+                  else:
+                      l = struct.unpack_from('<H', b, p)[0]
+                      p += 2
+                      if l & 0x8000:
+                          l = ((l & 0x7FFF) << 16) | struct.unpack_from('<H', b, p)[0]
+                          p += 2
+                      s = bytes(b[p:p + 2 * l]).decode('utf-16le', 'replace')
+                  if s == wanted:
+                      return i, off + sz
+              return None, off + sz
+
+          def patch(manifest):
+              b = bytearray(manifest)
+              idx, pos = find_string_index(b, 'testOnly')
+              if idx is None:
+                  return bytes(b), 0, 0
+              found = changed = 0
+              while pos + 8 <= len(b):
+                  t, hs, sz = struct.unpack_from('<HHI', b, pos)
+                  if sz < 8:
+                      break
+                  if t == 0x0102:  # start element
+                      body = pos + 16
+                      ns, name, astart, asize, acount = struct.unpack_from('<IIHHH', b, body)
+                      ab = body + astart
+                      for k in range(acount):
+                          a = ab + k * asize
+                          ans, aname, raw, vsize, res0, dtype, data = struct.unpack_from('<IIIHBBI', b, a)
+                          if aname == idx and dtype == 0x12:
+                              found += 1
+                              if data != 0:
+                                  struct.pack_into('<I', b, a + 16, 0)
+                                  changed += 1
+                  pos += sz
+              return bytes(b), found, changed
+
+          def main(src, dst):
+              zin = zipfile.ZipFile(src)
+              zout = zipfile.ZipFile(dst, 'w')
+              found = changed = 0
+              for info in zin.infolist():
+                  data = zin.read(info.filename)
+                  if info.filename == 'AndroidManifest.xml':
+                      data, found, changed = patch(data)
+                  ni = zipfile.ZipInfo(info.filename, info.date_time)
+                  ni.compress_type = info.compress_type
+                  ni.external_attr = info.external_attr
+                  zout.writestr(ni, data)
+              zout.close()
+              print(f"testOnly attributes found: {found}, switched to false: {changed}")
+              sys.exit(0 if found else 3)
+
+          if __name__ == '__main__':
+              main(sys.argv[1], sys.argv[2])
+          PYEOF
+
+      - name: Check, fix, sign and verify
+        run: |
+          set -e
+          BT="$(ls -d $ANDROID_SDK_ROOT/build-tools/* | sort -V | tail -n1)"
+          SRC=in/xtel-1.apk
+          echo "=== BEFORE: manifest flags"
+          "$BT/aapt2" dump xmltree --file AndroidManifest.xml "$SRC" | grep -iE "testOnly|debuggable|package=|minSdk" || true
+          set +e
+          python3 unset_testonly.py "$SRC" patched.apk
+          RC=$?
+          set -e
+          echo "patch script exit code: $RC"
+          if [ "$RC" != "0" ]; then cp "$SRC" patched.apk; fi
+          "$BT/zipalign" -f -p 4 patched.apk aligned.apk
+          echo "$XTEL_KEYSTORE_B64" | base64 -d > xtel.jks
+          "$BT/apksigner" sign --ks xtel.jks --ks-pass pass:xtelxtel --key-pass pass:xtelxtel --ks-key-alias xtel --out "Xtel-base-$RUN_ID.apk" aligned.apk
+          "$BT/apksigner" verify --verbose "Xtel-base-$RUN_ID.apk" | head -n 8
+          echo "=== AFTER: manifest flags"
+          "$BT/aapt2" dump xmltree --file AndroidManifest.xml "Xtel-base-$RUN_ID.apk" | grep -iE "testOnly|debuggable|package=" || true
+          if "$BT/aapt2" dump xmltree --file AndroidManifest.xml "Xtel-base-$RUN_ID.apk" | grep -i "testOnly" | grep -qi "true"; then
+            echo "testOnly is still true"; exit 1
+          fi
+          ls -lh "Xtel-base-$RUN_ID.apk"
+
+      - name: Publish as a release (direct APK download)
+        run: |
+          SIZE="$(du -h "Xtel-base-$RUN_ID.apk" | cut -f1)"
+          SUM="$(sha256sum "Xtel-base-$RUN_ID.apk" | cut -d' ' -f1)"
+          gh release create "fixed-$RUN_ID" "Xtel-base-$RUN_ID.apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Xtel base build $RUN_ID (installable)" \
+            --notes "Size: $SIZE | SHA-256: $SUM | Package: com.xtel.app.beta"
+          echo "https://github.com/$GITHUB_REPOSITORY/releases/tag/fixed-$RUN_ID"
