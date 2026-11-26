@@ -70,19 +70,31 @@ jobs:
         working-directory: src
         env:
           GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx5g -Dorg.gradle.daemon=false
-        run: ./gradlew --no-daemon ":$MODULE:$TASK" -Pandroid.injected.build.abi=arm64-v8a --stacktrace
+        run: ./gradlew --no-daemon --build-cache ":$MODULE:$TASK" -Pandroid.injected.build.abi=arm64-v8a --stacktrace
 
       - name: Collect APKs
+        if: always()
         run: |
-          mkdir -p out
-          find src -name "*.apk" -not -path "*/intermediates/*" -exec ls -lh {} \;
-          find src -name "*.apk" -not -path "*/intermediates/*" -exec cp {} out/ \;
-          if [ -z "$(ls -A out)" ]; then
-            echo "No APK found. Build outputs:"
-            find src -type d -path "*build/outputs*" | head -n 40
-            exit 1
-          fi
+          mkdir -p out diag
+          # What the build produced, kept for diagnosis even when no APK is found
+          find src/TMessagesProj_App/build -maxdepth 6 -not -path "*/tmp/*" 2>/dev/null | head -n 400 > diag/tree.txt || true
+          find src -name "*.apk" > diag/apks.txt || true
+          cat diag/apks.txt
+          n=0
+          while read -r f; do
+            n=$((n+1))
+            cp "$f" "out/xtel-$n.apk"
+            echo "copied $f -> out/xtel-$n.apk"
+          done < diag/apks.txt
           ls -lh out
+          test "$n" -gt 0 || (echo "No APK found, see the diag artifact"; exit 1)
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Xtel-base-diag
+          path: diag/
+          if-no-files-found: ignore
 
       - uses: actions/upload-artifact@v4
         with:
