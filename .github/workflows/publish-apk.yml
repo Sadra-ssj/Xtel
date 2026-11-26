@@ -1,0 +1,37 @@
+name: Publish APK as a direct download
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download the APK from the latest successful base build
+        run: |
+          RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow base-test.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')"
+          test -n "$RUN_ID"
+          echo "RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" -n Xtel-base-apk -D in
+          ls -lh in
+          test "$(ls in/*.apk | wc -l)" -ge 1
+
+      - name: Create a release with the APK attached (no zip)
+        run: |
+          cp in/xtel-1.apk "Xtel-base-$RUN_ID.apk"
+          SIZE="$(du -h "Xtel-base-$RUN_ID.apk" | cut -f1)"
+          SUM="$(sha256sum "Xtel-base-$RUN_ID.apk" | cut -d' ' -f1)"
+          gh release create "base-$RUN_ID" "Xtel-base-$RUN_ID.apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Xtel base build $RUN_ID" \
+            --notes "Size: $SIZE
+          SHA-256: $SUM
+          Package: com.xtel.app.beta"
+          echo "Release: https://github.com/$GITHUB_REPOSITORY/releases/tag/base-$RUN_ID"
