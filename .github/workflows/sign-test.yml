@@ -48,6 +48,23 @@ jobs:
           done
           ls -lh signed
 
+      - name: Short report
+        run: |
+          BT="$(ls -d $ANDROID_SDK_ROOT/build-tools/* | sort -V | tail -n1)"
+          {
+            echo '### APK report'
+            echo '```'
+            for f in in/*.apk; do
+              echo "file: $f  size: $(du -h "$f" | cut -f1)"
+              "$BT/aapt2" dump badging "$f" 2>/dev/null | grep -E "^package|^sdkVersion|^targetSdkVersion|^native-code|^application-label:" || echo "(no badging info)"
+              if "$BT/zipalign" -c 4 "$f" >/dev/null 2>&1; then echo "alignment: OK"; else echo "alignment: NOT aligned"; fi
+              echo "native libs inside:"
+              unzip -l "$f" | grep -oE "lib/[a-z0-9_-]+/" | sort | uniq -c
+            done
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-artifact@v4
         with:
           name: Xtel-signed-apk
