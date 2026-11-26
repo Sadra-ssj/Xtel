@@ -47,8 +47,6 @@ jobs:
           grep -qF "\"${TG_API_HASH}\"" "$F"
 
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          build-root-directory: src
 
       - name: Pick the debug build task
         working-directory: src
@@ -74,10 +72,19 @@ jobs:
           GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx5g -Dorg.gradle.daemon=false
         run: ./gradlew --no-daemon ":$MODULE:$TASK" -Pandroid.injected.build.abi=arm64-v8a --stacktrace
 
-      - name: List APKs
-        run: find src -name "*.apk" -print -exec ls -lh {} \;
+      - name: Collect APKs
+        run: |
+          mkdir -p out
+          find src -name "*.apk" -not -path "*/intermediates/*" -exec ls -lh {} \;
+          find src -name "*.apk" -not -path "*/intermediates/*" -exec cp {} out/ \;
+          if [ -z "$(ls -A out)" ]; then
+            echo "No APK found. Build outputs:"
+            find src -type d -path "*build/outputs*" | head -n 40
+            exit 1
+          fi
+          ls -lh out
 
       - uses: actions/upload-artifact@v4
         with:
           name: Xtel-base-apk
-          path: src/**/build/outputs/apk/**/*.apk
+          path: out/*.apk
