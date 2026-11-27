@@ -2,18 +2,34 @@ name: Xtel release build
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/xtel-release.yml
+
+concurrency:
+  group: xtel-release-build
+  cancel-in-progress: true
 
 permissions:
   contents: write
 
 jobs:
   build:
+    name: Release ${{ matrix.abi }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, armeabi-v7a]
     env:
       TG_API_ID: ${{ secrets.TG_API_ID }}
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
       NDK_VERSION: 27.2.12479018
+      # The commit of main that still carries the working Xtel keystore inside
+      # base-test.yml. Git history is immutable, so this ref always resolves.
+      KEY_SOURCE_REF: a971899d45cb4347f13e558286b5d1b5eea217a5
     steps:
       - uses: actions/checkout@v4
 
@@ -27,6 +43,39 @@ jobs:
           test -f patch/apply_patches.py
           test -f patch/files/special_elite.ttf
 
+      - name: Fetch and check the fixed Xtel signing key (before the long build)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh api "repos/$GITHUB_REPOSITORY/contents/.github/workflows/base-test.yml?ref=$KEY_SOURCE_REF" \
+            --jq .content | base64 -d \
+            | grep -oE 'XTEL_KEYSTORE_B64: [A-Za-z0-9+/=]+' | head -n1 | awk '{print $2}' > xtel.b64
+          test -s xtel.b64 || { echo "Could not extract the Xtel keystore from git history"; exit 1; }
+          base64 -d xtel.b64 > xtel.jks
+          rm -f xtel.b64
+          keytool -list -keystore xtel.jks -storepass xtelxtel > keylist.txt
+          cat keylist.txt
+          grep -q xtel keylist.txt || { echo "xtel alias not found in the keystore"; exit 1; }
+
+      - name: Free disk space and add swap (R8 needs memory headroom)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          for d in "$ANDROID_SDK_ROOT"/ndk/*; do
+            [ "$d" = "$ANDROID_SDK_ROOT/ndk/$NDK_VERSION" ] || sudo rm -rf "$d"
+          done 2>/dev/null || true
+          sudo docker image prune -af >/dev/null 2>&1 || true
+          if sudo fallocate -l 8G /swapfile && sudo chmod 600 /swapfile \
+             && sudo mkswap /swapfile >/dev/null && sudo swapon /swapfile; then
+            echo '8G swap added'
+          else
+            echo 'WARN: could not add swap - continuing without it'
+          fi
+          echo '--- runner resources'
+          nproc
+          free -h
+          df -h /
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -39,6 +88,21 @@ jobs:
 
       - name: Apply Xtel patches (fails at once if anything does not match)
         run: python3 patch/apply_patches.py src patch/files
+
+      - name: Make sure the app is com.xtel.app (checks everything before the long build)
+        working-directory: src
+        run: |
+          set -e
+          grep -qE '^APP_PACKAGE[[:space:]]*=' gradle.properties
+          sed -i -E 's/^APP_PACKAGE[[:space:]]*=.*/APP_PACKAGE=com.xtel.app/' gradle.properties
+          grep -q '^APP_PACKAGE=com.xtel.app$' gradle.properties
+          GS="$(find . -name google-services.json -not -path '*/build/*')"
+          test -n "$GS"
+          for f in $GS; do
+            sed -i 's/org\.telegram\.messenger/com.xtel.app/g' "$f"
+            grep -q '"package_name": *"com.xtel.app' "$f"
+          done
+          echo "APP_PACKAGE: $(grep '^APP_PACKAGE' gradle.properties)"
 
       - name: Put our API ID and hash into BuildVars.java
         run: |
@@ -57,42 +121,91 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build release APK
+      - name: Build release APK (${{ matrix.abi }} only)
         working-directory: src
-        env:
-          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx5g -Dorg.gradle.daemon=false
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --build-cache :TMessagesProj_App:assembleAfatRelease --stacktrace
+          # Upstream gradle.properties uses -Xmx8g for R8 (full mode); never lower it.
+          ./gradlew --no-daemon --build-cache \
+            ":TMessagesProj_App:assembleAfatRelease" \
+            "-Pandroid.injected.build.abi=${{ matrix.abi }}" \
+            "-Dorg.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=1g" \
+            "-Pkotlin.daemon.jvmargs=-Xmx3g" \
+            --stacktrace
 
       - name: Collect APK
         run: |
           mkdir -p out
           find src/TMessagesProj_App/build/outputs -name "*.apk" | tee apks.txt
           test "$(wc -l < apks.txt)" -eq 1 || (echo "Expected exactly one APK"; exit 1)
-          cp "$(cat apks.txt)" out/Xtel-unsigned.apk
+          cp "$(cat apks.txt)" "out/Xtel-${{ matrix.abi }}-unsigned.apk"
           ls -lh out
 
       - name: Sign with the fixed Xtel key and verify
-        env:
-          XTEL_KEYSTORE_B64: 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
         run: |
           set -e
           BT="$(ls -d $ANDROID_SDK_ROOT/build-tools/* | sort -V | tail -n1)"
           mkdir -p signed
-          echo "$XTEL_KEYSTORE_B64" | base64 -d > xtel.jks
-          "$BT/zipalign" -f -p 4 out/Xtel-unsigned.apk aligned.apk
-          "$BT/apksigner" sign --ks xtel.jks --ks-pass pass:xtelxtel --key-pass pass:xtelxtel --ks-key-alias xtel --out signed/Xtel.apk aligned.apk
-          "$BT/apksigner" verify signed/Xtel.apk
-          "$BT/aapt2" dump badging signed/Xtel.apk | grep -E "^package|application-label:" | tee badging.txt
+          test -f xtel.jks
+          "$BT/zipalign" -f -p 4 "out/Xtel-${{ matrix.abi }}-unsigned.apk" aligned.apk
+          "$BT/apksigner" sign --ks xtel.jks --ks-pass pass:xtelxtel --key-pass pass:xtelxtel --ks-key-alias xtel --out "signed/Xtel-${{ matrix.abi }}.apk" aligned.apk
+          "$BT/apksigner" verify "signed/Xtel-${{ matrix.abi }}.apk"
+          "$BT/aapt2" dump badging "signed/Xtel-${{ matrix.abi }}.apk" | grep -E "^package|application-label:" | tee badging.txt
           grep -q "name='com.xtel.app'" badging.txt
-          if "$BT/aapt2" dump xmltree --file AndroidManifest.xml signed/Xtel.apk | grep -qi testOnly; then echo "testOnly present - refusing"; exit 1; fi
+          if "$BT/aapt2" dump xmltree --file AndroidManifest.xml "signed/Xtel-${{ matrix.abi }}.apk" | grep -qi testOnly; then echo "testOnly present - refusing"; exit 1; fi
           ls -lh signed
 
-      - name: Publish to Releases
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          echo '--- memory and disk at failure time'
+          free -h || true
+          df -h / || true
+          echo '--- kernel log tail (OOM kills appear here)'
+          sudo dmesg 2>/dev/null | tail -n 50 || true
+          echo '--- JVM crash logs, if any'
+          find src -maxdepth 2 -name 'hs_err*' -exec sh -c 'echo "--- $1"; head -n 20 "$1"' _ {} \; 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Xtel-release-diag-${{ matrix.abi }}
+          path: |
+            apks.txt
+            badging.txt
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Xtel-release-apk-${{ matrix.abi }}
+          path: signed/Xtel-${{ matrix.abi }}.apk
+
+  publish:
+    name: Publish to Releases
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: Xtel-release-apk-*
+          merge-multiple: true
+          path: apks
+
+      - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          ls -lh apks || true
+          test "$(ls apks/*.apk 2>/dev/null | wc -l)" -ge 1 || (echo "No APKs were produced - check the build job logs above"; exit 1)
           TAG="xtel-${{ github.run_number }}"
-          gh release create "$TAG" signed/Xtel.apk --title "Xtel $TAG" \
-            --notes "Distributor: Sadra-ssj. Fork of the official Telegram for Android (GPL). Download Xtel.apk below."
+          cat > notes.md <<'EOF'
+          Distributor: Sadra-ssj. Fork of the official Telegram for Android (GPL). Release build (optimized, R8), signed with the fixed Xtel key.
+
+          - Xtel-arm64-v8a.apk - for modern 64-bit phones (most devices)
+          - Xtel-armeabi-v7a.apk - for older 32-bit phones
+          EOF
+          gh release create "$TAG" apks/*.apk --repo "$GITHUB_REPOSITORY" \
+            --title "Xtel $TAG" --notes-file notes.md
