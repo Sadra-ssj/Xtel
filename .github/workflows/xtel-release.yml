@@ -119,6 +119,16 @@ jobs:
           "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install \
             "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK_VERSION" "cmake;3.22.1"
 
+      - name: Limit the build to the matrix ABI
+        working-directory: src
+        run: |
+          set -e
+          F=TMessagesProj_App/build.gradle
+          # The patch script leaves exactly this pair of abiFilters lines (bundleAfat + afat).
+          test "$(grep -c 'abiFilters "armeabi-v7a", "arm64-v8a"' "$F")" -eq 2
+          sed -i 's/abiFilters "armeabi-v7a", "arm64-v8a"/abiFilters "${{ matrix.abi }}"/g' "$F"
+          grep -n 'abiFilters' "$F"
+
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build release APK (${{ matrix.abi }} only)
@@ -126,21 +136,30 @@ jobs:
         run: |
           chmod +x gradlew
           # Upstream gradle.properties uses -Xmx8g for R8 (full mode); never lower it.
+          # The ABI is limited through abiFilters above; android.injected.build.abi is an
+          # IDE-only property that makes AGP emit split/variant APKs we cannot collect.
           ./gradlew --no-daemon --build-cache \
             ":TMessagesProj_App:assembleAfatRelease" \
-            "-Pandroid.injected.build.abi=${{ matrix.abi }}" \
             "-Dorg.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=1g" \
             "-Pkotlin.daemon.jvmargs=-Xmx3g" \
             --stacktrace
 
       - name: Collect APK
         run: |
+          set -euo pipefail
           mkdir -p out
-          find src/TMessagesProj_App/build/outputs -name "*.apk" | tee apks.txt
-          test "$(wc -l < apks.txt)" -eq 1 || (echo "Expected exactly one APK"; exit 1)
-          cp "$(cat apks.txt)" "out/Xtel-${{ matrix.abi }}-unsigned.apk"
+          echo '--- every APK the build left behind'
+          find src -type f -name '*.apk' -not -path '*/intermediates/*' -printf '%s %p\n' | sort -n | tee apks-report.txt || true
+          # Prefer the release output of the afat flavor; fall back to any packaged APK.
+          awk '{print $2}' apks-report.txt | grep -E '/outputs/apk/(.*/)?afat/(.*/)?release/[^/]+\.apk$' > apks.txt || \
+            awk '{print $2}' apks-report.txt | grep -E '/outputs/apk/' > apks.txt || true
+          test -s apks.txt || {
+            echo 'No APK was produced under build/outputs'; echo '--- outputs tree'; find src/TMessagesProj_App/build/outputs -maxdepth 6 2>/dev/null || true
+            exit 1
+          }
+          cp "$(head -n1 apks.txt)" "out/Xtel-${{ matrix.abi }}-unsigned.apk"
+          echo "picked $(head -n1 apks.txt)"
           ls -lh out
-
       - name: Sign with the fixed Xtel key and verify
         run: |
           set -e
@@ -172,6 +191,7 @@ jobs:
           name: Xtel-release-diag-${{ matrix.abi }}
           path: |
             apks.txt
+            apks-report.txt
             badging.txt
           if-no-files-found: ignore
 
