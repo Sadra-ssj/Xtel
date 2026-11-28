@@ -1,4 +1,5 @@
 name: Xtel release build
+# build marker: stage 1 - rocket icon, welcome splash, pink login accent
 
 on:
   workflow_dispatch:
