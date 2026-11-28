@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 2b - search icon only, proxy qr, colourful settings icons
+# build marker: stage 2c - forward folder sheet
 
 on:
   workflow_dispatch:
