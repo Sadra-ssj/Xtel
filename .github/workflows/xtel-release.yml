@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 1b - friendlier cartoon rocket icon
+# build marker: stage 1c - paper plane icon like a send glyph
 
 on:
   workflow_dispatch:
