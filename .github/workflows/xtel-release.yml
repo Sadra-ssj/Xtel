@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 2a - pink login, proxy qr scan, gold bronze purple settings icons
+# build marker: stage 2b - search icon only, proxy qr, colourful settings icons
 
 on:
   workflow_dispatch:
