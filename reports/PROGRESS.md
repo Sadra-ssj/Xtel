@@ -35,12 +35,14 @@
 | [stage-08](stage-08-topbar-status-and-welcome-qr.md) | 2026-11-29 | `18489ec` | نام Xtel ثابت + گلیف وضعیت؛ QR پروکسی روی اسپلش | ۲، ۱۲ |
 | [stage-09](stage-09-settings-selectall-icon.md) | 2026-11-29 | `50b5911` | Xtel Settings page، Select All، default icon alias | ۳ (جزئی)، ۷، ۱۷، ۱۸ |
 | [stage-10](stage-10-state-freeze.md) | 2026-11-29 | `394f985` | ذخیرهٔ دائمی ۱۸ مورد در `docs/`، قفل صف کار، ثبت علت واقعی بیلد | — |
-| [stage-11](stage-11-search-strip-fix.md) | 2026-11-29 | کامیت جاری | ثبت ایرادهای کاربر (D1–D6) + تعمیر D1: آزادسازی ارتفاع کادر سرچ | ۱۳ |
+| [stage-11](stage-11-search-strip-fix.md) | 2026-11-29 | `1bd7a56` | ثبت ایرادهای کاربر (D1–D6) + تعمیر D1: آزادسازی ارتفاع کادر سرچ | ۱۳ |
+| [stage-12](stage-12-scroll-math-topbar-pink.md) | 2026-11-29 | کامیت جاری | تکمیل ریاضی اسکرول (D1)، صورتی‌سازی کل جدول رنگ (R2/D2)، گلیف وضعیت رنگی متحرک + سپر، دکمهٔ منو در چپ، هدر پروفایل (D5/D7) | ۲، ۱۲، ۱۳، ۱۷ |
 
 ## وضعیت فعلی (آخرین به‌روزرسانی: 2026-11-29)
 
-- ۷ مورد ✅، ۱ مورد ⛔، ۶ مورد 🟡، ۴ مورد ❌ — جزئیات در `CHECKLIST.md`.
+- ۶ مورد ✅، ۱ مورد ⛔، ۷ مورد 🟡، ۴ مورد ❌ — جزئیات در `CHECKLIST.md`.
 - مرحلهٔ بعد پیشنهادی: `reports/BACKLOG.md` → B5 (تمام‌عرض)، B8 (فولدرها/Sort)، B9 (Grid/Ghost)، B10 (منوی Plus).
+- stage-12: R1 و R2 کامل شدند (ریاضی اسکرول تمام؛ آبی باقی‌ماندهٔ جدول رنگ با `Theme.xtelPinkifyBlueAccents` صورتی می‌شود) و ایرادهای نوار بالا (گلیف سفید/بی‌حرکت، نبود سپر، دکمهٔ منو در راست، نبود عکس پروفایل در کشو) برطرف شد.
 - بیلد: `Xtel-patch.zip` همگام با `patch_files/`؛ پچ روی کلون تازهٔ `DrKLO/Telegram` (master `5fc363d`) تا `ALL PATCHES APPLIED` می‌رود. کامپایل اندروید در این محیط انجام نمی‌شود (SDK/NDK نیست).
 - **بیلد stage-09 روی Actions سالم ساخته شد** (۲ job از ۲، ۲h04m54s، ۴ artifact)؛ تنها job `Publish to Releases` به‌خاطر محدودیت پرداخت/سقف هزینهٔ GitHub اجرا نشد. جزئیات: [reports/build-error-triage.md](build-error-triage.md).
 - متن کامل `Xtel_Requirements.pdf` در `docs/Xtel_Requirements.txt` ذخیره شد (دائمی، داخل مخزن)؛ جزئیات موارد ۴، ۵، ۶، ۸، ۹ در `BACKLOG.md` تأیید شد.

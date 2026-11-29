@@ -17,8 +17,10 @@ import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
+import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
+import org.telegram.messenger.UserObject;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.CallLogActivity;
@@ -97,7 +99,8 @@ public class XtelSideMenu extends FrameLayout {
         final Bundle profileArgs = new Bundle();
         profileArgs.putLong("user_id", UserConfig.getInstance(account).getClientUserId());
 
-        addRow(R.drawable.xtel_folder_user, R.string.MyProfile, () -> new ProfileActivity(profileArgs));
+        addProfileHeader(profileArgs);
+        addDivider();
         addRow(R.drawable.xtel_folder_group, R.string.NewGroup, () -> new GroupCreateActivity(new Bundle()));
         addRow(R.drawable.xtel_folder_channel, R.string.NewChannel, () -> new ChannelCreateActivity(new Bundle()));
         addDivider();
@@ -107,6 +110,54 @@ public class XtelSideMenu extends FrameLayout {
         addRow(R.drawable.xtel_menu_call, R.string.Calls, () -> new CallLogActivity());
         addRow(R.drawable.xtel_menu_settings, R.string.XtelSettings, () -> new XtelSettingsActivity());
         addRow(R.drawable.xtel_menu_settings, R.string.Settings, () -> new SettingsActivity());
+    }
+
+    /** Profile photo, name and phone at the very top of the sheet, the way Plus shows the account. */
+    private void addProfileHeader(Bundle profileArgs) {
+        final Context context = getContext();
+        final org.telegram.tgnet.TLRPC.User self = UserConfig.getInstance(account).getCurrentUser();
+        final FrameLayout header = new FrameLayout(context);
+        header.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector)));
+
+        final AvatarDrawable avatarDrawable = new AvatarDrawable();
+        final BackupImageView avatar = new BackupImageView(context);
+        avatar.setRoundRadius(AndroidUtilities.dp(28));
+        avatar.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+        if (self != null) {
+            avatarDrawable.setInfo(account, self);
+            avatar.setForUserOrChat(self, avatarDrawable);
+        }
+        header.addView(avatar, LayoutHelper.createFrame(56, 56, Gravity.LEFT | Gravity.CENTER_VERTICAL, 20, 0, 0, 0));
+
+        final TextView name = new TextView(context);
+        name.setText(self != null ? UserObject.getUserName(self) : "Xtel");
+        name.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 17);
+        name.setTextColor(textColor);
+        name.setTypeface(AndroidUtilities.bold());
+        name.setSingleLine(true);
+        name.setGravity(Gravity.LEFT);
+        header.addView(name, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 88, 18, 20, 0));
+
+        String subtitle = "";
+        if (self != null) {
+            if (!android.text.TextUtils.isEmpty(self.username)) {
+                subtitle = "@" + self.username;
+            } else if (!android.text.TextUtils.isEmpty(self.phone)) {
+                subtitle = PhoneFormat.getInstance().format("+" + self.phone);
+            }
+        }
+        final TextView status = new TextView(context);
+        status.setText(subtitle);
+        status.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
+        status.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
+        status.setSingleLine(true);
+        status.setGravity(Gravity.LEFT);
+        header.addView(status, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 88, 41, 20, 0));
+
+        header.setOnClickListener(v -> close(new ProfileActivity(profileArgs)));
+        header.setAlpha(0f);
+        header.setTranslationX(-AndroidUtilities.dp(16));
+        rows.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, AndroidUtilities.dp(84)));
     }
 
     private void addRow(int iconRes, int textRes, FragmentFactory factory) {

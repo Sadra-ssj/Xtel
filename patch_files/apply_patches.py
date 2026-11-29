@@ -431,7 +431,12 @@ print("ok  XtelSideMenu.java added")
 replace_exact(DIALOGS,
               "        searchItem = menu.addItem(0, R.drawable.outline_header_search).setIsSearchField(true, false);",
               "        searchItem = menu.addItem(0, R.drawable.outline_header_search).setIsSearchField(true, false);\n"
-              "        final ActionBarMenuItem xtelMenuItem = menu.addItem(100, R.drawable.xtel_menu);\n"
+              "        final android.widget.ImageView xtelMenuItem = new android.widget.ImageView(context);\n"
+              "        xtelMenuItem.setImageResource(R.drawable.xtel_menu);\n"
+              "        xtelMenuItem.setScaleType(android.widget.ImageView.ScaleType.CENTER);\n"
+              "        xtelMenuItem.setColorFilter(Theme.getColor(Theme.key_actionBarDefaultIcon), android.graphics.PorterDuff.Mode.SRC_IN);\n"
+              "        xtelMenuItem.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_actionBarDefaultSelector), 2));\n"
+              "        actionBar.addView(xtelMenuItem, org.telegram.ui.Components.LayoutHelper.createFrame(48, 48, (android.view.Gravity.LEFT | android.view.Gravity.CENTER_VERTICAL), 2f, 0f, 0f, 0f));\n"
               "        xtelMenuItem.setContentDescription(\"Xtel\");\n"
               "        xtelMenuItem.setOnClickListener(v -> {\n"
               "            if (getParentActivity() == null) {\n"
@@ -503,13 +508,9 @@ replace_exact(ACTIONBAR,
               "        if (xtelStatusOverlay) {\n"
               "            textToSet = lastTitle;\n"
               "            if (titleId == R.string.ConnectingToProxyWithDots) {\n"
-              "                rightDrawableToSet = androidx.core.content.ContextCompat.getDrawable(getContext(), R.drawable.outline_shield_plain_24);\n"
-              "                if (rightDrawableToSet != null) {\n"
-              "                    rightDrawableToSet = rightDrawableToSet.mutate();\n"
-              "                    rightDrawableToSet.setColorFilter(new android.graphics.PorterDuffColorFilter(getThemedColor(Theme.key_actionBarDefaultSubtitle), android.graphics.PorterDuff.Mode.SRC_IN));\n"
-              "                }\n"
+              "                rightDrawableToSet = org.telegram.ui.Components.XtelStatusDrawable.proxyShield();\n"
               "            } else {\n"
-              "                rightDrawableToSet = androidx.core.content.ContextCompat.getDrawable(getContext(), R.drawable.loading_animation);\n"
+              "                rightDrawableToSet = org.telegram.ui.Components.XtelStatusDrawable.spinner();\n"
               "            }\n"
               "        } else if (title != null) {\n"
               "            textToSet = LocaleController.getString(title, titleId);\n"
@@ -610,6 +611,112 @@ replace_exact(DIALOGS,
               "                    childTop += dp(SEARCH_FIELD_HEIGHT);",
               "                    childTop += getSearchFieldHeightDp();")
 print("ok  R1: freed search-box height everywhere (no empty strip, first row under the bar)")
+
+# 27. R1 follow-up / defect D1: the last places in the scroll math still used the constant 48dp strip even
+# though the search field is closed. They now read the live search animation, so translateListHeight,
+# scrollAdditionalOffset, canScrollDy, maxScrollYOffset, the action bar full height and the blur/tab offsets all
+# agree with the bar and no dead space is left above the first chat row.
+replace_exact(DIALOGS,
+              "    private int getMaxScrollYOffset() {\n"
+              "        final int searchPart = fragmentSearchField != null && fragmentSearchField.getVisibility() == View.VISIBLE ? dp(SEARCH_FIELD_HEIGHT) : 0;\n"
+              "        if (hasStories) {\n"
+              "            return dp(DialogStoriesCell.HEIGHT_IN_DP) + searchPart;\n"
+              "        } else {\n"
+              "            return searchPart;\n"
+              "        }\n"
+              "    }",
+              "    private int getMaxScrollYOffset() {\n"
+              "        if (hasStories) {\n"
+              "            return dp(DialogStoriesCell.HEIGHT_IN_DP) + getSearchFieldHeightDp();\n"
+              "        } else {\n"
+              "            return getSearchFieldHeightDp();\n"
+              "        }\n"
+              "    }")
+replace_exact(DIALOGS,
+              "            h += dp(SEARCH_FIELD_HEIGHT) * (1f - progressToActionMode) * (1f - searchAnimationProgress) * (1f - rightSlidingProgress);",
+              "            h += getSearchFieldHeightDp() * (1f - progressToActionMode) * (1f - searchAnimationProgress) * (1f - rightSlidingProgress);")
+replace_exact(DIALOGS,
+              "                                int canScrollDy = -(view.getTop() - pTop) + viewsH;\n"
+              "                                if (!rightSlidingDialogContainer.hasFragment() && !(actionBar != null && actionBar.isActionModeShowed())) {\n"
+              "                                    canScrollDy -= dp(SEARCH_FIELD_HEIGHT);\n"
+              "                                }",
+              "                                int canScrollDy = -(view.getTop() - pTop) + viewsH;\n"
+              "                                if (!rightSlidingDialogContainer.hasFragment() && !(actionBar != null && actionBar.isActionModeShowed())) {\n"
+              "                                    canScrollDy -= getSearchFieldHeightDp();\n"
+              "                                }")
+replace_exact(DIALOGS,
+              "                                    canScrollDy += dp(SEARCH_FIELD_HEIGHT);",
+              "                                    canScrollDy += getSearchFieldHeightDp();")
+replace_exact(DIALOGS,
+              "                            if (!(filterTabsView != null && filterTabsView.getVisibility() == View.VISIBLE && animatorFilterTabsVisible.getValue())) {\n"
+              "                                maxScrollYOffset = dp(SEARCH_FIELD_HEIGHT);\n"
+              "                            }",
+              "                            if (!(filterTabsView != null && filterTabsView.getVisibility() == View.VISIBLE && animatorFilterTabsVisible.getValue())) {\n"
+              "                                maxScrollYOffset = getSearchFieldHeightDp();\n"
+              "                            }")
+replace_exact(DIALOGS,
+              "        translateListHeight = Math.max(0, dp((hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + SEARCH_FIELD_HEIGHT) + scrollYOffset);",
+              "        translateListHeight = Math.max(0, dp(hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + getSearchFieldHeightDp() + scrollYOffset);",
+              count=2)
+replace_exact(DIALOGS,
+              "                scrollAdditionalOffset = -(dp((hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + SEARCH_FIELD_HEIGHT) - finalTranslateListHeight);",
+              "                scrollAdditionalOffset = -(dp(hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + getSearchFieldHeightDp() - finalTranslateListHeight);")
+replace_exact(DIALOGS,
+              "                    scrollAdditionalOffset = dp((hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + SEARCH_FIELD_HEIGHT) - finalTranslateListHeight;",
+              "                    scrollAdditionalOffset = dp(hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + getSearchFieldHeightDp() - finalTranslateListHeight;")
+replace_exact(DIALOGS,
+              "                    (dp(SEARCH_FIELD_HEIGHT))\n",
+              "                    getSearchFieldHeightDp()\n")
+replace_exact(DIALOGS,
+              "                + dp(DialogsActivity.SEARCH_FIELD_HEIGHT)\n",
+              "                + getSearchFieldHeightDp()\n")
+print("ok  R1-done: scroll math follows the real search height (translateListHeight, scrollAdditionalOffset, canScrollDy, maxScrollYOffset)")
+
+# 28. R2 / defect D2: after the accent colors are computed, any colour that is still a blue/cyan accent in
+# the active table (day or night theme, and therefore every dialog and permission popup that uses a theme key)
+# is replaced by the same shade in the Xtel pink hue. Saturation and brightness are kept, so light blues become
+# light pinks and dark blues dark pinks instead of everything turning one flat colour.
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java",
+              "        applyCalculatedArticleCodeColors(currentColorsNoAccent, colors, currentTheme.isDark());\n"
+              "        shouldDrawGradientIcons = gradientIcons;\n"
+              "        currentColors = colors;",
+              "        applyCalculatedArticleCodeColors(currentColorsNoAccent, colors, currentTheme.isDark());\n"
+              "        xtelPinkifyBlueAccents(colors);\n"
+              "        shouldDrawGradientIcons = gradientIcons;\n"
+              "        currentColors = colors;")
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java",
+              "    public static boolean hasHue(int color) {",
+              "    /** @return the same shade with the blue/cyan hue replaced by the Xtel pink, or the colour unchanged. */\n"
+              "    public static int xtelPinkifyColor(int color) {\n"
+              "        final int alpha = color >>> 24;\n"
+              "        if (alpha < 0x18) {\n"
+              "            return color;\n"
+              "        }\n"
+              "        final float[] hsv = getTempHsv(5);\n"
+              "        Color.colorToHSV(color, hsv);\n"
+              "        if (hsv[1] < 0.25f || hsv[2] < 0.18f || hsv[0] < 175f || hsv[0] > 275f) {\n"
+              "            return color;\n"
+              "        }\n"
+              "        hsv[0] = 338f;\n"
+              "        return Color.HSVToColor(alpha, hsv);\n"
+              "    }\n\n"
+              "    /** Xtel: no blue accent survives in the active theme table. */\n"
+              "    private static void xtelPinkifyBlueAccents(SparseIntArray colors) {\n"
+              "        for (int i = 0; i < colors.size(); i++) {\n"
+              "            final int color = colors.valueAt(i);\n"
+              "            final int pink = xtelPinkifyColor(color);\n"
+              "            if (pink != color) {\n"
+              "                colors.setValueAt(i, pink);\n"
+              "            }\n"
+              "        }\n"
+              "    }\n\n"
+              "    public static boolean hasHue(int color) {")
+print("ok  R2: every leftover blue accent in the active theme table becomes the brand pink")
+
+# 29. the status glyph drawable used by item 12
+shutil.copy(os.path.join(FILES, "XtelStatusDrawable.java"),
+            path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelStatusDrawable.java"))
+print("ok  XtelStatusDrawable.java added")
 
 print("ok  B3: XtelSettingsActivity + Settings row + side menu")
 print("ok  B4: Select All action")

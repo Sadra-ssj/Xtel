@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 4 - free the search-box strip above the chat list (defect D1)
+# build marker: stage 5 - finish the scroll math, pinkify every theme accent, animated Xtel status glyph and left menu button
 
 on:
   workflow_dispatch:
