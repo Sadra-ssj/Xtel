@@ -3,15 +3,10 @@
 هر آیتم از `CHECKLIST.md` می‌آید و به همان شماره ارجاع می‌دهد. ترتیب = ترتیب پیشنهادی اجرا (سریع و کم‌ریسک اول).
 وضعیت هر آیتم را بعد از انجام، هم اینجا و هم در `CHECKLIST.md` عوض کن.
 
-## B1 — مورد ۱۲: نام «Xtel» ثابت + نماد وضعیت
-- **کاری که باید بشود:** وقتی `Updating` یا `Connecting to Proxy` است، تیتر عوض نشود؛ به‌جایش نشانگر کنار وردمارک بیاید (نقطه‌های چرخان / سپر).
-- **محل:** `DialogsActivity.updateActionBar()` و جاهایی که `actionBar.setTitle(getString(R.string.Updating))` یا `R.string.ConnectingToProxy` صدا زده می‌شود؛ `ActionBar` برای گذاشتن ویو کنار تیتر.
-- **ریسک:** کم. فقط متن وضعیت است، منطق اتصال دست نمی‌خورد.
+## انجام‌شده در stage-08
 
-## B2 — مورد ۲: اسکن QR پروکسی روی صفحهٔ خوش‌آمد
-- **کاری که باید بشود:** روی `XtelWelcomeView` زیر وردمارک یک دکمهٔ کوچک «Scan QR» اضافه شود که همان `CameraScanActivity` را باز کند و لینک `t.me/proxy` / `tg://proxy` را به `AndroidUtilities.handleProxyIntent` بدهد.
-- **محل:** `XtelWelcomeView.java` + استفاده از همان منطق `scanProxyQr()` که در `ProxyListActivity` نوشته شد (استخراج به یک کلاس کوچک مشترک، مثلاً `XtelProxyQr`).
-- **ریسک:** کم.
+- B1 (مورد ۱۲) ✅ — نام Xtel ثابت + گلیف وضعیت.
+- B2 (مورد ۲) ✅ — QR پروکسی روی صفحهٔ خوش‌آمد.
 
 ## B3 — مورد ۱۷: صفحهٔ Xtel Settings + سمت منو
 - **کاری که باید بشود:** `XtelSettingsActivity` (BaseFragment + ScrollView + `HeaderCell`/`TextSettingsCell`/`TextCheckCell`/`TextInfoPrivacyCell`)، اتصال ردیف `Settings` در `XtelSideMenu` و افزودن ردیف «Xtel Settings» در `SettingsActivity`.

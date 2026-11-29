@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 2e - folder glyph tabs, server draft cleanup, side menu, floating selection bar, larger plane icon
+# build marker: stage 3a - fixed Xtel top-bar name with status glyphs, proxy QR on welcome screen
 
 on:
   workflow_dispatch:

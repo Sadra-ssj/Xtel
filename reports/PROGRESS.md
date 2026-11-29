@@ -32,9 +32,10 @@
 | [stage-05](stage-05-forward-sheet.md) | 2026-11-28 | `58fb45f` | شیت انتخاب فولدر پیش از فوروارد | ۱۴ |
 | [stage-06](stage-06-folder-glyphs-draft-menu-bar.md) | 2026-11-29 | `0df3031` | آیکون تب فولدرها، draft سرور، منوی کناری، نوار شناور، آیکون بزرگ‌تر | ۱۵، ۱۶، ۱۷، ۱۸، ۱ |
 | [stage-07](stage-07-checklist-and-report-system.md) | 2026-11-29 | `2b35059` + کامیت جاری | چک‌لیست واقعی ۱۸ موردی از PDF + سامانهٔ گزارش | — |
+| [stage-08](stage-08-topbar-status-and-welcome-qr.md) | 2026-11-29 | کامیت جاری | نام Xtel ثابت + گلیف وضعیت؛ QR پروکسی روی اسپلش | ۲، ۱۲ |
 
 ## وضعیت فعلی (آخرین به‌روزرسانی: stage-07)
 
-- ۵ مورد ✅، ۱ مورد ⛔، ۸ مورد 🟡، ۴ مورد ❌ — جزئیات در `CHECKLIST.md`.
-- مرحلهٔ بعد پیشنهادی: `reports/BACKLOG.md` → B1 (مورد ۱۲) و B2 (مورد ۲) که کم‌ریسک‌ترین‌اند.
+- ۷ مورد ✅، ۱ مورد ⛔، ۶ مورد 🟡، ۴ مورد ❌ — جزئیات در `CHECKLIST.md`.
+- مرحلهٔ بعد پیشنهادی: `reports/BACKLOG.md` → B3 (Xtel Settings) و B4 (اکشن نوار Select).
 - بیلد: `Xtel-patch.zip` همگام با `patch_files/`؛ پچ روی کلون `DrKLO/Telegram@21f7d10` تا `ALL PATCHES APPLIED` می‌رود. کامپایل اندروید در این محیط انجام نمی‌شود (SDK/NDK نیست).

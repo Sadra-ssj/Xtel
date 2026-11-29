@@ -487,4 +487,37 @@ replace_exact(CHAT,
               "        }\n"
               "        final ActionBarMenu actionMode = actionBar.createActionMode();")
 
+# 20. keep the Xtel name in the top bar during status overlays: show a glyph (rotating dots
+#     for Updating/Connecting/Waiting, a shield for Connecting to Proxy) instead of replacing the
+#     title text with "Updating"/"Connecting to Proxy"
+ACTIONBAR = "TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java"
+replace_exact(ACTIONBAR,
+              "        CharSequence textToSet = title != null ? LocaleController.getString(title, titleId) : lastTitle;\n"
+              "        Drawable rightDrawableToSet = title != null ? null : lastRightDrawable;\n"
+              "        boolean ellipsize = false;\n"
+              "        if (title != null) {\n",
+              "        boolean xtelStatusOverlay = title != null && (titleId == R.string.Updating || titleId == R.string.Connecting || titleId == R.string.WaitingForNetwork || titleId == R.string.ConnectingToProxyWithDots);\n"
+              "        CharSequence textToSet;\n"
+              "        Drawable rightDrawableToSet;\n"
+              "        boolean ellipsize = false;\n"
+              "        if (xtelStatusOverlay) {\n"
+              "            textToSet = lastTitle;\n"
+              "            if (titleId == R.string.ConnectingToProxyWithDots) {\n"
+              "                rightDrawableToSet = androidx.core.content.ContextCompat.getDrawable(getContext(), R.drawable.outline_shield_plain_24);\n"
+              "                if (rightDrawableToSet != null) {\n"
+              "                    rightDrawableToSet = rightDrawableToSet.mutate();\n"
+              "                    rightDrawableToSet.setColorFilter(new android.graphics.PorterDuffColorFilter(getThemedColor(Theme.key_actionBarDefaultSubtitle), android.graphics.PorterDuff.Mode.SRC_IN));\n"
+              "                }\n"
+              "            } else {\n"
+              "                rightDrawableToSet = androidx.core.content.ContextCompat.getDrawable(getContext(), R.drawable.loading_animation);\n"
+              "            }\n"
+              "        } else if (title != null) {\n"
+              "            textToSet = LocaleController.getString(title, titleId);\n"
+              "            rightDrawableToSet = null;\n"
+              "        } else {\n"
+              "            textToSet = lastTitle;\n"
+              "            rightDrawableToSet = lastRightDrawable;\n"
+              "        }\n"
+              "        if (title != null && !xtelStatusOverlay) {\n")
+print("ok  item 12: Xtel name stays in top bar during status overlays")
 print("ALL PATCHES APPLIED")
