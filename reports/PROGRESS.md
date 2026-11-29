@@ -33,7 +33,8 @@
 | [stage-06](stage-06-folder-glyphs-draft-menu-bar.md) | 2026-11-29 | `0df3031` | آیکون تب فولدرها، draft سرور، منوی کناری، نوار شناور، آیکون بزرگ‌تر | ۱۵، ۱۶، ۱۷، ۱۸، ۱ |
 | [stage-07](stage-07-checklist-and-report-system.md) | 2026-11-29 | `2b35059` + کامیت جاری | چک‌لیست واقعی ۱۸ موردی از PDF + سامانهٔ گزارش | — |
 | [stage-08](stage-08-topbar-status-and-welcome-qr.md) | 2026-11-29 | `18489ec` | نام Xtel ثابت + گلیف وضعیت؛ QR پروکسی روی اسپلش | ۲، ۱۲ |
-| [stage-09](stage-09-settings-selectall-icon.md) | 2026-11-29 | کامیت جاری | Xtel Settings page، Select All، default icon alias | ۳ (جزئی)، ۷، ۱۷، ۱۸ |
+| [stage-09](stage-09-settings-selectall-icon.md) | 2026-11-29 | `50b5911` | Xtel Settings page، Select All، default icon alias | ۳ (جزئی)، ۷، ۱۷، ۱۸ |
+| [stage-10](stage-10-state-freeze.md) | 2026-11-29 | کامیت جاری | ذخیرهٔ دائمی ۱۸ مورد در `docs/`، قفل صف کار، ثبت علت واقعی بیلد | — |
 
 ## وضعیت فعلی (آخرین به‌روزرسانی: 2026-11-29)
 
@@ -41,4 +42,5 @@
 - مرحلهٔ بعد پیشنهادی: `reports/BACKLOG.md` → B5 (تمام‌عرض)، B8 (فولدرها/Sort)، B9 (Grid/Ghost)، B10 (منوی Plus).
 - بیلد: `Xtel-patch.zip` همگام با `patch_files/`؛ پچ روی کلون تازهٔ `DrKLO/Telegram` (master `5fc363d`) تا `ALL PATCHES APPLIED` می‌رود. کامپایل اندروید در این محیط انجام نمی‌شود (SDK/NDK نیست).
 - **بیلد stage-09 روی Actions سالم ساخته شد** (۲ job از ۲، ۲h04m54s، ۴ artifact)؛ تنها job `Publish to Releases` به‌خاطر محدودیت پرداخت/سقف هزینهٔ GitHub اجرا نشد. جزئیات: [reports/build-error-triage.md](build-error-triage.md).
-- متن کامل `Xtel_Requirements.pdf` حالا در دسترس است؛ جزئیات موارد ۴، ۵، ۶، ۸، ۹ در `BACKLOG.md` تأیید شد.
+- متن کامل `Xtel_Requirements.pdf` در `docs/Xtel_Requirements.txt` ذخیره شد (دائمی، داخل مخزن)؛ جزئیات موارد ۴، ۵، ۶، ۸، ۹ در `BACKLOG.md` تأیید شد.
+- **صف کار قفل شد:** B5 → B8 → B9 → B10 → B6. هر درخواست تازه = مورد ۱۹ به بعد، بدون دست‌زدن به ۱–۱۸.
