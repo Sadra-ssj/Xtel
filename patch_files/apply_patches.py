@@ -120,15 +120,13 @@ for name in ("icon_background.xml", "icon_background_round.xml"):
         sys.exit(f"PATCH FAILED: unexpected {name}")
     write(p, GRADIENT)
 MONO = """<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="90dp"
-    android:height="90dp"
-    android:viewportWidth="90"
-    android:viewportHeight="90">
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
   <path
-      android:pathData="M28,28 L62,62 M62,28 L28,62"
-      android:strokeColor="#FFFFFF"
-      android:strokeWidth="9"
-      android:strokeLineCap="round" />
+      android:fillColor="#FFFFFF"
+      android:pathData="M22.9,1.3 L1.2,11.6 L10.9,13.6 L16,22.7 Z" />
 </vector>
 """
 p = os.path.join(RES, "drawable", "icon_plane.xml")
@@ -323,5 +321,170 @@ replace_exact(CHAT,
               "                    presentFragment(forwardFragment);\n"
               "                }).show();\n"
               "                break;")
+
+
+# 16. chat folder tabs get their own Xtel glyphs (groups / channels / supergroups / users / owner / favourites / bots)
+shutil.copy(os.path.join(FILES, "XtelFolderIcons.java"),
+            path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelFolderIcons.java"))
+n_folder_icons = 0
+for f in sorted(os.listdir(os.path.join(FILES, "folder_icons"))):
+    if f.endswith(".xml"):
+        shutil.copy(os.path.join(FILES, "folder_icons", f), os.path.join(RES, "drawable", f))
+        n_folder_icons += 1
+if n_folder_icons != 13:
+    sys.exit(f"PATCH FAILED: expected 13 folder icons, copied {n_folder_icons}")
+print("ok  XtelFolderIcons.java + 13 folder/menu icons added")
+
+FILTER_TABS = "TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java"
+replace_exact(FILTER_TABS,
+              "        public boolean isDefault;\n"
+              "        public boolean isLocked;\n"
+              "        public boolean noanimate;",
+              "        public boolean isDefault;\n"
+              "        public boolean isLocked;\n"
+              "        public boolean noanimate;\n"
+              "        public int iconRes;")
+replace_exact(FILTER_TABS,
+              "            int width = titleWidth = (int) Math.ceil(HintView2.measureCorrectly(title, textPaint));",
+              "            int width = titleWidth = (int) Math.ceil(HintView2.measureCorrectly(title, textPaint));\n"
+              "            if (iconRes != 0) {\n"
+              "                width += dp(19);\n"
+              "            }")
+replace_exact(FILTER_TABS,
+              "        private StaticLayout textLayout;\n        private int textOffsetX;",
+              "        private StaticLayout textLayout;\n        private int textOffsetX;\n"
+              "        private Drawable xtelIconDrawable;\n"
+              "        private int xtelIconRes;")
+replace_exact(FILTER_TABS,
+              "            tabWidth = currentTab.titleWidth + ((countWidth != 0 && !animateCounterRemove) ? countWidth + dp(-2 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
+              "            float textX = (getMeasuredWidth() - tabWidth) / 2f;",
+              "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(19) : 0;\n"
+              "            tabWidth = currentTab.titleWidth + xtelIconSpace + ((countWidth != 0 && !animateCounterRemove) ? countWidth + dp(-2 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
+              "            float textX = (getMeasuredWidth() - tabWidth) / 2f + xtelIconSpace;\n"
+              "            if (currentTab.iconRes != 0) {\n"
+              "                if (xtelIconDrawable == null || xtelIconRes != currentTab.iconRes) {\n"
+              "                    xtelIconDrawable = ContextCompat.getDrawable(getContext(), currentTab.iconRes);\n"
+              "                    if (xtelIconDrawable != null) {\n"
+              "                        xtelIconDrawable = xtelIconDrawable.mutate();\n"
+              "                    }\n"
+              "                    xtelIconRes = currentTab.iconRes;\n"
+              "                }\n"
+              "                if (xtelIconDrawable != null) {\n"
+              "                    xtelIconDrawable.setColorFilter(new PorterDuffColorFilter(textPaint.getColor(), PorterDuff.Mode.SRC_IN));\n"
+              "                    final int xtelIconSize = dp(14);\n"
+              "                    final int xtelIconX = (int) (textX - xtelIconSpace + dp(3));\n"
+              "                    final int xtelIconY = (getMeasuredHeight() - xtelIconSize) / 2;\n"
+              "                    xtelIconDrawable.setBounds(xtelIconX, xtelIconY, xtelIconX + xtelIconSize, xtelIconY + xtelIconSize);\n"
+              "                    xtelIconDrawable.draw(canvas);\n"
+              "                }\n"
+              "            }")
+replace_exact(FILTER_TABS,
+              "            int tabWidth = currentTab.titleWidth + (countWidth != 0 ? countWidth + dp(6 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
+              "            int textX = (getMeasuredWidth() - tabWidth) / 2;",
+              "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(19) : 0;\n"
+              "            int tabWidth = currentTab.titleWidth + xtelIconSpace + (countWidth != 0 ? countWidth + dp(6 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
+              "            int textX = (getMeasuredWidth() - tabWidth) / 2 + xtelIconSpace;")
+replace_exact(DIALOGS,
+              "                        filterTabsView.addTab(a, filter.localId, filter.name, filter.entities, filter.title_noanimate, false, filters.get(a).locked);\n"
+              "                    }\n"
+              "                }",
+              "                        filterTabsView.addTab(a, filter.localId, filter.name, filter.entities, filter.title_noanimate, false, filters.get(a).locked);\n"
+              "                    }\n"
+              "                    final FilterTabsView.Tab xtelTab = filterTabsView.getTab(filterTabsView.getTabsCount() - 1);\n"
+              "                    if (xtelTab != null) {\n"
+              "                        xtelTab.iconRes = org.telegram.ui.Components.XtelFolderIcons.iconFor(currentAccount, filters.get(a));\n"
+              "                    }\n"
+              "                }")
+
+# 17. deleting a chat also drops its draft on the server, so an unsent message can never bring the chat back
+replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java",
+              "            if (onlyHistory == 0) {\n"
+              "                getMediaDataController().cleanDraft(did, 0, false);\n"
+              "            }",
+              "            if (onlyHistory == 0) {\n"
+              "                getMediaDataController().cleanDraft(did, 0, false);\n"
+              "                getMediaDataController().clearDraftOnServer(did);\n"
+              "            }")
+replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java",
+              "    public void beginTransaction() {",
+              "    public void clearDraftOnServer(long dialogId) {\n"
+              "        if (DialogObject.isEncryptedDialog(dialogId)) {\n"
+              "            return;\n"
+              "        }\n"
+              "        final TLRPC.InputPeer peer = getMessagesController().getInputPeer(dialogId);\n"
+              "        if (peer == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        TLRPC.TL_messages_saveDraft req = new TLRPC.TL_messages_saveDraft();\n"
+              "        req.peer = peer;\n"
+              "        req.message = \"\";\n"
+              "        req.no_webpage = false;\n"
+              "        getConnectionsManager().sendRequest(req, (response, error) -> {\n"
+              "        });\n"
+              "    }\n\n"
+              "    public void beginTransaction() {")
+
+# 18. Xtel side menu: a rounded sheet from the left, opened by our own three-bar glyph
+shutil.copy(os.path.join(FILES, "XtelSideMenu.java"),
+            path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelSideMenu.java"))
+print("ok  XtelSideMenu.java added")
+replace_exact(DIALOGS,
+              "        searchItem = menu.addItem(0, R.drawable.outline_header_search).setIsSearchField(true, false);",
+              "        searchItem = menu.addItem(0, R.drawable.outline_header_search).setIsSearchField(true, false);\n"
+              "        final ActionBarMenuItem xtelMenuItem = menu.addItem(100, R.drawable.xtel_menu);\n"
+              "        xtelMenuItem.setContentDescription(\"Xtel\");\n"
+              "        xtelMenuItem.setOnClickListener(v -> {\n"
+              "            if (getParentActivity() == null) {\n"
+              "                return;\n"
+              "            }\n"
+              "            final android.view.View xtelRoot = getParentActivity().findViewById(android.R.id.content);\n"
+              "            if (xtelRoot instanceof android.view.ViewGroup) {\n"
+              "                org.telegram.ui.Components.XtelSideMenu.show((android.view.ViewGroup) xtelRoot, currentAccount, fragment -> presentFragment(fragment));\n"
+              "            }\n"
+              "        });\n"
+              "        if (onlySelect) {\n"
+              "            xtelMenuItem.setVisibility(View.GONE);\n"
+              "        }")
+
+# 19. message selection bar floats: a rounded, inset capsule instead of a square full-width strip
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java",
+              "    private ActionBarMenu actionMode;",
+              "    private ActionBarMenu actionMode;\n    private boolean actionModeFloating;")
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java",
+              "    public ActionBarMenu createActionMode(boolean needTop, String tag) {",
+              "    public void setActionModeFloating(boolean floating) {\n"
+              "        actionModeFloating = floating;\n"
+              "    }\n\n"
+              "    public ActionBarMenu createActionMode(boolean needTop, String tag) {")
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java",
+              "        actionMode.setLayoutParams(layoutParams);\n        actionMode.setVisibility(INVISIBLE);",
+              "        actionMode.setLayoutParams(layoutParams);\n"
+              "        if (actionModeFloating) {\n"
+              "            layoutParams.leftMargin = AndroidUtilities.dp(8);\n"
+              "            layoutParams.rightMargin = AndroidUtilities.dp(8);\n"
+              "            actionMode.setLayoutParams(layoutParams);\n"
+              "            actionMode.setClipToOutline(true);\n"
+              "            actionMode.setOutlineProvider(new android.view.ViewOutlineProvider() {\n"
+              "                @Override\n"
+              "                public void getOutline(View view, android.graphics.Outline outline) {\n"
+              "                    outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), AndroidUtilities.dp(18));\n"
+              "                }\n"
+              "            });\n"
+              "        }\n"
+              "        actionMode.setVisibility(INVISIBLE);")
+replace_exact(CHAT,
+              "    private void createActionMode() {\n"
+              "        if (selectedMessagesCountTextView != null || getContext() == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        final ActionBarMenu actionMode = actionBar.createActionMode();",
+              "    private void createActionMode() {\n"
+              "        if (selectedMessagesCountTextView != null || getContext() == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        if (actionBar != null) {\n"
+              "            actionBar.setActionModeFloating(true);\n"
+              "        }\n"
+              "        final ActionBarMenu actionMode = actionBar.createActionMode();")
 
 print("ALL PATCHES APPLIED")
