@@ -8,12 +8,15 @@
 - B1 (مورد ۱۲) ✅ — نام Xtel ثابت + گلیف وضعیت.
 - B2 (مورد ۲) ✅ — QR پروکسی روی صفحهٔ خوش‌آمد.
 
-## B3 — مورد ۱۷: صفحهٔ Xtel Settings + سمت منو
+## B3 — مورد ۱۷: صفحهٔ Xtel Settings + سمت منو ✅ (stage-09)
+- `XtelSettingsActivity` ساخته شد (HeaderCell/TextCheckCell/TextInfoPrivacyCell) و در `SettingsActivity` (id 100) و منوی کناری وصل شد.
+- سمت چپ/راست منو هنوز باز است.
 - **کاری که باید بشود:** `XtelSettingsActivity` (BaseFragment + ScrollView + `HeaderCell`/`TextSettingsCell`/`TextCheckCell`/`TextInfoPrivacyCell`)، اتصال ردیف `Settings` در `XtelSideMenu` و افزودن ردیف «Xtel Settings» در `SettingsActivity`.
 - **همچنین:** تصمیم نهایی دربارهٔ سمت چپ/راست منو (PDF چپ می‌خواهد؛ الان راست است چون با لوگو تداخل داشت) — یا تداخل حل شود و چپ برود، یا دلیل در گزارش ثبت شود.
 - **ریسک:** متوسط (اکتیویتی جدید، ولی مستقل).
 
-## B4 — مورد ۱۸: اکشن‌های کاربردی در نوار Select
+## B4 — مورد ۱۸: اکشن‌های کاربردی در نوار Select ✅ (stage-09)
+- اکشن «Select All» (id 74) با وکتور `xtel_select_all.xml` در هر دو شاخهٔ `createActionMode` اضافه شد و در `onItemClick` پیاده شد.
 - **کاری که باید بشود:** اکشن تازه در `ChatActivity.createActionMode()`؛ پیشنهاد اول: **Select All** (تکرار `addToSelectedMessages` روی همهٔ پیام‌ها) + آیکون وکتور `xtel_select_all.xml` و id جدید `xtel_select_all = 71`، برنچ `} else if (id == xtel_select_all)` پیش از برنچ `copy`.
 - **بعدش (اختیاری):** «Copy as quote»، «Forward without author»، «Save to Saved Messages» اگر در PDF نمونه دیده شده بود.
 - **ریسک:** متوسط (id جدید در `ChatActivity`؛ باید با `onItemClick` و `ActionMode` هم‌خوان باشد).
@@ -28,7 +31,8 @@
 - **محل احتمالی:** `MediaController` (گوش دادن به `FileLoader`), `FileLoadOperation.cancel()` و `FileLoader.cancelLoadFile`, `VideoPlayer`.
 - **ریسک:** متوسط؛ بدون بازتولید، تغییر کورکورانه ریسک دارد.
 
-## B7 — مورد ۳: باگ پاک‌شدن آیکون بعد از تغییر آیکون
+## B7 — مورد ۳: باگ پاک‌شدن آیکون بعد از تغییر آیکون ✅ جزئی (stage-09)
+- alias پیش‌فرض در Manifest صریح شد (icon/roundIcon/label). ردیف‌های Change Icon در این فورک وجود ندارد؛ نیاز به تست روی گوشی.
 - **کاری که باید بشود:** در `AndroidManifest.xml`، `activity-alias`های تغییر آیکون تلگرام (هر alias با `mipmap` و `label` خودش) بررسی شوند؛ اگر آیکون پکیج `com.xtel.app` را ندارند یا به منبع حذف‌شده اشاره می‌کنند، درست شوند. اگر اصلاح مطمئن نبود، ردیف‌های «Change Icon» در تنظیمات حذف/غیرفعال شوند تا کاربر هرگز آیکون خالی نگیرد (آیکون مورد ۱ از قبل ثابت است).
 - **ریسک:** متوسط؛ manifest حساس است.
 

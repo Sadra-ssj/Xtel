@@ -520,4 +520,69 @@ replace_exact(ACTIONBAR,
               "        }\n"
               "        if (title != null && !xtelStatusOverlay) {\n")
 print("ok  item 12: Xtel name stays in top bar during status overlays")
+
+# 21. Xtel settings page: a dedicated BaseFragment for Xtel-specific options (stock settings untouched)
+shutil.copy(os.path.join(FILES, "XtelSettingsActivity.java"),
+            path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "XtelSettingsActivity.java"))
+print("ok  XtelSettingsActivity.java added")
+
+# 22. Xtel Settings row inside stock SettingsActivity (id 100) + handler
+SETTINGS_ACTIVITY = "TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java"
+replace_exact(SETTINGS_ACTIVITY,
+              "        items.add(SettingCell.Factory.of(10, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_language, getString(R.string.SettingsLanguage), LocaleController.getCurrentLanguageName()));\n",
+              "        items.add(SettingCell.Factory.of(10, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_language, getString(R.string.SettingsLanguage), LocaleController.getCurrentLanguageName()));\n"
+              "        items.add(SettingCell.Factory.of(100, 0xffe91e78, 0xffd1146a, R.drawable.xtel_menu_settings, getString(R.string.XtelSettings), getString(R.string.XtelSettingsInfo)));\n")
+replace_exact(SETTINGS_ACTIVITY,
+              "            case 10:\n                presentSettingFragment(new LanguageSelectActivity());\n                break;\n",
+              "            case 10:\n                presentSettingFragment(new LanguageSelectActivity());\n                break;\n            case 100:\n                presentSettingFragment(new XtelSettingsActivity());\n                break;\n")
+
+# 23. B4: Select All action in the message selection bar
+# 23a. new id constant (74 is free in this upstream)
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java",
+              "    private final static int remove_fee = 71;\n",
+              "    private final static int remove_fee = 71;\n    private final static int xtel_select_all = 74;\n")
+# 23b. copy the icon
+shutil.copy(os.path.join(FILES, "xtel_select_all.xml"),
+            os.path.join(path("TMessagesProj", "src", "main", "res", "drawable"), "xtel_select_all.xml"))
+print("ok  xtel_select_all.xml added")
+# 23c. add the item in both branches of createActionMode
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java",
+              "            actionModeViews.add(actionMode.addItemWithWidth(copy, R.drawable.msg_copy, dp(48), LocaleController.getString(R.string.Copy)));\n            if (!isSavedMessages && getDialogId() != UserObject.VERIFY) {",
+              "            actionModeViews.add(actionMode.addItemWithWidth(copy, R.drawable.msg_copy, dp(48), LocaleController.getString(R.string.Copy)));\n            actionModeViews.add(actionMode.addItemWithWidth(xtel_select_all, R.drawable.xtel_select_all, dp(48), LocaleController.getString(R.string.SelectAll)));\n            if (!isSavedMessages && getDialogId() != UserObject.VERIFY) {")
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java",
+              "            actionModeViews.add(actionMode.addItemWithWidth(copy, R.drawable.msg_copy, dp(48), LocaleController.getString(R.string.Copy)));\n            actionModeViews.add(actionMode.addItemWithWidth(delete, R.drawable.msg_delete, dp(48), LocaleController.getString(R.string.Delete)));\n        }",
+              "            actionModeViews.add(actionMode.addItemWithWidth(copy, R.drawable.msg_copy, dp(48), LocaleController.getString(R.string.Copy)));\n            actionModeViews.add(actionMode.addItemWithWidth(xtel_select_all, R.drawable.xtel_select_all, dp(48), LocaleController.getString(R.string.SelectAll)));\n            actionModeViews.add(actionMode.addItemWithWidth(delete, R.drawable.msg_delete, dp(48), LocaleController.getString(R.string.Delete)));\n        }")
+# 23d. handle the click: select every loaded message (respecting the 100 cap)
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java",
+              "                } else if (id == copy) {\n",
+              "                } else if (id == xtel_select_all) {\n"
+              "                    for (int _i = 0; _i < messages.size(); _i++) {\n"
+              "                        MessageObject _mo = messages.get(_i);\n"
+              "                        if (_mo == null) continue;\n"
+              "                        if (selectedMessagesIds[0].size() + selectedMessagesIds[1].size() >= 100) break;\n"
+              "                        if (selectedMessagesIds[_mo.getDialogId() == dialog_id ? 0 : 1].indexOfKey(_mo.getId()) < 0) {\n"
+              "                            addToSelectedMessages(_mo, false);\n"
+              "                        }\n"
+              "                    }\n"
+              "                } else if (id == copy) {\n")
+
+# 24. B7: make the default app-icon alias explicit so it never resolves to a blank icon
+MANIFEST = "TMessagesProj/src/main/AndroidManifest.xml"
+replace_exact(MANIFEST,
+              '            android:name="org.telegram.messenger.DefaultIcon"\n            android:targetActivity="org.telegram.ui.LaunchActivity"\n            android:exported="true">',
+              '            android:name="org.telegram.messenger.DefaultIcon"\n            android:targetActivity="org.telegram.ui.LaunchActivity"\n            android:icon="@mipmap/ic_launcher"\n            android:roundIcon="@mipmap/ic_launcher_round"\n            android:label="@string/AppName"\n            android:exported="true">')
+
+# 25. string resources for the new pages
+STRINGS = "TMessagesProj/src/main/res/values/strings.xml"
+replace_exact(STRINGS,
+              '    <string name="Settings">Settings</string>\n',
+              '    <string name="Settings">Settings</string>\n'
+              '    <string name="XtelSettings">Xtel Settings</string>\n'
+              '    <string name="XtelSettingsInfo">Xtel-specific options</string>\n'
+              '    <string name="XtelFullWidthMessages">Full-width messages</string>\n'
+              '    <string name="XtelGhostMode">Ghost Mode</string>\n')
+
+print("ok  B3: XtelSettingsActivity + Settings row + side menu")
+print("ok  B4: Select All action")
+print("ok  B7: default icon alias made explicit")
 print("ALL PATCHES APPLIED")

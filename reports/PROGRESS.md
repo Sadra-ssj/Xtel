@@ -32,7 +32,8 @@
 | [stage-05](stage-05-forward-sheet.md) | 2026-11-28 | `58fb45f` | شیت انتخاب فولدر پیش از فوروارد | ۱۴ |
 | [stage-06](stage-06-folder-glyphs-draft-menu-bar.md) | 2026-11-29 | `0df3031` | آیکون تب فولدرها، draft سرور، منوی کناری، نوار شناور، آیکون بزرگ‌تر | ۱۵، ۱۶، ۱۷، ۱۸، ۱ |
 | [stage-07](stage-07-checklist-and-report-system.md) | 2026-11-29 | `2b35059` + کامیت جاری | چک‌لیست واقعی ۱۸ موردی از PDF + سامانهٔ گزارش | — |
-| [stage-08](stage-08-topbar-status-and-welcome-qr.md) | 2026-11-29 | کامیت جاری | نام Xtel ثابت + گلیف وضعیت؛ QR پروکسی روی اسپلش | ۲، ۱۲ |
+| [stage-08](stage-08-topbar-status-and-welcome-qr.md) | 2026-11-29 | `18489ec` | نام Xtel ثابت + گلیف وضعیت؛ QR پروکسی روی اسپلش | ۲، ۱۲ |
+| [stage-09](stage-09-settings-selectall-icon.md) | 2026-11-29 | کامیت جاری | Xtel Settings page، Select All، default icon alias | ۳ (جزئی)، ۷، ۱۷، ۱۸ |
 
 ## وضعیت فعلی (آخرین به‌روزرسانی: stage-07)
 

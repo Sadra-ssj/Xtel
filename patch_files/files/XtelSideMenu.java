@@ -29,6 +29,7 @@ import org.telegram.ui.FiltersSetupActivity;
 import org.telegram.ui.GroupCreateActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SettingsActivity;
+import org.telegram.ui.XtelSettingsActivity;
 
 /**
  * Xtel: a left side menu that slides in over the chat list. It is deliberately not a copy of any
@@ -104,6 +105,7 @@ public class XtelSideMenu extends FrameLayout {
         addRow(R.drawable.xtel_folder_plain, R.string.Filters, () -> new FiltersSetupActivity());
         addRow(R.drawable.xtel_folder_star, R.string.SavedMessages, () -> ChatActivity.of(UserConfig.getInstance(account).getClientUserId()));
         addRow(R.drawable.xtel_menu_call, R.string.Calls, () -> new CallLogActivity());
+        addRow(R.drawable.xtel_menu_settings, R.string.XtelSettings, () -> new XtelSettingsActivity());
         addRow(R.drawable.xtel_menu_settings, R.string.Settings, () -> new SettingsActivity());
     }
 

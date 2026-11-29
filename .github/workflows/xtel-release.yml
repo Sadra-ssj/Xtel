@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 3a - fixed Xtel top-bar name with status glyphs, proxy QR on welcome screen
+# build marker: stage 3b - Xtel Settings page, Select All action, default icon alias fix
 
 on:
   workflow_dispatch:
