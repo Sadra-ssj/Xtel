@@ -35,8 +35,10 @@
 | [stage-08](stage-08-topbar-status-and-welcome-qr.md) | 2026-11-29 | `18489ec` | نام Xtel ثابت + گلیف وضعیت؛ QR پروکسی روی اسپلش | ۲، ۱۲ |
 | [stage-09](stage-09-settings-selectall-icon.md) | 2026-11-29 | کامیت جاری | Xtel Settings page، Select All، default icon alias | ۳ (جزئی)، ۷، ۱۷، ۱۸ |
 
-## وضعیت فعلی (آخرین به‌روزرسانی: stage-07)
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-11-29)
 
 - ۷ مورد ✅، ۱ مورد ⛔، ۶ مورد 🟡، ۴ مورد ❌ — جزئیات در `CHECKLIST.md`.
-- مرحلهٔ بعد پیشنهادی: `reports/BACKLOG.md` → B3 (Xtel Settings) و B4 (اکشن نوار Select).
-- بیلد: `Xtel-patch.zip` همگام با `patch_files/`؛ پچ روی کلون `DrKLO/Telegram@21f7d10` تا `ALL PATCHES APPLIED` می‌رود. کامپایل اندروید در این محیط انجام نمی‌شود (SDK/NDK نیست).
+- مرحلهٔ بعد پیشنهادی: `reports/BACKLOG.md` → B5 (تمام‌عرض)، B8 (فولدرها/Sort)، B9 (Grid/Ghost)، B10 (منوی Plus).
+- بیلد: `Xtel-patch.zip` همگام با `patch_files/`؛ پچ روی کلون تازهٔ `DrKLO/Telegram` (master `5fc363d`) تا `ALL PATCHES APPLIED` می‌رود. کامپایل اندروید در این محیط انجام نمی‌شود (SDK/NDK نیست).
+- **بیلد stage-09 روی Actions سالم ساخته شد** (۲ job از ۲، ۲h04m54s، ۴ artifact)؛ تنها job `Publish to Releases` به‌خاطر محدودیت پرداخت/سقف هزینهٔ GitHub اجرا نشد. جزئیات: [reports/build-error-triage.md](build-error-triage.md).
+- متن کامل `Xtel_Requirements.pdf` حالا در دسترس است؛ جزئیات موارد ۴، ۵، ۶، ۸، ۹ در `BACKLOG.md` تأیید شد.
