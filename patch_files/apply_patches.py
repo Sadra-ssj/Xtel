@@ -582,6 +582,35 @@ replace_exact(STRINGS,
               '    <string name="XtelFullWidthMessages">Full-width messages</string>\n'
               '    <string name="XtelGhostMode">Ghost Mode</string>\n')
 
+# 26. R1 / defect D1: after the permanent search box was removed, five more places still reserved the
+# full SEARCH_FIELD_HEIGHT and kept an empty strip under the top bar (filter tabs pushed down, list content
+# translated up so the first chat row sat behind the bar). They now follow the real search animation, so with
+# search closed the freed height becomes usable list space and everything sits right under the action bar.
+replace_exact(DIALOGS,
+              "    private int getMaxScrollYOffset() {",
+              "    private int getSearchFieldHeightDp() {\n"
+              "        return (int) (dp(SEARCH_FIELD_HEIGHT) * animatorSearchVisible.getFloatValue());\n"
+              "    }\n\n"
+              "    private int getMaxScrollYOffset() {")
+replace_exact(DIALOGS,
+              "                dp(hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + dp(SEARCH_FIELD_HEIGHT) + scrollYOffset,\n"
+              "                progressToActionMode * (dp(hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + dp(SEARCH_FIELD_HEIGHT))",
+              "                dp(hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + getSearchFieldHeightDp() + scrollYOffset,\n"
+              "                progressToActionMode * (dp(hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + getSearchFieldHeightDp())")
+replace_exact(DIALOGS,
+              "                addH += dp(SEARCH_FIELD_HEIGHT);",
+              "                addH += getSearchFieldHeightDp();")
+replace_exact(DIALOGS,
+              "                        h += dp(SEARCH_FIELD_HEIGHT);",
+              "                        h += getSearchFieldHeightDp();")
+replace_exact(DIALOGS,
+              "                        childTop += dp(SEARCH_FIELD_HEIGHT);",
+              "                        childTop += getSearchFieldHeightDp();")
+replace_exact(DIALOGS,
+              "                    childTop += dp(SEARCH_FIELD_HEIGHT);",
+              "                    childTop += getSearchFieldHeightDp();")
+print("ok  R1: freed search-box height everywhere (no empty strip, first row under the bar)")
+
 print("ok  B3: XtelSettingsActivity + Settings row + side menu")
 print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")

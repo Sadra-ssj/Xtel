@@ -34,7 +34,8 @@
 | [stage-07](stage-07-checklist-and-report-system.md) | 2026-11-29 | `2b35059` + کامیت جاری | چک‌لیست واقعی ۱۸ موردی از PDF + سامانهٔ گزارش | — |
 | [stage-08](stage-08-topbar-status-and-welcome-qr.md) | 2026-11-29 | `18489ec` | نام Xtel ثابت + گلیف وضعیت؛ QR پروکسی روی اسپلش | ۲، ۱۲ |
 | [stage-09](stage-09-settings-selectall-icon.md) | 2026-11-29 | `50b5911` | Xtel Settings page، Select All، default icon alias | ۳ (جزئی)، ۷، ۱۷، ۱۸ |
-| [stage-10](stage-10-state-freeze.md) | 2026-11-29 | کامیت جاری | ذخیرهٔ دائمی ۱۸ مورد در `docs/`، قفل صف کار، ثبت علت واقعی بیلد | — |
+| [stage-10](stage-10-state-freeze.md) | 2026-11-29 | `394f985` | ذخیرهٔ دائمی ۱۸ مورد در `docs/`، قفل صف کار، ثبت علت واقعی بیلد | — |
+| [stage-11](stage-11-search-strip-fix.md) | 2026-11-29 | کامیت جاری | ثبت ایرادهای کاربر (D1–D6) + تعمیر D1: آزادسازی ارتفاع کادر سرچ | ۱۳ |
 
 ## وضعیت فعلی (آخرین به‌روزرسانی: 2026-11-29)
 
@@ -44,3 +45,5 @@
 - **بیلد stage-09 روی Actions سالم ساخته شد** (۲ job از ۲، ۲h04m54s، ۴ artifact)؛ تنها job `Publish to Releases` به‌خاطر محدودیت پرداخت/سقف هزینهٔ GitHub اجرا نشد. جزئیات: [reports/build-error-triage.md](build-error-triage.md).
 - متن کامل `Xtel_Requirements.pdf` در `docs/Xtel_Requirements.txt` ذخیره شد (دائمی، داخل مخزن)؛ جزئیات موارد ۴، ۵، ۶، ۸، ۹ در `BACKLOG.md` تأیید شد.
 - **صف کار قفل شد:** B5 → B8 → B9 → B10 → B6. هر درخواست تازه = مورد ۱۹ به بعد، بدون دست‌زدن به ۱–۱۸.
+- ایرادهای گزارش‌شدهٔ کاربر روی کارهای انجام‌شده در `reports/DEFECTS.md` (D1–D6) ثبت شد؛ R1 (D1) اعمال شد و R2 (D2) در نوبت است.
+- شمارش فعلی: ۵ ✅، ۱ ⛔، ۸ 🟡، ۴ ❌ (مورد ۲ و ۱۳ به‌خاطر ایرادهای D2/D1 از ✅ به 🟡 برگشتند).
