@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 17 - Xtel splash icon + patch zip rebuilt in sync (items 20/21)
+# build marker: stage 18 - full-width message bubbles behind the Xtel Settings switch (item 9)
 
 on:
   workflow_dispatch:
