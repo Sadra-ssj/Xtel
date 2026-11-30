@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 7 - mirror the build log into main/ci so it can be read without Actions access
+# build marker: stage 17 - Xtel splash icon + patch zip rebuilt in sync (items 20/21)
 
 on:
   workflow_dispatch:

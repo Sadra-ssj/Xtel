@@ -718,6 +718,18 @@ shutil.copy(os.path.join(FILES, "XtelStatusDrawable.java"),
             path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelStatusDrawable.java"))
 print("ok  XtelStatusDrawable.java added")
 
+# 30. item 21: the launch splash showed Telegram's blue paper-plane logo on the white page, which is the
+# first thing seen when the app is fully closed. It now draws the Xtel mark (pink disc + white plane) on
+# both the light and the dark splash (the icon is 320dp, the same size Telegram reserved, so nothing moves).
+SPLASH_SRC = os.path.join(FILES, "splash", "xtel_splash_320.xml")
+if not os.path.isfile(SPLASH_SRC):
+    sys.exit(f"PATCH FAILED: missing {SPLASH_SRC}")
+shutil.copy(SPLASH_SRC, os.path.join(RES, "drawable", "xtel_splash_320.xml"))
+for rel in ("TMessagesProj/src/main/res/values-v31/styles.xml", "TMessagesProj/src/main/res/values-night/styles.xml"):
+    replace_exact(rel, "<item name=\"android:windowSplashScreenAnimatedIcon\">@drawable/tg_splash_320</item>",
+                  "<item name=\"android:windowSplashScreenAnimatedIcon\">@drawable/xtel_splash_320</item>")
+print("ok  item 21: Xtel splash icon on the light and dark launch screen")
+
 print("ok  B3: XtelSettingsActivity + Settings row + side menu")
 print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")

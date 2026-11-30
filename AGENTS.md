@@ -27,6 +27,8 @@
 - هر تغییر در `apply_patches.py` با `replace_exact` و رشتهٔ دقیق؛ اگر رشته پیدا نشد، پچ باید با خطا متوقف شود، نه بی‌صدا رد شود.
 - بعد از تغییر: `python3 patch_files/apply_patches.py <clone> patch_files/files` روی کلون تازه تا `ALL PATCHES APPLIED`.
 - زیپ `Xtel-patch.zip` باید با `patch_files/` همگام بماند (همان درخت، همان ترتیب، `ZIP_DEFLATED`, `compresslevel=9`).
+  بازسازی: `python3 patch_files/make_zip.py` — تأیید: `python3 patch_files/make_zip.py --check` باید `up to date` بدهد.
+  **زیپ کهنه = APK کهنه** (stage-17/D8): ورک‌فلو زیپ را اعمال می‌کند، نه پوشه را، و CI هیچ خطایی نمی‌دهد.
 - برای اجرای بیلد، marker خط ۲ فایل `.github/workflows/xtel-release.yml` باید bump شود (ورک‌فلو فقط با تغییر خودش اجرا می‌شود).
 - کامپایل اندروید در محیط دستیار ممکن نیست (SDK/NDK نیست)؛ پس صحت با اعمال پچ + پارس سینتکس جاوا + اعتبار XML سنجیده می‌شود و باید همین‌طور گزارش شود.
 
