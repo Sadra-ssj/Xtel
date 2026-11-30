@@ -39,17 +39,22 @@
 | [stage-12](stage-12-scroll-math-topbar-pink.md) | 2026-11-29 | `74009f5` | تکمیل ریاضی اسکرول (D1)، صورتی‌سازی کل جدول رنگ (R2/D2)، گلیف وضعیت رنگی متحرک + سپر، دکمهٔ منو در چپ، هدر پروفایل (D5/D7) | ۲، ۱۲، ۱۳، ۱۷ |
 | [stage-13](stage-13-ci-verification.md) | 2026-11-30 | `6cbecae` | کانال گزارش بیلد (`ci-log-*`) برای خواندن نتیجه بدون دسترسی به Actions؛ تلاش برای تأیید بیلد — **ران نشد** | — |
 | [stage-14](stage-14-ci-log-mirror.md) | 2026-11-30 | `76c531d` | آینه‌کردن وضعیت و لاگ هر job در `main/ci` تا از این محیط خواندنی باشد (ضد حلقه، ۵ تلاش push) | — |
-| [stage-15](stage-15-local-compile-verification.md) | 2026-11-30 | کامیت جاری | تأیید محلی کامپایل: `:TMessagesProj:compileReleaseJavaWithJavac` و `:TMessagesProj_App:processAfatReleaseResources` هر دو **BUILD SUCCESSFUL** | — |
+| [stage-15](stage-15-local-compile-verification.md) | 2026-11-30 | `f1cca8e` | تأیید محلی کامپایل: `:TMessagesProj:compileReleaseJavaWithJavac` و `:TMessagesProj_App:processAfatReleaseResources` هر دو **BUILD SUCCESSFUL** | — |
+| [stage-16](stage-16-ci-run-green.md) | 2026-11-30 | کامیت جاری | ران `46407008695` روی `76c531d` **success** (۳/۳ job)، ریلیز `xtel-18` با دو APK امضاشده؛ علت توقف = مخزن خصوصی + سهمیهٔ Actions | ۱۹ |
 
 ## وضعیت فعلی (آخرین به‌روزرسانی: 2026-11-30)
 
 - ۶ مورد ✅، ۱ مورد ⛔، ۷ مورد 🟡، ۴ مورد ❌ — جزئیات در `CHECKLIST.md`.
 - مرحلهٔ بعد پیشنهادی: `reports/BACKLOG.md` → B5 (تمام‌عرض)، B8 (فولدرها/Sort)، B9 (Grid/Ghost)، B10 (منوی Plus).
 - stage-12: R1 و R2 کامل شدند (ریاضی اسکرول تمام؛ آبی باقی‌ماندهٔ جدول رنگ با `Theme.xtelPinkifyBlueAccents` صورتی می‌شود) و ایرادهای نوار بالا (گلیف سفید/بی‌حرکت، نبود سپر، دکمهٔ منو در راست، نبود عکس پروفایل در کشو) برطرف شد.
-- **وضعیت بیلد (2026-11-30):** برای `74009f5`/`6cbecae` هیچ ران قابل‌مشاهده‌ای تولید نشد؛ پروب تریویال هم پس از ۲۵ دقیقه اجرا نشد ⇒ Actions در آن بازه اجرا نداشته. جزئیات و شواهد در [reports/stage-13-ci-verification.md](stage-13-ci-verification.md).
-- **کامپایل حالا تأیید شده (stage-15):** کد پچ‌شده با JDK 17 + Android SDK 36 روی کلون تازه در `/tmp/src` کامپایل شد:
-  `:TMessagesProj:compileReleaseJavaWithJavac` → BUILD SUCCESSFUL (۱m52s) و `:TMessagesProj_App:processAfatReleaseResources` → BUILD SUCCESSFUL (۴m02s).
-  یعنی هیچ خطای جاوا/ریسورس در کد stage-12 نیست. **APK** هنوز تأیید نشده (NDK و امضا فقط روی Actions).
+- **بیلد سبز است (stage-16):** ران `46407008695` روی `76c531d` → **success**، هر سه job سبز؛
+  ریلیز `xtel-18` با `Xtel-arm64-v8a.apk` (۴۲٬۴۸۸٬۲۹۸ بایت) و `Xtel-armeabi-v7a.apk` (۴۱٬۲۱۰٬۳۵۴ بایت).
+  علت توقف قبلی: مخزن خصوصی + تمام‌شدن سهمیهٔ رایگان Actions؛ با public شدن مخزن رفع شد.
+  کاربر APK را نصب کرده و وارد شده است. جزئیات: [reports/stage-16-ci-run-green.md](stage-16-ci-run-green.md).
+- **تأییدنشده (بصری):** رنگ نقطه‌های وضعیت/سپر، صورتی‌شدن کامل تم و دیالوگ‌ها، جای دکمهٔ منو در چپ،
+  هدر پروفایل در کشو، و نبود فضای خالی کادر سرچ — تا اسکرین‌شات یا گزارش کاربر باز است.
+- **صف قفل‌شده دست‌نخورده:** B5 → B8 → B9 → B10 → B6. گزارش‌های PDF تازهٔ کاربر هنوز نرسیده‌اند
+  و با شمارهٔ ۲۰ به بعد ثبت می‌شوند.
 - بیلد: `Xtel-patch.zip` همگام با `patch_files/`؛ پچ روی کلون تازهٔ `DrKLO/Telegram` (master `5fc363d`) تا `ALL PATCHES APPLIED` می‌رود.
   کامپایل جاوا و لینک منابع در این محیط با نصب دستی JDK/SDK در `/tmp` ممکن است؛ ساخت APK (نیتیو/امضا) نه.
 - **بیلد stage-09 روی Actions سالم ساخته شد** (۲ job از ۲، ۲h04m54s، ۴ artifact)؛ تنها job `Publish to Releases` به‌خاطر محدودیت پرداخت/سقف هزینهٔ GitHub اجرا نشد. جزئیات: [reports/build-error-triage.md](build-error-triage.md).
