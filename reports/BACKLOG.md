@@ -23,6 +23,16 @@
 - B7 (مورد ۳): نیاز به تست آیکون روی گوشی واقعی؛ بدون تست بسته نمی‌شود.
 - B1/B2 و بقیهٔ ✅ها اگر با تغییرات تازه به‌هم ریختند، همان‌جا در گزارش مرحله ثبت شود.
 
+## ⚠️ مورد ۱۹ (۲۰۲۶-۱۱-۳۰) — سبزکردن بیلد و گرفتن APK
+
+خارج از صف است، چون صف را جابه‌جا نمی‌کند و پیش‌نیاز بستن 🟡هاست:
+
+1. ✅ کامپایل جاوا: `:TMessagesProj:compileReleaseJavaWithJavac` → BUILD SUCCESSFUL ([stage-15](stage-15-local-compile-verification.md)).
+2. ✅ لینک منابع اپ: `:TMessagesProj_App:processAfatReleaseResources` → BUILD SUCCESSFUL.
+3. ⬜ خواندن `ci/status-arm64-v8a.txt` و `ci/gradle-arm64-v8a.tail.log` از `main` بعد از پایان jobها (~۲ ساعت).
+4. ⬜ تأیید آرتیفکت APK: نام، حجم، هر دو ABI.
+5. ⬜ اگر ران شروع نشد (تا ~۱۳:۳۰ UTC هیچ `ci/` نیامد): همان با شواهد ثبت شود؛ ساخت APK از این محیط ممکن نیست (NDK).
+
 ## انجام‌شده در stage-12
 
 - **R1 (D1) ✅ کامل** — کل ریاضی اسکرول به `getSearchFieldHeightDp()` وصل شد (بند ۲۷ پچ).

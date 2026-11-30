@@ -3,7 +3,7 @@
 این فایل **تنها مرجع وضعیت** است و مستقیم از فایل `Xtel_Requirements.pdf` نوشته شده.
 قاعدهٔ طلایی: هیچ موردی ✅ نمی‌شود مگر کدش در `patch_files/` باشد، پچ روی کلون تازه اعمال شود و در `reports/` گزارش آن مرحله ثبت شده باشد.
 
-- شاخه: `main` — آخرین کامیت مستندات: `9c6dc8f`
+- شاخه: `main` — آخرین کامیت مستندات: stage-15 (هش را از `git log` بگیرید؛ هر کامیت هش خودش را عوض می‌کند)
 - گزارش مراحل: [reports/PROGRESS.md](reports/PROGRESS.md)
 - لیست کار باقی‌مانده با جزئیات و ترتیب قفل‌شده: [reports/BACKLOG.md](reports/BACKLOG.md)
 - متن دائمی درخواست کاربر (ترجمهٔ خوانای PDF): [docs/Xtel_Requirements.txt](docs/Xtel_Requirements.txt)
@@ -36,13 +36,23 @@
 | ۱۶ | رفع بازگشت چت دیلیت‌شده به‌خاطر Draft | ✅ | `0df3031` | — |
 | ۱۷ | منوی کناری با طراحی اختصاصی، افکت نرم، گزینه‌های مفید | ✅ | `0df3031` + stage-09/12 | کادر از چپ (مطابق PDF و Plus)، دکمهٔ سه‌خط هم در چپ نوار بالا، هدر پروفایل (عکس/نام/شماره) در بالای کادر، Xtel Settings وصل |
 | ۱۸ | بازطراحی منوی Select پیام با گزینه‌های کاربردی جدید | 🟡 | `0df3031` + کامیت جاری | اکشن «Select All» (id 74) اضافه شد؛ ظاهر شناور حفظ شد |
+| ۱۹ | (درخواست ۲۰۲۶-۱۱-۳۰) سبز‌کردن بیلد و گرفتن APK — «آخرین بیلد خطا داده» | 🟡 | stage-15 | کامپایل جاوا و لینک منابع محلی **BUILD SUCCESSFUL**؛ نتیجهٔ ران Actions و آرتیفکت APK هنوز تأیید نشده |
 
-خلاصه: **۶ مورد ✅، ۱ مورد ⛔، ۷ مورد 🟡، ۴ مورد ❌**.
+خلاصه: **۶ مورد ✅، ۱ مورد ⛔، ۸ مورد 🟡، ۴ مورد ❌** (🟡 هشتم = مورد ۱۹، تأیید بیلد).
 
 > **وضعیت بیلد (2026-11-30):** کامیت کد `74009f5` و کامیت ابزار تأیید `6cbecae` روی `main` هستند،
 > ولی در بازهٔ ۲۳:۵۱ تا ۰۳:۰۸ (UTC) هیچ ران/گزارشی از GitHub Actions اجرا نشد (حتی پروب تریویال)؛
 > پس کامپایل و APK تأیید نشده و موارد 🟡 که «منتظر بیلد» بودند همان‌طور می‌مانند. جزئیات:
-> [reports/stage-13-ci-verification.md](reports/stage-13-ci-verification.md).
+> [stage-13](reports/stage-13-ci-verification.md).
+>
+> **۲) کامپایل حالا تأیید شده:** روی کلون تازهٔ `DrKLO/Telegram` + پچ کامل، با JDK 17 و Android SDK 36،
+> `:TMessagesProj:compileReleaseJavaWithJavac` و `:TMessagesProj_App:processAfatReleaseResources` هر دو
+> BUILD SUCCESSFUL شدند؛ یعنی خطای جاوا/ریسورس در کد stage-12 وجود ندارد —
+> [stage-15](reports/stage-15-local-compile-verification.md).
+>
+> **۳) APK هنوز تأیید نشده:** فقط آرتیفکتِ ران Actions این را ثابت می‌کند (NDK و امضا در این محیط نیست).
+> کانال خواندن نتیجه: `ci/status-*.txt` و `ci/gradle-*.tail.log` روی `main` —
+> [stage-14](reports/stage-14-ci-log-mirror.md).
 
 > ایرادهای کاربر روی کارهای انجام‌شده در [reports/DEFECTS.md](reports/DEFECTS.md) ثبت شده‌اند (D1 تا D7) و
 > هیچ‌کدام مورد تازه (۱۹) نیستند؛ صف [reports/BACKLOG.md](reports/BACKLOG.md) دست‌نخورده است.
