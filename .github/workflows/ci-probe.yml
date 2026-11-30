@@ -1,0 +1,25 @@
+name: ci probe
+on:
+  push:
+    branches: [ci-log-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Push a marker branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p probe-out
+          date -u +"probe ran at %Y-%m-%dT%H:%M:%SZ for ${{ github.sha }}" > probe-out/probe.txt
+          cd probe-out
+          git init -q
+          git checkout -q -b ci-probe-ok
+          git config user.email "ci@xtel.local"
+          git config user.name "Xtel CI"
+          git add -A
+          git commit -q -m "ci: probe marker"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/ci-probe-ok" --force
