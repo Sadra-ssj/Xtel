@@ -20,6 +20,7 @@ import org.telegram.ui.Cells.TextInfoPrivacyCell;
 import org.telegram.ui.Cells.TextSettingsCell;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.XtelFullWidth;
 
 /** Xtel-specific settings page. Keeps the stock Telegram settings untouched. */
 public class XtelSettingsActivity extends BaseFragment {
@@ -30,9 +31,8 @@ public class XtelSettingsActivity extends BaseFragment {
 
     private static final int ROW_GENERAL_HEADER = 0;
     private static final int ROW_FULL_WIDTH = 1;
-    private static final int ROW_GHOST_MODE = 2;
-    private static final int ROW_GENERAL_INFO = 3;
-    private static final int ROW_COUNT = 4;
+    private static final int ROW_FULL_WIDTH_INFO = 2;
+    private static final int ROW_COUNT = 3;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -74,7 +74,8 @@ public class XtelSettingsActivity extends BaseFragment {
     }
 
     private void onRowClicked(int position) {
-        if (position == ROW_FULL_WIDTH || position == ROW_GHOST_MODE) {
+        if (position == ROW_FULL_WIDTH) {
+            XtelFullWidth.setEnabled(!XtelFullWidth.isEnabled());
             adapter.notifyDataSetChanged();
         }
     }
@@ -93,7 +94,7 @@ public class XtelSettingsActivity extends BaseFragment {
 
         @Override
         public boolean isEnabled(RecyclerView.ViewHolder holder) {
-            return true;
+            return holder.getItemViewType() == TYPE_CHECK;
         }
 
         @NonNull
@@ -125,23 +126,16 @@ public class XtelSettingsActivity extends BaseFragment {
                         LocaleController.getString(R.string.XtelSettings)
                 );
             } else if (holder.getItemViewType() == TYPE_CHECK) {
-                TextCheckCell cell = (TextCheckCell) holder.itemView;
-                if (position == ROW_FULL_WIDTH) {
-                    cell.setTextAndCheck(
-                            LocaleController.getString(R.string.XtelFullWidthMessages),
-                            false,
-                            false
-                    );
-                } else {
-                    cell.setTextAndCheck(
-                            LocaleController.getString(R.string.XtelGhostMode),
-                            false,
-                            false
-                    );
-                }
+                ((TextCheckCell) holder.itemView).setTextAndCheck(
+                        LocaleController.getString(R.string.XtelFullWidthMessages),
+                        XtelFullWidth.isEnabled(),
+                        false
+                );
             } else {
                 ((TextInfoPrivacyCell) holder.itemView).setText(
-                        LocaleController.getString(R.string.XtelSettingsInfo)
+                        position == ROW_FULL_WIDTH_INFO
+                                ? LocaleController.getString(R.string.XtelFullWidthMessagesInfo)
+                                : LocaleController.getString(R.string.XtelSettingsInfo)
                 );
             }
         }
@@ -151,7 +145,7 @@ public class XtelSettingsActivity extends BaseFragment {
             if (position == ROW_GENERAL_HEADER) {
                 return TYPE_HEADER;
             }
-            if (position == ROW_FULL_WIDTH || position == ROW_GHOST_MODE) {
+            if (position == ROW_FULL_WIDTH) {
                 return TYPE_CHECK;
             }
             return TYPE_INFO;
