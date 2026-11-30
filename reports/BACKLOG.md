@@ -29,8 +29,9 @@
 
 1. ✅ کامپایل جاوا: `:TMessagesProj:compileReleaseJavaWithJavac` → BUILD SUCCESSFUL ([stage-15](stage-15-local-compile-verification.md)).
 2. ✅ لینک منابع اپ: `:TMessagesProj_App:processAfatReleaseResources` → BUILD SUCCESSFUL.
-3. ⬜ خواندن `ci/status-arm64-v8a.txt` و `ci/gradle-arm64-v8a.tail.log` از `main` بعد از پایان jobها (~۲ ساعت).
-4. ⬜ تأیید آرتیفکت APK: نام، حجم، هر دو ABI.
+3. ⬜ خواندن `ci/status-arm64-v8a.txt` و `ci/gradle-arm64-v8a.tail.log` از `main` بعد از پایان jobها —
+   **بسته شده به فعال‌شدن Actions:** تا ۱۳:۱۷ UTC هیچ job ای برای `76c531d` شروع نشد (شاهد در [stage-14](stage-14-ci-log-mirror.md)).
+4. ⬜ تأیید آرتیفکت APK: نام، حجم، هر دو ABI (نیاز به همان ران).
 5. ⬜ اگر ران شروع نشد (تا ~۱۳:۳۰ UTC هیچ `ci/` نیامد): همان با شواهد ثبت شود؛ ساخت APK از این محیط ممکن نیست (NDK).
 
 ## انجام‌شده در stage-12
