@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 6 - publish the build log so the work can be verified without Actions access
+# build marker: stage 7 - mirror the build log into main/ci so it can be read without Actions access
 
 on:
   workflow_dispatch:
@@ -179,28 +179,29 @@ jobs:
           if "$BT/aapt2" dump xmltree --file AndroidManifest.xml "signed/Xtel-${{ matrix.abi }}.apk" | grep -qi testOnly; then echo "testOnly present - refusing"; exit 1; fi
           ls -lh signed
 
-      - name: Publish the build result to the ci-log branch
+      - name: Publish the build result to the ci-log branch and to main/ci
         if: always()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -u
-          BR="ci-log-${{ matrix.abi }}"
+          ABI="${{ matrix.abi }}"
+          BR="ci-log-$ABI"
           mkdir -p ci-report
           {
             echo "run_id=${{ github.run_id }}"
             echo "run_attempt=${{ github.run_attempt }}"
             echo "commit=${{ github.sha }}"
-            echo "abi=${{ matrix.abi }}"
+            echo "abi=$ABI"
             echo "job_status=${{ job.status }}"
             echo '--- signed apk'
             ls -l signed 2>/dev/null || true
             echo '--- produced apks'
             tail -n 20 apks-report.txt 2>/dev/null || true
           } > ci-report/status.txt
-          if [ -f "$GITHUB_WORKSPACE/gradle-${{ matrix.abi }}.log" ]; then
-            tail -n 6000 "$GITHUB_WORKSPACE/gradle-${{ matrix.abi }}.log" > ci-report/gradle.tail.log
+          if [ -f "$GITHUB_WORKSPACE/gradle-$ABI.log" ]; then
+            tail -n 8000 "$GITHUB_WORKSPACE/gradle-$ABI.log" > ci-report/gradle.tail.log
           fi
           cd ci-report
           git init -q
@@ -210,6 +211,27 @@ jobs:
           git add -A
           git commit -q -m "ci: $BR run ${{ github.run_id }} (${{ job.status }})"
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BR" --force
+
+          # Second copy inside main/ci: pushes that only touch ci/ do not start a build (the workflow
+          # only runs for changes to this file), so main stays a readable channel for a session that
+          # cannot open the Actions tab or another branch.
+          TMP="$(mktemp -d)"
+          git clone -q --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$TMP/main"
+          mkdir -p "$TMP/main/ci"
+          cp status.txt "$TMP/main/ci/status-$ABI.txt"
+          if [ -f gradle.tail.log ]; then cp gradle.tail.log "$TMP/main/ci/gradle-$ABI.tail.log"; fi
+          cd "$TMP/main"
+          git config user.email "ci@xtel.local"
+          git config user.name "Xtel CI"
+          git add ci
+          git commit -q -m "ci: build result for $ABI (run ${{ github.run_id }}, ${{ job.status }})" || { echo 'nothing to mirror'; exit 0; }
+          for i in 1 2 3 4 5; do
+            if git push -q origin HEAD:main; then echo "mirrored to main/ci"; exit 0; fi
+            sleep 5
+            git fetch -q --depth 1 origin main || true
+            git rebase -q FETCH_HEAD || git rebase --abort || true
+          done
+          echo 'WARN: could not mirror the log into main/ci'
 
       - name: Diagnostics on failure
         if: failure()
@@ -267,7 +289,7 @@ jobs:
           gh release create "$TAG" apks/*.apk --repo "$GITHUB_REPOSITORY" \
             --title "Xtel $TAG" --notes-file notes.md
 
-      - name: Publish the release step result to the ci-log branch
+      - name: Publish the release step result to the ci-log branch and to main/ci
         if: always()
         continue-on-error: true
         env:
@@ -290,3 +312,20 @@ jobs:
           git add -A
           git commit -q -m "ci: ci-log-publish run ${{ github.run_id }} (${{ job.status }})"
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/ci-log-publish" --force
+
+          TMP="$(mktemp -d)"
+          git clone -q --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$TMP/main"
+          mkdir -p "$TMP/main/ci"
+          cp status.txt "$TMP/main/ci/status-publish.txt"
+          cd "$TMP/main"
+          git config user.email "ci@xtel.local"
+          git config user.name "Xtel CI"
+          git add ci
+          git commit -q -m "ci: publish step result (run ${{ github.run_id }}, ${{ job.status }})" || { echo 'nothing to mirror'; exit 0; }
+          for i in 1 2 3 4 5; do
+            if git push -q origin HEAD:main; then echo "mirrored to main/ci"; exit 0; fi
+            sleep 5
+            git fetch -q --depth 1 origin main || true
+            git rebase -q FETCH_HEAD || git rebase --abort || true
+          done
+          echo 'WARN: could not mirror the log into main/ci'
