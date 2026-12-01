@@ -1,4 +1,7 @@
-run_id=46559949545
-commit=180256e9200b3f274657ea712783e34e469bca2d
-publish_status=failure
+run_id=46584445619
+commit=eee4f34167b68f7e51778d0375df41bb0b827217
+publish_status=success
 --- downloaded apks
+total 87252
+-rw-r--r-- 1 runner runner 44972192 Dec  1 06:35 Xtel-arm64-v8a.apk
+-rw-r--r-- 1 runner runner 44370088 Dec  1 06:35 Xtel-armeabi-v7a.apk
