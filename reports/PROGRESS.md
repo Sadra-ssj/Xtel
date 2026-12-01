@@ -42,14 +42,19 @@
 | [stage-15](stage-15-local-compile-verification.md) | 2026-11-30 | `f1cca8e` | تأیید محلی کامپایل: `:TMessagesProj:compileReleaseJavaWithJavac` و `:TMessagesProj_App:processAfatReleaseResources` هر دو **BUILD SUCCESSFUL** | — |
 | [stage-16](stage-16-ci-run-green.md) | 2026-11-30 | `0f5261f` | ران `46407008695` روی `76c531d` **success** (۳/۳ job)، ریلیز `xtel-18` با دو APK امضاشده؛ علت توقف = مخزن خصوصی + سهمیهٔ Actions | ۱۹ |
 | [stage-17](stage-17-splash-and-zip-sync.md) | 2026-11-30 | `4d8e6de` | ریشهٔ آبی‌های باقی‌مانده: `Xtel-patch.zip` کهنه (پچ R2 نداشت) → بازسازی زیپ + `make_zip.py --check`؛ اسپلش Xtel جای لوگوی تلگرام؛ ثبت موارد ۲۰–۲۴ | ۲۰، ۲۱ |
-| [stage-18](stage-18-full-width-messages.md) | 2026-11-30 | کامیت جاری | B5: پیام‌های تمام‌عرض؛ `XtelFullWidth` + سوییچ واقعی در Xtel Settings + عرض یکسان برای متن/عکس/ویدئو/فایل/لینک | ۹، ۷ |
+| [stage-18](stage-18-full-width-messages.md) | 2026-11-30 | `003642c` | B5: پیام‌های تمام‌عرض؛ `XtelFullWidth` + سوییچ واقعی در Xtel Settings + عرض یکسان برای متن/عکس/ویدئو/فایل/لینک | ۹، ۷ |
+| [stage-19](stage-19-unified-bubble-width.md) | 2026-12-01 | کامیت جاری | تعمیر B5: یک منبع واحد عرض در `XtelFullWidth`، رفع بیرون‌زدگی متن/ریپلای، مدیا با نسبت واقعی و سقف ارتفاع، رفع شکست پچ روی master ۱۳.۴.۰ | ۹ |
 
-## وضعیت فعلی (آخرین به‌روزرسانی: 2026-11-30, stage-18)
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-01, stage-19)
 
 - ۸ مورد ✅، ۱ مورد ⛔، ۹ مورد 🟡، ۶ مورد ❌ (۲۴ سطر) — جزئیات در `CHECKLIST.md`.
+- **stage-19 — تعمیر B5:** عرض حباب/متن/مدیا همه از `XtelFullWidth` می‌آید (`insetDp`، `bubbleWidth`،
+  `backgroundWidth`، `textWidth`). ریشهٔ بیرون‌زدگی متن و ریپلای: متن ۳۰dp پهن‌تر از حباب چیده می‌شد؛
+  عکس‌ها هم با هک `photoHeight = photoWidth*2` کشیده می‌شدند. هر دو حذف شد. همچنان تأییدنشدهٔ بصری.
 - **stage-18 — B5 پیاده شد:** `XtelFullWidth` (کلید `xtel_full_width`، پیش‌فرض خاموش)، سوییچ واقعی در
-  Xtel Settings، و یک عرض حباب برای همهٔ انواع پیام (`getMaxMessageTextWidth` + `getXtelFullWidthTarget()` +
-  `applyXtelFullWidth()`). آلبوم/ویدئوی گرد/استیکر استثنا هستند. تأیید بصری مانده.
+  Xtel Settings، و یک عرض حباب برای همهٔ انواع پیام. آلبوم/ویدئوی گرد/استیکر استثنا هستند.
+  بیلد `46529500851` هر دو APK را ساخت و امضا کرد ولی گام `Create GitHub Release` خطا داد؛ ریلیز تازه‌ای
+  منتشر نشد (آخرین ریلیز `xtel-21`).
 - مرحلهٔ بعد: `reports/BACKLOG.md` → B8 (فولدرها/Sort — شامل مورد ۲۲)، B9، B10، B6، بعد B12 (آیکون‌ها) و B13 (منوی آواتار).
 - **stage-17 — ریشهٔ گزارش تازهٔ کاربر:** `Xtel-patch.zip` از ۲۹-۱۱ به‌روز نشده بود (`grep xtelPinkifyBlueAccents` → ۰)، پس APK منتشرشده پچ‌های مرحلهٔ ۱۲ (R1/R2/D5/D7) را **نداشت**. آن پنج مورد «تأییدنشده» در واقع در بیلد نبودند. زیپ بازسازی شد (۴۹ ورودی) و `make_zip.py --check` سبز است؛ از این پس هر مرحله با `python3 patch_files/make_zip.py` بسته می‌شود.
 - **اسپلش (مورد ۲۱):** `drawable/xtel_splash_320.xml` (دایرهٔ صورتی + هواپیمای سفید) در هر دو استایل اسپلش وصل شد.

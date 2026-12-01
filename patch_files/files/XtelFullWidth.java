@@ -2,19 +2,39 @@ package org.telegram.ui.Components;
 
 import android.content.SharedPreferences;
 
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
+import org.telegram.ui.ChatActivity;
 
 /**
  * Xtel item 9: one full-width bubble for every message type.
  *
  * Off by default: when off, nothing in the chat changes. When on, text, captions, link previews,
- * files, photos and videos take the whole row width, so every bubble in a chat is the same width
- * and reaches the page edges. The switch lives in Xtel Settings and is stored on the device only.
+ * files, photos and videos take the whole row width, so every bubble in a chat is the same width.
+ * The switch lives in Xtel Settings and is stored on the device only.
+ *
+ * Every width in the feature is computed here and nowhere else. MessageObject asks for the text
+ * width and ChatMessageCell asks for the bubble width, both for the same row, so a bubble can never
+ * be measured with one formula and its text with another (that mismatch used to push text out of the
+ * bubble in a split-screen window). The numbers below mirror the cell's own drawing offsets:
+ * getBackgroundDrawableRight() draws the bubble 3dp inside backgroundWidth, and textX sits 11dp
+ * inside the bubble.
  */
 public final class XtelFullWidth {
 
     private static final String KEY = "xtel_full_width";
+
+    /** Gap kept between a bubble and the chat edge, in dp. */
+    public static final int EDGE_DP = 6;
+    /** ChatMessageCell draws the bubble 3dp inside backgroundWidth (getBackgroundDrawableRight). */
+    public static final int DRAW_INSET_DP = 3;
+    /** textX sits 11dp inside the bubble, on both sides. */
+    public static final int TEXT_PADDING_DP = 11;
+    /** The incoming avatar column a bubble starts after (getBackgroundDrawableLeft). */
+    public static final int AVATAR_DP = 48;
+    /** A bubble never gets narrower than this, so a tiny window still shows a readable message. */
+    private static final int MIN_BUBBLE_DP = 160;
 
     private static Boolean cached;
 
@@ -40,5 +60,37 @@ public final class XtelFullWidth {
             NotificationCenter.getInstance(a).postNotificationName(
                     NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_ALL);
         }
+    }
+
+    /**
+     * The column an incoming bubble starts after: the topics side menu or the avatar, nothing for an
+     * outgoing message, which is laid out from the right edge.
+     */
+    public static int insetDp(boolean incoming, boolean sideMenu, boolean avatar) {
+        if (!incoming) {
+            return 0;
+        }
+        if (sideMenu) {
+            return ChatActivity.SIDE_MENU_WIDTH;
+        }
+        if (avatar) {
+            return AVATAR_DP;
+        }
+        return 0;
+    }
+
+    /** Width the bubble covers: the chat row minus the incoming column and the gap on both edges. */
+    public static int bubbleWidth(int rowWidth, int insetDp) {
+        return Math.max(AndroidUtilities.dp(MIN_BUBBLE_DP), rowWidth - AndroidUtilities.dp(insetDp + EDGE_DP * 2));
+    }
+
+    /** The backgroundWidth that draws a bubble exactly bubbleWidth() wide. */
+    public static int backgroundWidth(int rowWidth, int insetDp, boolean media) {
+        return bubbleWidth(rowWidth, insetDp) + (media ? 0 : AndroidUtilities.dp(DRAW_INSET_DP));
+    }
+
+    /** Width of the text inside a bubble: the bubble minus its padding, so text cannot leave it. */
+    public static int textWidth(int rowWidth, int insetDp) {
+        return Math.max(AndroidUtilities.dp(60), bubbleWidth(rowWidth, insetDp) - AndroidUtilities.dp(TEXT_PADDING_DP * 2));
     }
 }

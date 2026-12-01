@@ -86,12 +86,17 @@
 - **بعدش (اختیاری):** «Copy as quote»، «Forward without author»، «Save to Saved Messages» اگر در PDF نمونه دیده شده بود.
 - **ریسک:** متوسط (id جدید در `ChatActivity`؛ باید با `onItemClick` و `ActionMode` هم‌خوان باشد).
 
-## B5 — مورد ۹: پیام‌های تمام‌عرض ✅ (stage-18)
+## B5 — مورد ۹: پیام‌های تمام‌عرض ✅ (stage-18، تعمیر stage-19)
 - **انجام شد:** `XtelFullWidth` (کلید `xtel_full_width`، پیش‌فرض خاموش) + سوییچ واقعی در Xtel Settings +
   عرض یکسان برای متن/نقل‌قول/کپشن/لینک‌پرویو/فایل/عکس/ویدئو از طریق `getMaxMessageTextWidth()`،
   `getXtelFullWidthTarget()` و `applyXtelFullWidth()`.
+- **تعمیر stage-19:** عرض حباب/متن/مدیا فقط از `XtelFullWidth` (`insetDp`/`bubbleWidth`/`backgroundWidth`/
+  `textWidth`) می‌آید. متن قبلاً ۳۰dp پهن‌تر از حباب چیده می‌شد (بیرون‌زدگی متن و ریپلای) و عکس‌ها با
+  `photoHeight = photoWidth*2 + dp(20)` کشیده می‌شدند؛ هر دو حذف شد. لنگر بند ۱۷ هم برای master ۱۳.۴.۰
+  اصلاح شد تا پچ با تغییرهای upstream نشکند.
 - **مستثنا با دلیل:** آلبوم (گرید چندسلولی)، ویدئوی گرد، استیکر و پیام‌های سیستمی/تاریخ.
-- **مانده:** تأیید بصری کاربر روی APK تازه — [stage-18](stage-18-full-width-messages.md).
+- **مانده:** تأیید بصری کاربر روی APK تازه — [stage-18](stage-18-full-width-messages.md)،
+  [stage-19](stage-19-unified-bubble-width.md).
 
 ## B6 — مورد ۸: کنسل واقعی دانلود ویدئو در پخش
 - **متن PDF (تأیید‌شده):** وقتی دانلود ویدئو در حال پخش شروع می‌شود، باید امکان کنسل واقعی وجود داشته باشد و دانلود **خودکار ادامه پیدا نکند**.

@@ -398,13 +398,9 @@ replace_exact(DIALOGS,
 
 # 17. deleting a chat also drops its draft on the server, so an unsent message can never bring the chat back
 replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java",
-              "            if (onlyHistory == 0) {\n"
+              "                getMediaDataController().cleanDraft(did, 0, false);\n",
               "                getMediaDataController().cleanDraft(did, 0, false);\n"
-              "            }",
-              "            if (onlyHistory == 0) {\n"
-              "                getMediaDataController().cleanDraft(did, 0, false);\n"
-              "                getMediaDataController().clearDraftOnServer(did);\n"
-              "            }")
+              "                getMediaDataController().clearDraftOnServer(did);\n")
 replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java",
               "    public void beginTransaction() {",
               "    public void clearDraftOnServer(long dialogId) {\n"
@@ -732,8 +728,9 @@ for rel in ("TMessagesProj/src/main/res/values-v31/styles.xml", "TMessagesProj/s
 print("ok  item 21: Xtel splash icon on the light and dark launch screen")
 
 # 31. B5 / item 9: full-width messages. Every bubble - text, caption, link preview, file, photo, video -
-#     takes the whole row width and they all share one width, edge to edge. Off by default and switched
-#     from Xtel Settings (org.telegram.ui.Components.XtelFullWidth), so stock Telegram bubbles stay one tap away.
+#     spans the chat row, and all of them take their width from XtelFullWidth: one row, one bubble width,
+#     one text width. Off by default and switched from Xtel Settings, so stock Telegram bubbles stay one
+#     tap away.
 shutil.copy(os.path.join(FILES, "XtelFullWidth.java"),
             path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelFullWidth.java"))
 print("ok  XtelFullWidth.java added")
@@ -751,12 +748,17 @@ replace_exact(MESSAGE_OBJECT,
               "        generatedWithCompactMode = isCompactMode();\n"
               "        generatedWithXtelFullWidth = org.telegram.ui.Components.XtelFullWidth.isEnabled();\n"
               "        if (generatedWithXtelFullWidth) {\n"
-              "            // Xtel item 9: text, quotes, captions and link previews wrap at the whole row, so the\n"
-              "            // bubble can be as wide as the page and no blank space is left beside the text\n"
-              "            return Math.max(dp(120), generatedWithMinSize - dp(28) - (sideMenuEnabled ? dp(ChatActivity.SIDE_MENU_WIDTH) : 0));\n"
+              "            // Xtel item 9: text wraps at the width a full-width bubble leaves inside itself, and that\n"
+              "            // number comes from XtelFullWidth - the same class ChatMessageCell asks for the bubble\n"
+              "            // width - so a message can never be measured with two different formulas (that mismatch\n"
+              "            // pushed text out of its bubble, most visibly in a split-screen window).\n"
+              "            final boolean xfIncoming = !isOutOwner();\n"
+              "            final boolean xfAvatar = xfIncoming && (messageOwner == null || !messageOwner.isThreadMessage) && needDrawAvatarInternal();\n"
+              "            final int xfInset = org.telegram.ui.Components.XtelFullWidth.insetDp(xfIncoming, sideMenuEnabled, xfAvatar);\n"
+              "            return org.telegram.ui.Components.XtelFullWidth.textWidth(getParentWidth(), xfInset);\n"
               "        }\n"
               "        // compact mode: incoming messages span the whole chat with 16dp on each side\n")
-print("ok  item 9: message text wraps at the full row width")
+print("ok  item 9: message text wraps at the width one full-width bubble leaves")
 
 CELL = "TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java"
 replace_exact(CELL,
@@ -769,22 +771,40 @@ replace_exact(CELL,
               "                    maxWidth = getCompactContentWidth();\n"
               "                }\n"
               "                if (org.telegram.ui.Components.XtelFullWidth.isEnabled()) {\n"
-              "                    maxWidth = getXtelFullWidthTarget();\n"
+              "                    // item 9: the text gets the inside of a full-width bubble, from the same class the\n"
+              "                    // bubble width comes from, so it can never be drawn past the bubble's edge\n"
+              "                    maxWidth = getXtelFullWidthTextWidth();\n"
               "                }\n")
+print("ok  item 9: text is measured inside the bubble")
+
 replace_exact(CELL,
-              "                    if (useFullWidth && isCompactLayout()) {\n"
-              "                        photoWidth = getCompactContentWidth();\n"
-              "                        photoHeight = photoWidth + dp(100);\n"
-              "                    }\n",
-              "                    if (useFullWidth && isCompactLayout()) {\n"
-              "                        photoWidth = getCompactContentWidth();\n"
-              "                        photoHeight = photoWidth + dp(100);\n"
-              "                    }\n"
-              "                    if (org.telegram.ui.Components.XtelFullWidth.isEnabled() && currentMessagesGroup == null && messageObject.type != MessageObject.TYPE_ROUND_VIDEO) {\n"
-              "                        // item 9: a photo, video or gif takes the whole row; the height follows the picture's ratio\n"
-              "                        photoWidth = getXtelFullWidthTarget();\n"
-              "                        photoHeight = photoWidth * 2 + dp(20);\n"
-              "                    }\n")
+              "                        photoHeight = h;\n"
+              "                        photoWidth = w;\n"
+              "                        currentCaption = messageObject.caption;\n",
+              "                        photoHeight = h;\n"
+              "                        photoWidth = w;\n"
+              "                        currentCaption = messageObject.caption;\n"
+              "\n"
+              "                        if (org.telegram.ui.Components.XtelFullWidth.isEnabled() && currentMessagesGroup == null && messageObject.type != MessageObject.TYPE_ROUND_VIDEO) {\n"
+              "                            // item 9: a photo or a video fills the row using the width one bubble leaves\n"
+              "                            // for its picture, and keeps its own ratio, so it is never stretched. A picture\n"
+              "                            // too tall for the row keeps its height and gets narrower instead: a wide bubble\n"
+              "                            // around a thin picture is what looked broken before.\n"
+              "                            final int xfMediaWidth = getXtelFullWidthBubble() - dp(8);\n"
+              "                            if (photoWidth > 0 && photoHeight > 0 && photoWidth != xfMediaWidth) {\n"
+              "                                final int xfMaxHeight = Math.max(dp(120), Math.min((int) (xfMediaWidth * 1.25f), AndroidUtilities.displaySize.y * 3 / 5));\n"
+              "                                int xfWidth = xfMediaWidth;\n"
+              "                                int xfHeight = Math.round(photoHeight * (xfMediaWidth / (float) photoWidth));\n"
+              "                                if (xfHeight > xfMaxHeight) {\n"
+              "                                    xfHeight = xfMaxHeight;\n"
+              "                                    xfWidth = Math.round(xfMaxHeight * (photoWidth / (float) photoHeight));\n"
+              "                                }\n"
+              "                                photoWidth = xfWidth;\n"
+              "                                photoHeight = xfHeight;\n"
+              "                            }\n"
+              "                        }\n")
+print("ok  item 9: photos and videos fill the row and keep their ratio")
+
 replace_exact(CELL,
               "    int getCompactContentWidth() {\n"
               "        return (AndroidUtilities.isTablet() ? AndroidUtilities.getMinTabletSide() : getParentWidth()) - dp(MessageObject.COMPACT_IN_HORIZONTAL_PADDING * 2) - getCompactSideMenuWidth();\n"
@@ -792,22 +812,36 @@ replace_exact(CELL,
               "    int getCompactContentWidth() {\n"
               "        return (AndroidUtilities.isTablet() ? AndroidUtilities.getMinTabletSide() : getParentWidth()) - dp(MessageObject.COMPACT_IN_HORIZONTAL_PADDING * 2) - getCompactSideMenuWidth();\n"
               "    }\n\n"
-              "    /** Xtel item 9: the row width a full-width bubble fills, with the avatar and the topics side menu left out. */\n"
-              "    public int getXtelFullWidthTarget() {\n"
-              "        int width = AndroidUtilities.isTablet() ? AndroidUtilities.getMinTabletSide() : getParentWidth();\n"
-              "        width -= dp(10);\n"
-              "        if (currentMessageObject != null && !currentMessageObject.isOutOwner()) {\n"
-              "            if (isSideMenuLeftMargin()) {\n"
-              "                width -= dp(ChatActivity.SIDE_MENU_WIDTH);\n"
-              "            } else if (isAvatarVisible) {\n"
-              "                width -= dp(48);\n"
-              "            }\n"
+              "    /**\n"
+              "     * Xtel item 9: the column an incoming bubble starts after, exactly as getBackgroundDrawableLeft()\n"
+              "     * reserves it - the topics menu, or the avatar in a chat that draws one.\n"
+              "     */\n"
+              "    private int getXtelFullWidthInset() {\n"
+              "        if (currentMessageObject == null || currentMessageObject.isOutOwner()) {\n"
+              "            return 0;\n"
               "        }\n"
-              "        return Math.max(dp(120), width);\n"
+              "        if (isSideMenuLeftMargin()) {\n"
+              "            return ChatActivity.SIDE_MENU_WIDTH;\n"
+              "        }\n"
+              "        final boolean avatarColumn = isAvatarVisible && (isChat || currentMessageObject.isRepostPreview || currentMessageObject.forceAvatar || currentMessageObject.messageOwner.guestchat_via_from != null || currentMessageObject.getDialogId() == UserObject.VERIFY);\n"
+              "        return avatarColumn ? org.telegram.ui.Components.XtelFullWidth.AVATAR_DP : 0;\n"
+              "    }\n\n"
+              "    /** Xtel item 9: the backgroundWidth that draws the bubble across the chat row. */\n"
+              "    public int getXtelFullWidthTarget() {\n"
+              "        return org.telegram.ui.Components.XtelFullWidth.backgroundWidth(getParentWidth(), getXtelFullWidthInset(), mediaBackground);\n"
+              "    }\n\n"
+              "    /** Xtel item 9: the width of the bubble itself, for media that adds its own 8dp inside it. */\n"
+              "    public int getXtelFullWidthBubble() {\n"
+              "        return org.telegram.ui.Components.XtelFullWidth.bubbleWidth(getParentWidth(), getXtelFullWidthInset());\n"
+              "    }\n\n"
+              "    /** Xtel item 9: the width a text layout gets inside that bubble. */\n"
+              "    public int getXtelFullWidthTextWidth() {\n"
+              "        return org.telegram.ui.Components.XtelFullWidth.textWidth(getParentWidth(), getXtelFullWidthInset());\n"
               "    }\n\n"
               "    /**\n"
-              "     * Xtel item 9: one bubble width for the whole chat. Whatever the message is, its background grows\n"
-              "     * to the row width, so text, photos, videos, files and links all line up on both edges.\n"
+              "     * Xtel item 9: one bubble width for the whole chat, so text, files and links line up on both edges\n"
+              "     * whatever their length. The width and the ceiling both come from XtelFullWidth, and no bubble is\n"
+              "     * ever measured past the row, so a narrow window or the topics column cannot push it off the chat.\n"
               "     */\n"
               "    private void applyXtelFullWidth() {\n"
               "        if (!org.telegram.ui.Components.XtelFullWidth.isEnabled() || currentMessageObject == null) {\n"
@@ -824,17 +858,24 @@ replace_exact(CELL,
               "            return;\n"
               "        }\n"
               "        final int target = getXtelFullWidthTarget();\n"
-              "        if (backgroundWidth < target) {\n"
-              "            backgroundWidth = target;\n"
-              "            if (availableTimeWidth > 0) {\n"
-              "                availableTimeWidth = Math.max(availableTimeWidth, target - dp(64));\n"
+              "        if (mediaBackground) {\n"
+              "            // a picture keeps the width its own ratio allows, it is only stopped before the chat edge\n"
+              "            if (backgroundWidth > target) {\n"
+              "                backgroundWidth = target;\n"
               "            }\n"
+              "        } else if (backgroundWidth < target) {\n"
+              "            backgroundWidth = target;\n"
+              "        }\n"
+              "        if (availableTimeWidth > dp(60)) {\n"
+              "            availableTimeWidth = Math.max(dp(60), Math.min(availableTimeWidth, getXtelFullWidthTextWidth()));\n"
               "        }\n"
               "    }\n")
+print("ok  item 9: every bubble is measured to one full row width")
+
 replace_exact(CELL,
               "        highlightCaptionToSetStart = highlightCaptionToSetEnd = -1;\n\n        updateFlagSecure();\n    }\n\n    public void checkPollFileState() {\n",
               "        highlightCaptionToSetStart = highlightCaptionToSetEnd = -1;\n\n        applyXtelFullWidth();\n        updateFlagSecure();\n    }\n\n    public void checkPollFileState() {\n")
-print("ok  item 9: every bubble is measured to one full row width")
+print("ok  item 9: one width applied to every bubble")
 
 print("ok  B3: XtelSettingsActivity + Settings row + side menu")
 print("ok  B4: Select All action")
