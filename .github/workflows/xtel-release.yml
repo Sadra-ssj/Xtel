@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 18 - full-width message bubbles behind the Xtel Settings switch (item 9)
+# build marker: stage 19 - one width for every full-width bubble, text and media (item 9)
 
 on:
   workflow_dispatch:
