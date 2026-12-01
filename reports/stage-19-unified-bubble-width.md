@@ -51,7 +51,8 @@ stage-18 پیش از محاسبهٔ استوک، `photoWidth = target; photoHeig
 | `backgroundWidth(row, inset, media)` | همان عرض + ۳dp که سلول هنگام رسم داخل خودش می‌برد (`getBackgroundDrawableRight`) |
 | `textWidth(row, inset)` | `bubbleWidth − ۲۲dp` = عرض متن داخل حباب، با پدینگ ۱۱dp از هر طرف (`textX`) |
 
-ثابت‌ها: `EDGE_DP=6`، `DRAW_INSET_DP=3`، `TEXT_PADDING_DP=11`، `AVATAR_DP=48`، کف `MIN_BUBBLE_DP=160`.
+ثابت‌ها: `EDGE_DP=6`، `DRAW_INSET_DP=3`، `TEXT_PADDING_DP=11`، `AVATAR_DP=48`. (کف `MIN_BUBBLE_DP=160`
+در ادامه حذف شد — بخش «بررسی عرض با اسکریپت».)
 
 ### ب) `MessageObject.getMaxMessageTextWidth()`
 
@@ -96,8 +97,84 @@ upstream هم نشکند. بدون این، **بیلد بعدی روی CI هم �
   (آخرین ریلیز همان `xtel-21`). این مرحله یک بیلد تازه می‌گیرد تا هم اصلاح‌ها منتشر شوند و هم اگر
   خطای انتشار تکرار شد، دوباره دیده شود.
 
+## نتیجهٔ بیلد stage-19 (ران `46559949545` روی `180256e`) — شکست، و علتش کد ما نبود
+
+| بررسی | نتیجه |
+|---|---|
+| گام `Apply Xtel patches` | **success** — هر ۵۰ ورودی روی master تازه نشست |
+| گام `Make sure the app is com.xtel.app` | success |
+| گام `Build release APK` (هر دو ABI) | **failure** پس از ۱m۱۲s |
+| گام `Create GitHub Release` | failure (چون APK نبود) |
+| ریلیز تازه | ساخته نشد؛ `releases/latest` هنوز **`xtel-21`** است |
+
+خطا از لاگ gradle (`ci/gradle-arm64-v8a.tail.log`):
+
+```
+* What went wrong:
+A problem occurred evaluating project ':TMessagesProj'.
+> Failed to apply plugin 'com.android.internal.library'.
+   > The option 'android.defaults.buildfeatures.buildconfig' is deprecated.
+     The current default is 'false'.
+     It was removed in version 9.0 of the Android Gradle plugin.
+BUILD FAILED in 1m 12s
+```
+
+**ریشه:** یک ساعت پیش از شروع ران، upstream `DrKLO/Telegram` کامیت `378037ad` («update to 13.4.0 (7371)»،
+2026-12-01 05:17 +0400) را push کرد که Android Gradle plugin را از **8.13.2** به **9.5.2** و Gradle را از
+**8.13** به **9.9.2** برد، ولی خط `android.defaults.buildfeatures.buildconfig=true` را در
+`gradle.properties` جا گذاشت. AGP 9 این گزینه را حذف کرده و **پروژه را اصلاً configure نمی‌کند** — یعنی خطا
+پیش از کامپایل هر خط جاوا رخ می‌دهد. ران stage-18 سه ساعت قبل‌تر روی `5fc363df` (13.3.1، AGP 8.13.2) ساخته
+شده بود؛ پس این یک **رگرسیون upstream** است، نه اثر پچ‌های Xtel (گام اعمال پچ سبز بود).
+
+**اصلاح (در همین مرحله):** یک گام تازه در ورک‌فلو پیش از بیلد، همان خط را با `sed` از `src/gradle.properties`
+حذف می‌کند. `TMessagesProj/build.gradle` خودش `buildFeatures { buildConfig true }` دارد، پس حذف این خط
+عمومی هیچ چیزی را خاموش نمی‌کند. `sed` idempotent است: اگر upstream خودش خط را بردارد، گام بی‌اثر و بی‌خطا
+می‌مانَد. در `reports/DEFECTS.md` به‌عنوان **D10** ثبت شد.
+
+## بررسی عرض با اسکریپت (`tools/check_full_width.py`)
+
+عددها از خود `patch_files/files/XtelFullWidth.java` خوانده می‌شوند (نه کپی دستی)، بعد چهار تابع عیناً
+بازپخش و `dp()` مثل `AndroidUtilities.dp()` کوتاه می‌شود. برای هر حالت چک می‌شود: حباب بعد از ستون ورودی
+داخل ردیف بماند، متن + ۲×۱۱dp داخل حباب بماند، و عرض مدیا (حباب − ۸dp) مثبت بماند.
+
+**اجرای اول — ۵ مورد از ۲۵ مورد رد شد:**
+
+```
+360dp split @3 incoming, avatar      row 540  bubble 480  text 414  FAIL: bubble past the row by 84px; text past the row by 120px
+360dp split @3 outgoing, topics      row 540  bubble 480  text 414  FAIL: bubble past the row by 153px; text past the row by 189px
+412dp split @2.62 incoming, avatar   row 540  bubble 420  text 363  FAIL: bubble past the row by 6px; text past the row by 35px
+412dp split @2.62 outgoing, topics   row 540  bubble 420  text 363  FAIL: bubble past the row by 66px; text past the row by 95px
+480dp split @3 outgoing, topics      row 720  bubble 480  text 414  FAIL: text past the row by 9px
+```
+
+**علت:** کف `MIN_BUBBLE_DP=160` با `Math.max` **بر** عرض واقعی ردیف پیروز می‌شد. در صفحهٔ تقسیم‌شده،
+ردیف ۱۸۰dp است؛ با ستون آواتار (۴۸dp) یا ستون تاپیک (۷۱dp) فضای واقعی ۱۲۰dp یا ۹۷dp می‌شود، ولی حباب
+۱۶۰dp می‌مانْد و از لبهٔ چت بیرون می‌زد — همان بیرون‌زدگی‌ای که کاربر در صفحهٔ تقسیم‌شده گزارش کرده بود.
+
+**اصلاح:** کف از `bubbleWidth()` و کف ۶۰dp از `textWidth()` برداشته شد (کمینه `1dp` شد). در عرض‌های واقعی
+گوشی این کف هیچ‌وقت فعال نمی‌شد، پس ظاهر عادی تغییر نمی‌کند؛ فقط پنجرهٔ باریک دیگر نمی‌تواند حبابی پهن‌تر
+از ردیف خودش بسازد. قاعده در کد نوشته شد: **ردیف همیشه سقف است.**
+
+**اجرای دوم — ۲۵ از ۲۵ مورد سبز (`exit=0`):**
+
+| عرض صفحه | density | ردیف (px) | حباب ورودی+آواتار | متن | حباب منوی تاپیک | متن |
+|---|---|---|---|---|---|---|
+| ۳۶۰dp | ۳ | ۱۰۸۰ | ۹۰۰ | ۸۳۴ | ۸۳۱ | ۷۶۵ |
+| ۴۱۲dp | ۲.۶۲۵ | ۱۰۸۱ | ۹۲۴ | ۸۶۷ | ۸۶۴ | ۸۰۷ |
+| ۴۸۰dp | ۳ | ۱۴۴۰ | ۱۲۶۰ | ۱۱۹۴ | ۱۱۹۱ | ۱۱۲۵ |
+| ۳۶۰dp تقسیم‌شده | ۳ | ۵۴۰ | ۳۶۰ | ۲۹۴ | ۲۹۱ | ۲۲۵ |
+| ۴۱۲dp تقسیم‌شده | ۲.۶۲۵ | ۵۴۰ | ۳۸۳ | ۳۲۶ | ۳۲۳ | ۲۶۶ |
+| ۴۸۰dp تقسیم‌شده | ۳ | ۷۲۰ | ۵۴۰ | ۴۷۴ | ۴۷۱ | ۴۰۵ |
+| پنجرهٔ ۲۲۰dp | ۲ | ۴۴۰ | ۳۲۰ | ۲۷۶ | — | — |
+
+در همهٔ حالت‌ها متن **دقیقاً ۲۲dp** باریک‌تر از حباب است و حباب ۱۲dp از ردیف کم می‌کند (۶dp از هر طرف)،
+پس `text + 11dp` هرگز از حباب بیرون نمی‌زند. این یک بررسی ریاضی/ساختاری است، نه مشاهدات روی دستگاه.
+
 ## مانده
 
+- **بیلد تازه:** با مارکر `stage 19b` یک ران دیگر شروع می‌شود؛ نتیجه در `reports/PROGRESS.md` ثبت می‌شود.
+  اگر گام `Create GitHub Release` باز هم بشکند (مثل `46529500851`)، APK از artifactهای همان ران قابل
+  برداشت است ولی ریلیز تازه ساخته نمی‌شود.
 - **تأیید بصری روی APK:** هم‌عرض‌بودن متن/عکس/فایل، نبود بیرون‌زدگی در ریپلای، درست‌بودن چپ‌چین/راست‌چین
   متن فارسی، و برگشت فوری با خاموش‌کردن سوییچ. اگر جایی هنوز به‌هم ریخت، عددهای `XtelFullWidth`
   (`EDGE_DP`/`TEXT_PADDING_DP`/`AVATAR_DP`) تنها نقطهٔ اصلاح‌اند — نه جای دیگر.

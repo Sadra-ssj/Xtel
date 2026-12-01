@@ -33,8 +33,6 @@ public final class XtelFullWidth {
     public static final int TEXT_PADDING_DP = 11;
     /** The incoming avatar column a bubble starts after (getBackgroundDrawableLeft). */
     public static final int AVATAR_DP = 48;
-    /** A bubble never gets narrower than this, so a tiny window still shows a readable message. */
-    private static final int MIN_BUBBLE_DP = 160;
 
     private static Boolean cached;
 
@@ -79,9 +77,16 @@ public final class XtelFullWidth {
         return 0;
     }
 
-    /** Width the bubble covers: the chat row minus the incoming column and the gap on both edges. */
+    /**
+     * Width the bubble covers: the chat row minus the incoming column and the gap on both edges.
+     *
+     * There is no minimum width on purpose. A minimum used to keep the bubble readable in a wide row,
+     * but it won over a narrow one: in a split-screen window with the avatar or the topics column the
+     * row can be 180dp, so a 160dp floor made the bubble wider than the row and pushed its own text
+     * off the chat. The row is always the ceiling; below 1dp there is nothing left to lay out anyway.
+     */
     public static int bubbleWidth(int rowWidth, int insetDp) {
-        return Math.max(AndroidUtilities.dp(MIN_BUBBLE_DP), rowWidth - AndroidUtilities.dp(insetDp + EDGE_DP * 2));
+        return Math.max(AndroidUtilities.dp(1), rowWidth - AndroidUtilities.dp(insetDp + EDGE_DP * 2));
     }
 
     /** The backgroundWidth that draws a bubble exactly bubbleWidth() wide. */
@@ -89,8 +94,12 @@ public final class XtelFullWidth {
         return bubbleWidth(rowWidth, insetDp) + (media ? 0 : AndroidUtilities.dp(DRAW_INSET_DP));
     }
 
-    /** Width of the text inside a bubble: the bubble minus its padding, so text cannot leave it. */
+    /**
+     * Width of the text inside a bubble: the bubble minus its padding, so text cannot leave it.
+     * The floor is 1dp for the same reason bubbleWidth() has none: a floor bigger than the bubble
+     * would be the very overflow this method exists to prevent.
+     */
     public static int textWidth(int rowWidth, int insetDp) {
-        return Math.max(AndroidUtilities.dp(60), bubbleWidth(rowWidth, insetDp) - AndroidUtilities.dp(TEXT_PADDING_DP * 2));
+        return Math.max(AndroidUtilities.dp(1), bubbleWidth(rowWidth, insetDp) - AndroidUtilities.dp(TEXT_PADDING_DP * 2));
     }
 }

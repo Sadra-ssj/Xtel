@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 19 - one width for every full-width bubble, text and media (item 9)
+# build marker: stage 19b - the bubble floor obeys the row, and the build survives Telegram 13.4.0 on AGP 9
 
 on:
   workflow_dispatch:
@@ -86,6 +86,21 @@ jobs:
         run: |
           git clone --depth 1 --recursive --shallow-submodules https://github.com/DrKLO/Telegram.git src
           cd src && git log -1 --format='commit %h %cd'
+
+      - name: Drop the gradle option Android Gradle plugin 9 removed
+        run: |
+          set -e
+          # Telegram 13.4.0 (378037a) moved to Android Gradle plugin 9.5.2 and Gradle 9.9.2 but left
+          # android.defaults.buildfeatures.buildconfig=true in gradle.properties. AGP 9 removed that
+          # option and refuses to configure the project at all, so run 46559949545 died in 1m12s
+          # before compiling a single line. TMessagesProj/build.gradle already sets buildFeatures {
+          # buildConfig true }, so this global line only has to go. sed is idempotent: once upstream
+          # deletes the line itself this step does nothing and never fails.
+          sed -i '/^android\.defaults\.buildfeatures\.buildconfig=/d' src/gradle.properties
+          if grep -q 'defaults.buildfeatures.buildconfig' src/gradle.properties; then
+            echo 'the deprecated option is still there'; exit 1
+          fi
+          echo 'gradle.properties is safe for AGP 9'
 
       - name: Apply Xtel patches (fails at once if anything does not match)
         run: python3 patch/apply_patches.py src patch/files
