@@ -29,89 +29,89 @@ The google-services Gradle plugin needs to be applied on a project with com.andr
 --I- Using the AGConnect-Config file: /home/runner/work/Xtel/Xtel/src/TMessagesProj_AppHuawei/agconnect-services.json
 --W- The variant: afatRelease, Use the json file: /home/runner/work/Xtel/Xtel/src/TMessagesProj_AppHuawei/agconnect-services.json
 
-> Task :TMessagesProj_Modules:media3:media-lib-common:preBuild UP-TO-DATE
 > Task :jlatexmath:preBuild UP-TO-DATE
-> Task :jlatexmath:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-common:preBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-common:preReleaseBuild UP-TO-DATE
+> Task :jlatexmath:preReleaseBuild UP-TO-DATE
 > Task :TMessagesProj_App:preBuild UP-TO-DATE
 > Task :TMessagesProj_App:preAfatReleaseBuild UP-TO-DATE
 > Task :TMessagesProj:checkVisibility
 > Task :TMessagesProj:preBuild
 > Task :TMessagesProj:preStandaloneBuild
-> Task :TMessagesProj_App:mergeAfatReleaseJniLibFolders
 > Task :TMessagesProj_Modules:media3:media-lib-common:mergeReleaseJniLibFolders
-> Task :TMessagesProj_Modules:media3:media-lib-container:preBuild UP-TO-DATE
 > Task :jlatexmath:mergeReleaseJniLibFolders
-> Task :TMessagesProj_Modules:media3:media-lib-container:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_App:mergeAfatReleaseJniLibFolders
 > Task :TMessagesProj_Modules:media3:media-lib-common:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-container:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-container:preReleaseBuild UP-TO-DATE
 > Task :jlatexmath:mergeReleaseNativeLibs NO-SOURCE
-> Task :TMessagesProj_Modules:media3:media-lib-container:mergeReleaseJniLibFolders
 > Task :jlatexmath:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-container:mergeReleaseJniLibFolders
 > Task :TMessagesProj_Modules:media3:media-lib-common:copyReleaseJniLibsProjectOnly
 > Task :TMessagesProj_Modules:media3:media-lib-database:preBuild UP-TO-DATE
-> Task :TMessagesProj_Modules:media3:media-lib-container:mergeReleaseNativeLibs NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:preBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:preReleaseBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-database:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-container:mergeReleaseNativeLibs NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-container:copyReleaseJniLibsProjectOnly
 > Task :TMessagesProj_Modules:media3:media-lib-decoder:preBuild UP-TO-DATE
-> Task :TMessagesProj_Modules:media3:media-lib-decoder:preReleaseBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-database:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:preReleaseBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:mergeReleaseJniLibFolders
-> Task :TMessagesProj_Modules:media3:media-lib-datasource:mergeReleaseNativeLibs NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-database:mergeReleaseNativeLibs NO-SOURCE
-> Task :TMessagesProj_Modules:media3:media-lib-datasource:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-database:copyReleaseJniLibsProjectOnly
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:preBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:preReleaseBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseJniLibFolders
-> Task :TMessagesProj_Modules:media3:media-lib-database:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:copyReleaseJniLibsProjectOnly
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:preBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:preReleaseBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseJniLibFolders
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:mergeReleaseJniLibFolders
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:mergeReleaseNativeLibs NO-SOURCE
-> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:copyReleaseJniLibsProjectOnly
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:preBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder:copyReleaseJniLibsProjectOnly
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:preBuild UP-TO-DATE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:preReleaseBuild UP-TO-DATE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:preReleaseBuild UP-TO-DATE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseJniLibFolders
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:mergeReleaseJniLibFolders
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:preBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:mergeReleaseJniLibFolders
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:mergeReleaseNativeLibs NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:mergeReleaseNativeLibs NO-SOURCE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:copyReleaseJniLibsProjectOnly
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:copyReleaseJniLibsProjectOnly
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:copyReleaseJniLibsProjectOnly
-> Task :TMessagesProj_Modules:media3:media-lib-extractor:preBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-session:preBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-session:preReleaseBuild UP-TO-DATE
-> Task :TMessagesProj_Modules:media3:media-lib-extractor:preReleaseBuild UP-TO-DATE
-> Task :jlatexmath:prepareReleaseArtProfile
-> Task :TMessagesProj_Modules:media3:media-lib-common:prepareReleaseArtProfile
-> Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseJniLibFolders
-> Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseNativeLibs NO-SOURCE
-> Task :TMessagesProj_Modules:media3:media-lib-container:prepareReleaseArtProfile
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:copyReleaseJniLibsProjectOnly
 > Task :TMessagesProj_Modules:media3:media-lib-extractor:mergeReleaseJniLibFolders
-> Task :TMessagesProj_Modules:media3:media-lib-session:copyReleaseJniLibsProjectOnly
 > Task :TMessagesProj_Modules:media3:media-lib-extractor:mergeReleaseNativeLibs NO-SOURCE
-> Task :TMessagesProj_Modules:media3:media-lib-database:prepareReleaseArtProfile
-> Task :TMessagesProj_Modules:media3:media-lib-datasource:prepareReleaseArtProfile
+> Task :jlatexmath:prepareReleaseArtProfile
+> Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-common:prepareReleaseArtProfile
 > Task :TMessagesProj_Modules:media3:media-lib-extractor:copyReleaseJniLibsProjectOnly
-> Task :TMessagesProj_Modules:media3:media-lib-decoder:prepareReleaseArtProfile
+> Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-database:prepareReleaseArtProfile
+> Task :TMessagesProj_Modules:media3:media-lib-session:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-container:prepareReleaseArtProfile
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:prepareReleaseArtProfile
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:prepareReleaseArtProfile
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:prepareReleaseArtProfile
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:prepareReleaseArtProfile
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:prepareReleaseArtProfile
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:prepareReleaseArtProfile
 > Task :TMessagesProj_Modules:media3:media-lib-extractor:prepareReleaseArtProfile
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:prepareReleaseArtProfile
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:prepareReleaseArtProfile
 > Task :TMessagesProj_Modules:media3:media-lib-session:prepareReleaseArtProfile
 > Task :jlatexmath:generateReleaseBuildConfig FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-common:generateReleaseBuildConfig FROM-CACHE
 > Task :jlatexmath:generateReleaseResValues FROM-CACHE
-> Task :jlatexmath:generateReleaseResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-common:generateReleaseResValues FROM-CACHE
+> Task :jlatexmath:generateReleaseResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-common:generateReleaseResources FROM-CACHE
 > Task :jlatexmath:packageReleaseResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-common:packageReleaseResources FROM-CACHE
@@ -123,12 +123,12 @@ The google-services Gradle plugin needs to be applied on a project with com.andr
 > Task :TMessagesProj_Modules:media3:media-lib-container:generateReleaseResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-container:packageReleaseResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-container:processReleaseNavigationResources FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-common:parseReleaseLocalResources FROM-CACHE
 > Task :jlatexmath:parseReleaseLocalResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-container:parseReleaseLocalResources FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-common:generateReleaseRFile FROM-CACHE
-> Task :jlatexmath:generateReleaseRFile FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-common:parseReleaseLocalResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-container:generateReleaseRFile FROM-CACHE
+> Task :jlatexmath:generateReleaseRFile FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-common:generateReleaseRFile FROM-CACHE
 > Task :jlatexmath:javaPreCompileRelease FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-container:javaPreCompileRelease FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-common:javaPreCompileRelease FROM-CACHE
@@ -188,6 +188,11 @@ The google-services Gradle plugin needs to be applied on a project with com.andr
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:processReleaseNavigationResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:parseReleaseLocalResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:generateReleaseRFile FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:javaPreCompileRelease FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseBuildConfig FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseResValues FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseResources FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:packageReleaseResources FROM-CACHE
 
 > Task :TMessagesProj:configureCMakeRelWithDebInfo[arm64-v8a]
 C/C++: CMake Warning (dev) in CMakeLists.txt:
@@ -200,11 +205,6 @@ C/C++:   CMake is pretending there is a "project(Project)" command on the first
 C/C++:   line.
 C/C++: This warning is for project developers.  Use -Wno-dev to suppress it.
 
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:javaPreCompileRelease FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseBuildConfig FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseResValues FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseResources FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:packageReleaseResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:processReleaseNavigationResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:parseReleaseLocalResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseRFile FROM-CACHE
@@ -217,35 +217,35 @@ C/C++: This warning is for project developers.  Use -Wno-dev to suppress it.
 > Task :TMessagesProj_Modules:media3:media-lib-session:parseReleaseLocalResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-session:generateReleaseRFile FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-session:javaPreCompileRelease FROM-CACHE
-> Task :jlatexmath:compileReleaseJavaWithJavac FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-common:compileReleaseJavaWithJavac FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-common:bundleLibCompileToJarRelease
+> Task :jlatexmath:compileReleaseJavaWithJavac FROM-CACHE
 > Task :jlatexmath:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-common:bundleLibCompileToJarRelease
+> Task :jlatexmath:mergeReleaseGeneratedProguardFiles
 > Task :TMessagesProj_App:checkAfatReleaseDuplicateClasses
 > Task :TMessagesProj_Modules:media3:media-lib-container:compileReleaseJavaWithJavac FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-database:compileReleaseJavaWithJavac FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-database:bundleLibCompileToJarRelease
 > Task :TMessagesProj_Modules:media3:media-lib-container:bundleLibCompileToJarRelease
-> Task :jlatexmath:mergeReleaseGeneratedProguardFiles
-> Task :TMessagesProj_Modules:media3:media-lib-decoder:compileReleaseJavaWithJavac FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-database:bundleLibCompileToJarRelease
 > Task :jlatexmath:exportReleaseConsumerProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-container:mergeReleaseGeneratedProguardFiles
-> Task :TMessagesProj_Modules:media3:media-lib-decoder:bundleLibCompileToJarRelease
 > Task :TMessagesProj_Modules:media3:media-lib-container:exportReleaseConsumerProguardFiles
-> Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseGeneratedProguardFiles
-> Task :TMessagesProj_Modules:media3:media-lib-decoder:exportReleaseConsumerProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-database:mergeReleaseGeneratedProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:compileReleaseJavaWithJavac FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-database:exportReleaseConsumerProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-common:mergeReleaseGeneratedProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseGeneratedProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-common:exportReleaseConsumerProguardFiles
-> Task :jlatexmath:bundleLibRuntimeToJarRelease
-> Task :TMessagesProj_App:generateAfatReleaseBuildConfig FROM-CACHE
-> Task :TMessagesProj_App:javaPreCompileAfatRelease FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:exportReleaseConsumerProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:compileReleaseJavaWithJavac FROM-CACHE
-> Task :jlatexmath:writeReleaseAarMetadata
+> Task :jlatexmath:bundleLibRuntimeToJarRelease
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:mergeReleaseGeneratedProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:exportReleaseConsumerProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:bundleLibCompileToJarRelease
+> Task :TMessagesProj_App:generateAfatReleaseBuildConfig FROM-CACHE
+> Task :TMessagesProj_App:javaPreCompileAfatRelease FROM-CACHE
+> Task :jlatexmath:writeReleaseAarMetadata
 > Task :TMessagesProj_Modules:media3:media-lib-common:writeReleaseAarMetadata
 > Task :TMessagesProj_Modules:media3:media-lib-container:writeReleaseAarMetadata
 > Task :TMessagesProj_Modules:media3:media-lib-database:writeReleaseAarMetadata
@@ -255,19 +255,15 @@ C/C++: This warning is for project developers.  Use -Wno-dev to suppress it.
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:writeReleaseAarMetadata
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:writeReleaseAarMetadata
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:writeReleaseAarMetadata
-> Task :TMessagesProj_Modules:media3:media-lib-session:compileReleaseJavaWithJavac FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-extractor:compileReleaseJavaWithJavac FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-session:bundleLibCompileToJarRelease
-> Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseGeneratedProguardFiles
-> Task :TMessagesProj_Modules:media3:media-lib-session:exportReleaseConsumerProguardFiles
-> Task :TMessagesProj_Modules:media3:media-lib-extractor:mergeReleaseGeneratedProguardFiles
-> Task :TMessagesProj_Modules:media3:media-lib-extractor:exportReleaseConsumerProguardFiles
-> Task :TMessagesProj_Modules:media3:media-lib-extractor:writeReleaseAarMetadata
-> Task :TMessagesProj_Modules:media3:media-lib-extractor:bundleLibCompileToJarRelease
-> Task :TMessagesProj_Modules:media3:media-lib-session:writeReleaseAarMetadata
+> Task :TMessagesProj_App:generateAfatReleaseTelegramStrings FROM-CACHE
+> Task :TMessagesProj_App:generateAfatReleaseResValues FROM-CACHE
+> Task :TMessagesProj_App:processAfatReleaseGoogleServices FROM-CACHE
+> Task :TMessagesProj_App:generateAfatReleaseResources FROM-CACHE
+> Task :TMessagesProj_App:packageAfatReleaseResources FROM-CACHE
+> Task :TMessagesProj_App:createAfatReleaseCompatibleScreenManifests
 > Task :jlatexmath:extractDeepLinksRelease FROM-CACHE
 > Task :jlatexmath:processReleaseManifest FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:compileReleaseKotlin NO-SOURCE
+> Task :TMessagesProj_App:extractDeepLinksAfatRelease FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-common:extractDeepLinksRelease FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-common:processReleaseManifest FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-container:extractDeepLinksRelease FROM-CACHE
@@ -277,39 +273,45 @@ C/C++: This warning is for project developers.  Use -Wno-dev to suppress it.
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:extractDeepLinksRelease FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:processReleaseManifest FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder:extractDeepLinksRelease FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-session:compileReleaseJavaWithJavac FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder:processReleaseManifest FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:extractDeepLinksRelease FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:compileReleaseJavaWithJavac FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:processReleaseManifest FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseGeneratedProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-session:exportReleaseConsumerProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:mergeReleaseGeneratedProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:exportReleaseConsumerProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-session:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-session:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:extractDeepLinksRelease FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:extractDeepLinksRelease FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:processReleaseManifest FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:bundleLibCompileToJarRelease
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:extractDeepLinksRelease FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:processReleaseManifest FROM-CACHE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:processReleaseManifest FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:processReleaseManifest FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-extractor:extractDeepLinksRelease FROM-CACHE
-> Task :TMessagesProj_App:generateAfatReleaseTelegramStrings
-> Task :TMessagesProj_Modules:media3:media-lib-extractor:processReleaseManifest FROM-CACHE
-> Task :TMessagesProj_App:generateAfatReleaseResValues FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-session:extractDeepLinksRelease FROM-CACHE
-> Task :TMessagesProj_App:processAfatReleaseGoogleServices FROM-CACHE
-> Task :TMessagesProj_App:generateAfatReleaseResources FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-session:processReleaseManifest FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-common:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:compileReleaseKotlin NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:processReleaseManifest FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-container:bundleLibRuntimeToJarRelease
 > Task :TMessagesProj_Modules:media3:media-lib-database:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-common:bundleLibRuntimeToJarRelease
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:bundleLibRuntimeToJarRelease
 > Task :TMessagesProj_Modules:media3:media-lib-decoder:bundleLibRuntimeToJarRelease
-> Task :TMessagesProj_App:packageAfatReleaseResources
-> Task :TMessagesProj_App:createAfatReleaseCompatibleScreenManifests
-> Task :TMessagesProj_App:extractDeepLinksAfatRelease FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-extractor:bundleLibRuntimeToJarRelease
 > Task :TMessagesProj_Modules:media3:media-lib-session:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:bundleLibRuntimeToJarRelease
 > Task :jlatexmath:processReleaseJavaRes NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-common:processReleaseJavaRes NO-SOURCE
-> Task :TMessagesProj_App:extractProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-container:processReleaseJavaRes NO-SOURCE
-> Task :TMessagesProj_App:processAfatReleaseJavaRes NO-SOURCE
-> Task :TMessagesProj_Modules:media3:media-lib-datasource:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_App:extractProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-database:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_App:processAfatReleaseJavaRes NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:processReleaseJavaRes NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:processReleaseJavaRes NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:processReleaseJavaRes NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:processReleaseJavaRes NO-SOURCE
@@ -333,23 +335,23 @@ C/C++: This warning is for project developers.  Use -Wno-dev to suppress it.
 > Task :TMessagesProj_Modules:media3:media-lib-database:mergeReleaseShaders
 > Task :TMessagesProj_Modules:media3:media-lib-database:compileReleaseShaders NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-database:generateReleaseAssets UP-TO-DATE
-> Task :jlatexmath:mergeReleaseAssets
 > Task :TMessagesProj_Modules:media3:media-lib-database:mergeReleaseAssets
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:mergeReleaseShaders
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:compileReleaseShaders NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:generateReleaseAssets UP-TO-DATE
-> Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseShaders
 > Task :TMessagesProj_Modules:media3:media-lib-datasource:mergeReleaseAssets
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseShaders
 > Task :TMessagesProj_Modules:media3:media-lib-decoder:compileReleaseShaders NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder:generateReleaseAssets UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseAssets
+> Task :jlatexmath:mergeReleaseAssets
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:mergeReleaseShaders
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:compileReleaseShaders NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:generateReleaseAssets UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:mergeReleaseShaders
-> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:mergeReleaseAssets
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:compileReleaseShaders NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:mergeReleaseAssets
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:mergeReleaseAssets
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:mergeReleaseShaders
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:compileReleaseShaders NO-SOURCE
@@ -363,39 +365,37 @@ C/C++: This warning is for project developers.  Use -Wno-dev to suppress it.
 > Task :TMessagesProj_Modules:media3:media-lib-session:compileReleaseShaders NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-session:generateReleaseAssets UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseAssets
+> Task :TMessagesProj_App:extractAfatReleaseVersionControlInfo
+> Task :TMessagesProj_App:collectAfatReleaseDependencies
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:compileReleaseJavaWithJavac FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseGeneratedProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:exportReleaseConsumerProguardFiles
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:extractDeepLinksRelease FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:processReleaseManifest FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:bundleLibCompileToJarRelease
-> Task :TMessagesProj_App:extractAfatReleaseVersionControlInfo
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_App:sdkAfatReleaseDependencyData
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:compileReleaseJavaWithJavac FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:bundleLibCompileToJarRelease
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:mergeReleaseGeneratedProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:exportReleaseConsumerProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:compileReleaseJavaWithJavac FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:processReleaseJavaRes NO-SOURCE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseShaders
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:compileReleaseShaders NO-SOURCE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:generateReleaseAssets UP-TO-DATE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseAssets
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:compileReleaseJavaWithJavac FROM-CACHE
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:compileReleaseJavaWithJavac FROM-CACHE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:bundleLibCompileToJarRelease
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:mergeReleaseGeneratedProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:generateReleaseAssets UP-TO-DATE
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:exportReleaseConsumerProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseAssets
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:compileReleaseJavaWithJavac FROM-CACHE
+> Task :TMessagesProj_App:validateSigningAfatRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_App:writeAfatReleaseAppMetadata
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:mergeReleaseGeneratedProguardFiles
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:bundleLibCompileToJarRelease
 > Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:exportReleaseConsumerProguardFiles
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:bundleLibRuntimeToJarRelease
-> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:bundleLibRuntimeToJarRelease
-> Task :TMessagesProj_App:collectAfatReleaseDependencies
-> Task :TMessagesProj_App:sdkAfatReleaseDependencyData
-> Task :TMessagesProj_App:validateSigningAfatRelease
-> Task :TMessagesProj_App:writeAfatReleaseAppMetadata
 > Task :TMessagesProj_App:writeAfatReleaseSigningConfigVersions
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:bundleLibRuntimeToJarRelease
 
 > Task :TMessagesProj:buildCMakeRelWithDebInfo[arm64-v8a][tmessages.49,twidget]
 C/C++: ninja: Entering directory `/home/runner/work/Xtel/Xtel/src/TMessagesProj/.cxx/RelWithDebInfo/3884x18f/arm64-v8a'
@@ -447,21 +447,6 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/NativeByteBuffer.
 C/C++:    17 | static int buffersCount = 0;
 C/C++:       |            ^~~~~~~~~~~~
 C/C++: 1 warning generated.
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:19: warning: '&&' within '||' [-Wlogical-op-parentheses]
-C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
-C/C++:       |            ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:19: note: place parentheses around the '&&' expression to silence this warning
-C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
-C/C++:       |                   ^
-C/C++:       |            (                                                      )
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:77: warning: '&&' within '||' [-Wlogical-op-parentheses]
-C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
-C/C++:       |                                                                    ~~ ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:77: note: place parentheses around the '&&' expression to silence this warning
-C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
-C/C++:       |                                                                             ^                                                    
-C/C++:       |                                                                       (                                                          )
-C/C++: 2 warnings generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Datacenter.cpp:200:62: warning: '&&' within '||' [-Wlogical-op-parentheses]
 C/C++:   200 |     if (flags == 0 && (authKeyPerm == nullptr || PFS_ENABLED && authKeyTemp == nullptr) && !addressesIpv4Temp.empty()) {
 C/C++:       |                                               ~~ ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
@@ -487,6 +472,21 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Datacenter.cpp:44
 C/C++:   447 |     if (flags == 0 && (authKeyPerm == nullptr || PFS_ENABLED && authKeyTemp == nullptr) && !addressesIpv4Temp.empty()) {
 C/C++:       |                                                  ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
 C/C++: 4 warnings generated.
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:19: warning: '&&' within '||' [-Wlogical-op-parentheses]
+C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
+C/C++:       |            ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:19: note: place parentheses around the '&&' expression to silence this warning
+C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
+C/C++:       |                   ^
+C/C++:       |            (                                                      )
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:77: warning: '&&' within '||' [-Wlogical-op-parentheses]
+C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
+C/C++:       |                                                                    ~~ ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:77: note: place parentheses around the '&&' expression to silence this warning
+C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
+C/C++:       |                                                                             ^                                                    
+C/C++:       |                                                                       (                                                          )
+C/C++: 2 warnings generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/ConnectionsManager.cpp:1264:127: warning: format specifies type 'long long' but the argument has type 'int64_t' (aka 'long') [-Wformat]
 C/C++:  1264 |             if (LOGS_ENABLED) DEBUG_D("message_id %lld connection(%p, account%u, dc%u, type %d) received rpc_result with %s", messageId, connection, instanceNum, datacenter->getDatacenterId(), connection->getConnectionType(), typeid(*object).name());
 C/C++:       |                                                   ~~~~                                                                        ^~~~~~~~~
@@ -742,39 +742,6 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/th
 C/C++:    31 | #define RTC_GUARDED_BY(x) RTC_THREAD_ANNOTATION_ATTRIBUTE__(guarded_by(x))
 C/C++:       |                                                                       ^
 C/C++: 2 warnings generated.
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:652:15: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
-C/C++:   652 |     int stack[div * 4];
-C/C++:       |               ^~~~~~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:652:15: note: initializer of 'div' is not a constant expression
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:647:15: note: declared here
-C/C++:   647 |     const int div = radius + radius + 1;
-C/C++:       |               ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:655:14: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
-C/C++:   655 |     int vmin[MAX(w, h)];
-C/C++:       |              ^~~~~~~~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/c_utils.h:21:19: note: expanded from macro 'MAX'
-C/C++:    21 | #define MAX(x, y) ((x) > (y)) ? (x) : (y)
-C/C++:       |                   ^~~~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:655:14: note: read of non-const variable 'w' is not allowed in a constant expression
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/c_utils.h:21:20: note: expanded from macro 'MAX'
-C/C++:    21 | #define MAX(x, y) ((x) > (y)) ? (x) : (y)
-C/C++:       |                    ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:633:9: note: declared here
-C/C++:   633 |     int w = info.width;
-C/C++:       |         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:685:9: warning: variable 'yw' set but not used [-Wunused-but-set-variable]
-C/C++:   685 |     int yw = 0, yi = 0;
-C/C++:       |         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:923:49: warning: implicit conversion from 'int' to 'float' changes value from 2147483647 to 2147483648 [-Wimplicit-const-int-float-conversion]
-C/C++:   923 |             noise = (rand() - rand()) / 255.F / RAND_MAX;
-C/C++:       |                                               ~ ^~~~~~~~
-C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/stdlib.h:132:18: note: expanded from macro 'RAND_MAX'
-C/C++:   132 | #define RAND_MAX 0x7fffffff
-C/C++:       |                  ^~~~~~~~~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:1075:38: warning: 'gatherPositions' has C-linkage specified, but returns incomplete type 'std::vector<std::pair<float, float>>' which could be incompatible with C [-Wreturn-type-c-linkage]
-C/C++:  1075 | std::vector<std::pair<float, float>> gatherPositions(std::vector<std::pair<float, float>> list, int phase) {
-C/C++:       |                                      ^
-C/C++: 5 warnings generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/gifvideo.cpp:50:1: warning: typedef requires a name [-Wmissing-declarations]
 C/C++:    50 | typedef struct VideoInfo {
 C/C++:       | ^~~~~~~
@@ -831,6 +798,39 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/gifvideo.cpp:146:27: wa
 C/C++:   146 | static enum AVPixelFormat get_format(AVCodecContext *ctx,
 C/C++:       |                           ^~~~~~~~~~
 C/C++: 10 warnings generated.
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:652:15: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+C/C++:   652 |     int stack[div * 4];
+C/C++:       |               ^~~~~~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:652:15: note: initializer of 'div' is not a constant expression
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:647:15: note: declared here
+C/C++:   647 |     const int div = radius + radius + 1;
+C/C++:       |               ^
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:655:14: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+C/C++:   655 |     int vmin[MAX(w, h)];
+C/C++:       |              ^~~~~~~~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/c_utils.h:21:19: note: expanded from macro 'MAX'
+C/C++:    21 | #define MAX(x, y) ((x) > (y)) ? (x) : (y)
+C/C++:       |                   ^~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:655:14: note: read of non-const variable 'w' is not allowed in a constant expression
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/c_utils.h:21:20: note: expanded from macro 'MAX'
+C/C++:    21 | #define MAX(x, y) ((x) > (y)) ? (x) : (y)
+C/C++:       |                    ^
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:633:9: note: declared here
+C/C++:   633 |     int w = info.width;
+C/C++:       |         ^
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:685:9: warning: variable 'yw' set but not used [-Wunused-but-set-variable]
+C/C++:   685 |     int yw = 0, yi = 0;
+C/C++:       |         ^
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:923:49: warning: implicit conversion from 'int' to 'float' changes value from 2147483647 to 2147483648 [-Wimplicit-const-int-float-conversion]
+C/C++:   923 |             noise = (rand() - rand()) / 255.F / RAND_MAX;
+C/C++:       |                                               ~ ^~~~~~~~
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/stdlib.h:132:18: note: expanded from macro 'RAND_MAX'
+C/C++:   132 | #define RAND_MAX 0x7fffffff
+C/C++:       |                  ^~~~~~~~~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:1075:38: warning: 'gatherPositions' has C-linkage specified, but returns incomplete type 'std::vector<std::pair<float, float>>' which could be incompatible with C [-Wreturn-type-c-linkage]
+C/C++:  1075 | std::vector<std::pair<float, float>> gatherPositions(std::vector<std::pair<float, float>> list, int phase) {
+C/C++:       |                                      ^
+C/C++: 5 warnings generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/ffmpeg_jni.cc:31:9: warning: '__STDC_CONSTANT_MACROS' macro redefined [-Wmacro-redefined]
 C/C++:    31 | #define __STDC_CONSTANT_MACROS
 C/C++:       |         ^
@@ -978,6 +978,10 @@ C/C++:   688 |     if (proxyAuthState == 0 && (outgoingByteStream->hasData() || 
 C/C++:       |                             ^
 C/C++:       |         (                                                                         )
 C/C++: 1 warning generated.
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/NativeByteBuffer.cpp:17:12: warning: unused variable 'buffersCount' [-Wunused-variable]
+C/C++:    17 | static int buffersCount = 0;
+C/C++:       |            ^~~~~~~~~~~~
+C/C++: 1 warning generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Datacenter.cpp:200:62: warning: '&&' within '||' [-Wlogical-op-parentheses]
 C/C++:   200 |     if (flags == 0 && (authKeyPerm == nullptr || PFS_ENABLED && authKeyTemp == nullptr) && !addressesIpv4Temp.empty()) {
 C/C++:       |                                               ~~ ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1003,10 +1007,6 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Datacenter.cpp:44
 C/C++:   447 |     if (flags == 0 && (authKeyPerm == nullptr || PFS_ENABLED && authKeyTemp == nullptr) && !addressesIpv4Temp.empty()) {
 C/C++:       |                                                  ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
 C/C++: 4 warnings generated.
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/NativeByteBuffer.cpp:17:12: warning: unused variable 'buffersCount' [-Wunused-variable]
-C/C++:    17 | static int buffersCount = 0;
-C/C++:       |            ^~~~~~~~~~~~
-C/C++: 1 warning generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:19: warning: '&&' within '||' [-Wlogical-op-parentheses]
 C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
 C/C++:       |            ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~
@@ -1088,6 +1088,22 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/G
 C/C++:  2531 |     int _minOutgoingVideoBitrateKbit = 100;
 C/C++:       |         ^
 C/C++: 6 warnings generated.
+C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp:1:
+C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.h:5:
+C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/Instance.h:5:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/functional:526:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__functional/boyer_moore_searcher.h:22:
+C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/shared_ptr.h:33:
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:601:30: warning: 'RtcEventLogFactory' is deprecated: Use default constructor [-Wdeprecated-declarations]
+C/C++:   601 |   return unique_ptr<_Tp>(new _Tp(std::forward<_Args>(__args)...));
+C/C++:       |                              ^
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp:522:68: note: in instantiation of function template specialization 'std::make_unique<webrtc::RtcEventLogFactory, webrtc::TaskQueueFactory *>' requested here
+C/C++:   522 |         peerConnectionFactoryDependencies.event_log_factory = std::make_unique<webrtc::RtcEventLogFactory>(peerConnectionFactoryDependencies.task_queue_factory.get());
+C/C++:       |                                                                    ^
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/rtc_event_log/rtc_event_log_factory.h:29:5: note: 'RtcEventLogFactory' has been explicitly marked deprecated here
+C/C++:    29 |   [[deprecated("Use default constructor")]]  //
+C/C++:       |     ^
+C/C++: 1 warning generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2CompatImpl.cpp:354:5: warning: field '_videoCapture' will be initialized after field '_signalingTranslator' [-Wreorder-ctor]
 C/C++:   352 |     _eventLog(std::make_unique<webrtc::RtcEventLogNull>()),
 C/C++:       |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1117,22 +1133,6 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/rtc_eve
 C/C++:    29 |   [[deprecated("Use default constructor")]]  //
 C/C++:       |     ^
 C/C++: 2 warnings generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp:1:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.h:5:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/Instance.h:5:
-C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/functional:526:
-C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__functional/boyer_moore_searcher.h:22:
-C/C++: In file included from /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/shared_ptr.h:33:
-C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__memory/unique_ptr.h:601:30: warning: 'RtcEventLogFactory' is deprecated: Use default constructor [-Wdeprecated-declarations]
-C/C++:   601 |   return unique_ptr<_Tp>(new _Tp(std::forward<_Args>(__args)...));
-C/C++:       |                              ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp:522:68: note: in instantiation of function template specialization 'std::make_unique<webrtc::RtcEventLogFactory, webrtc::TaskQueueFactory *>' requested here
-C/C++:   522 |         peerConnectionFactoryDependencies.event_log_factory = std::make_unique<webrtc::RtcEventLogFactory>(peerConnectionFactoryDependencies.task_queue_factory.get());
-C/C++:       |                                                                    ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/rtc_event_log/rtc_event_log_factory.h:29:5: note: 'RtcEventLogFactory' has been explicitly marked deprecated here
-C/C++:    29 |   [[deprecated("Use default constructor")]]  //
-C/C++:       |     ^
-C/C++: 1 warning generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2wasm/wasm_module_entry.cpp:16:16: warning: unknown attribute 'import_module' ignored [-Wunknown-attributes]
 C/C++:    16 | __attribute__((import_module("env"), import_name("host_emit")))
 C/C++:       |                ^~~~~~~~~~~~~~~~~~~~
@@ -1511,21 +1511,6 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/NativeByteBuffer.
 C/C++:    17 | static int buffersCount = 0;
 C/C++:       |            ^~~~~~~~~~~~
 C/C++: 1 warning generated.
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:19: warning: '&&' within '||' [-Wlogical-op-parentheses]
-C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
-C/C++:       |            ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:19: note: place parentheses around the '&&' expression to silence this warning
-C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
-C/C++:       |                   ^
-C/C++:       |            (                                                      )
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:77: warning: '&&' within '||' [-Wlogical-op-parentheses]
-C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
-C/C++:       |                                                                    ~~ ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:77: note: place parentheses around the '&&' expression to silence this warning
-C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
-C/C++:       |                                                                             ^                                                    
-C/C++:       |                                                                       (                                                          )
-C/C++: 2 warnings generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Datacenter.cpp:200:62: warning: '&&' within '||' [-Wlogical-op-parentheses]
 C/C++:   200 |     if (flags == 0 && (authKeyPerm == nullptr || PFS_ENABLED && authKeyTemp == nullptr) && !addressesIpv4Temp.empty()) {
 C/C++:       |                                               ~~ ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1551,6 +1536,21 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Datacenter.cpp:44
 C/C++:   447 |     if (flags == 0 && (authKeyPerm == nullptr || PFS_ENABLED && authKeyTemp == nullptr) && !addressesIpv4Temp.empty()) {
 C/C++:       |                                                  ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
 C/C++: 4 warnings generated.
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:19: warning: '&&' within '||' [-Wlogical-op-parentheses]
+C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
+C/C++:       |            ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:19: note: place parentheses around the '&&' expression to silence this warning
+C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
+C/C++:       |                   ^
+C/C++:       |            (                                                      )
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:77: warning: '&&' within '||' [-Wlogical-op-parentheses]
+C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
+C/C++:       |                                                                    ~~ ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/Request.cpp:82:77: note: place parentheses around the '&&' expression to silence this warning
+C/C++:    82 |     return !media && datacenter->lastInitVersion != currentVersion || media && datacenter->lastInitMediaVersion != currentVersion;
+C/C++:       |                                                                             ^                                                    
+C/C++:       |                                                                       (                                                          )
+C/C++: 2 warnings generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/ConnectionsManager.cpp:997:215: warning: format specifies type 'unsigned long long' but the argument has type 'long' [-Wformat]
 C/C++:   997 |                 if (LOGS_ENABLED) DEBUG_D("connection(%p, account%u, dc%u, type %d) received unparsed packet on 0x%" PRIx64, connection, instanceNum, datacenter->getDatacenterId(), connection->getConnectionType(), req_msg_id);
 C/C++:       |                                                                                                                   ~~~~~~~~~                                                                                           ^~~~~~~~~~
@@ -1857,13 +1857,6 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/gifvideo.cpp:146:27: wa
 C/C++:   146 | static enum AVPixelFormat get_format(AVCodecContext *ctx,
 C/C++:       |                           ^~~~~~~~~~
 C/C++: 12 warnings generated.
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/ffmpeg_jni.cc:31:9: warning: '__STDC_CONSTANT_MACROS' macro redefined [-Wmacro-redefined]
-C/C++:    31 | #define __STDC_CONSTANT_MACROS
-C/C++:       |         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/.cxx/RelWithDebInfo/3884x18f/x86/<command line>:44:9: note: previous definition is here
-C/C++:    44 | #define __STDC_CONSTANT_MACROS 1
-C/C++:       |         ^
-C/C++: 1 warning generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:652:15: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
 C/C++:   652 |     int stack[div * 4];
 C/C++:       |               ^~~~~~~
@@ -1897,6 +1890,13 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:1075:38: warn
 C/C++:  1075 | std::vector<std::pair<float, float>> gatherPositions(std::vector<std::pair<float, float>> list, int phase) {
 C/C++:       |                                      ^
 C/C++: 5 warnings generated.
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/ffmpeg_jni.cc:31:9: warning: '__STDC_CONSTANT_MACROS' macro redefined [-Wmacro-redefined]
+C/C++:    31 | #define __STDC_CONSTANT_MACROS
+C/C++:       |         ^
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/.cxx/RelWithDebInfo/3884x18f/x86/<command line>:44:9: note: previous definition is here
+C/C++:    44 | #define __STDC_CONSTANT_MACROS 1
+C/C++:       |         ^
+C/C++: 1 warning generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/org_telegram_messenger_voip_Instance.cpp:448:88: warning: adding 'jint' (aka 'int') to a string does not append to the string [-Wstring-plus-int]
 C/C++:   448 |             throwNewJavaIllegalArgumentException(env, "Unknown data saving constant: " + dataSaving);
 C/C++:       |                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
@@ -2335,6 +2335,39 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/th
 C/C++:    31 | #define RTC_GUARDED_BY(x) RTC_THREAD_ANNOTATION_ATTRIBUTE__(guarded_by(x))
 C/C++:       |                                                                       ^
 C/C++: 2 warnings generated.
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:652:15: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+C/C++:   652 |     int stack[div * 4];
+C/C++:       |               ^~~~~~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:652:15: note: initializer of 'div' is not a constant expression
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:647:15: note: declared here
+C/C++:   647 |     const int div = radius + radius + 1;
+C/C++:       |               ^
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:655:14: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+C/C++:   655 |     int vmin[MAX(w, h)];
+C/C++:       |              ^~~~~~~~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/c_utils.h:21:19: note: expanded from macro 'MAX'
+C/C++:    21 | #define MAX(x, y) ((x) > (y)) ? (x) : (y)
+C/C++:       |                   ^~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:655:14: note: read of non-const variable 'w' is not allowed in a constant expression
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/c_utils.h:21:20: note: expanded from macro 'MAX'
+C/C++:    21 | #define MAX(x, y) ((x) > (y)) ? (x) : (y)
+C/C++:       |                    ^
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:633:9: note: declared here
+C/C++:   633 |     int w = info.width;
+C/C++:       |         ^
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:685:9: warning: variable 'yw' set but not used [-Wunused-but-set-variable]
+C/C++:   685 |     int yw = 0, yi = 0;
+C/C++:       |         ^
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:923:49: warning: implicit conversion from 'int' to 'float' changes value from 2147483647 to 2147483648 [-Wimplicit-const-int-float-conversion]
+C/C++:   923 |             noise = (rand() - rand()) / 255.F / RAND_MAX;
+C/C++:       |                                               ~ ^~~~~~~~
+C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/stdlib.h:132:18: note: expanded from macro 'RAND_MAX'
+C/C++:   132 | #define RAND_MAX 0x7fffffff
+C/C++:       |                  ^~~~~~~~~~
+C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:1075:38: warning: 'gatherPositions' has C-linkage specified, but returns incomplete type 'std::vector<std::pair<float, float>>' which could be incompatible with C [-Wreturn-type-c-linkage]
+C/C++:  1075 | std::vector<std::pair<float, float>> gatherPositions(std::vector<std::pair<float, float>> list, int phase) {
+C/C++:       |                                      ^
+C/C++: 5 warnings generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/gifvideo.cpp:50:1: warning: typedef requires a name [-Wmissing-declarations]
 C/C++:    50 | typedef struct VideoInfo {
 C/C++:       | ^~~~~~~
@@ -2398,39 +2431,6 @@ C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/.cxx/RelWithDebInfo/3884x18
 C/C++:    44 | #define __STDC_CONSTANT_MACROS 1
 C/C++:       |         ^
 C/C++: 1 warning generated.
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:652:15: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
-C/C++:   652 |     int stack[div * 4];
-C/C++:       |               ^~~~~~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:652:15: note: initializer of 'div' is not a constant expression
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:647:15: note: declared here
-C/C++:   647 |     const int div = radius + radius + 1;
-C/C++:       |               ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:655:14: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
-C/C++:   655 |     int vmin[MAX(w, h)];
-C/C++:       |              ^~~~~~~~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/c_utils.h:21:19: note: expanded from macro 'MAX'
-C/C++:    21 | #define MAX(x, y) ((x) > (y)) ? (x) : (y)
-C/C++:       |                   ^~~~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:655:14: note: read of non-const variable 'w' is not allowed in a constant expression
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/c_utils.h:21:20: note: expanded from macro 'MAX'
-C/C++:    21 | #define MAX(x, y) ((x) > (y)) ? (x) : (y)
-C/C++:       |                    ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:633:9: note: declared here
-C/C++:   633 |     int w = info.width;
-C/C++:       |         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:685:9: warning: variable 'yw' set but not used [-Wunused-but-set-variable]
-C/C++:   685 |     int yw = 0, yi = 0;
-C/C++:       |         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:923:49: warning: implicit conversion from 'int' to 'float' changes value from 2147483647 to 2147483648 [-Wimplicit-const-int-float-conversion]
-C/C++:   923 |             noise = (rand() - rand()) / 255.F / RAND_MAX;
-C/C++:       |                                               ~ ^~~~~~~~
-C/C++: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/stdlib.h:132:18: note: expanded from macro 'RAND_MAX'
-C/C++:   132 | #define RAND_MAX 0x7fffffff
-C/C++:       |                  ^~~~~~~~~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/image.cpp:1075:38: warning: 'gatherPositions' has C-linkage specified, but returns incomplete type 'std::vector<std::pair<float, float>>' which could be incompatible with C [-Wreturn-type-c-linkage]
-C/C++:  1075 | std::vector<std::pair<float, float>> gatherPositions(std::vector<std::pair<float, float>> list, int phase) {
-C/C++:       |                                      ^
-C/C++: 5 warnings generated.
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/org_telegram_messenger_voip_Instance.cpp:448:88: warning: adding 'jint' (aka 'int') to a string does not append to the string [-Wstring-plus-int]
 C/C++:   448 |             throwNewJavaIllegalArgumentException(env, "Unknown data saving constant: " + dataSaving);
 C/C++:       |                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
@@ -2518,117 +2518,47 @@ C/C++: 2 warnings generated.
 > Task :TMessagesProj:prepareReleaseArtProfile
 > Task :TMessagesProj:compileReleaseAidl FROM-CACHE
 > Task :TMessagesProj:generateReleaseBuildConfig FROM-CACHE
-> Task :TMessagesProj_App:mergeAfatReleaseArtProfile
 > Task :TMessagesProj:generateReleaseLocalizationUtilsJava FROM-CACHE
+> Task :TMessagesProj_App:mergeAfatReleaseArtProfile
 > Task :TMessagesProj:generateReleaseResValues FROM-CACHE
 > Task :TMessagesProj_App:expandAfatReleaseL8ArtProfileWildcards FROM-CACHE
-> Task :TMessagesProj:generateReleaseResources
+> Task :TMessagesProj:generateReleaseResources FROM-CACHE
 > Task :TMessagesProj:mergeReleaseNativeLibs
-> Task :TMessagesProj:packageReleaseResources
-> Task :TMessagesProj:processReleaseNavigationResources
+> Task :TMessagesProj:packageReleaseResources FROM-CACHE
+> Task :TMessagesProj:processReleaseNavigationResources FROM-CACHE
+> Task :TMessagesProj:parseReleaseLocalResources FROM-CACHE
+> Task :TMessagesProj:generateReleaseRFile FROM-CACHE
 > Task :TMessagesProj:javaPreCompileRelease FROM-CACHE
-> Task :TMessagesProj:writeReleaseAarMetadata
-> Task :TMessagesProj:extractDeepLinksRelease FROM-CACHE
 > Task :TMessagesProj_App:mapAfatReleaseSourceSetPaths
+> Task :TMessagesProj:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_App:processAfatReleaseNavigationResources FROM-CACHE
+> Task :TMessagesProj_App:compileAfatReleaseNavigationResources FROM-CACHE
+> Task :TMessagesProj_App:mergeAfatReleaseResources FROM-CACHE
+> Task :TMessagesProj_App:parseAfatReleaseLocalResources FROM-CACHE
+> Task :TMessagesProj:compileReleaseJavaWithJavac FROM-CACHE
+> Task :TMessagesProj:mergeReleaseGeneratedProguardFiles
+> Task :TMessagesProj:exportReleaseConsumerProguardFiles
+> Task :TMessagesProj:writeReleaseAarMetadata
+> Task :TMessagesProj:bundleLibCompileToJarRelease
+> Task :TMessagesProj:extractDeepLinksRelease FROM-CACHE
 > Task :TMessagesProj:processReleaseManifest FROM-CACHE
 > Task :TMessagesProj:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_App:mergeAfatReleaseNativeLibs
 > Task :TMessagesProj:mergeReleaseShaders
 > Task :TMessagesProj:compileReleaseShaders NO-SOURCE
 > Task :TMessagesProj:generateReleaseAssets UP-TO-DATE
 > Task :TMessagesProj_App:checkAfatReleaseAarMetadata
-> Task :TMessagesProj:parseReleaseLocalResources
-> Task :TMessagesProj_App:processAfatReleaseNavigationResources FROM-CACHE
-> Task :TMessagesProj_App:compileAfatReleaseNavigationResources FROM-CACHE
 > Task :TMessagesProj:mergeReleaseAssets
-> Task :TMessagesProj:generateReleaseRFile
-> Task :TMessagesProj:copyReleaseJniLibsProjectOnly
-
-> Task :TMessagesProj_App:mergeAfatReleaseResources
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4413:4: Multiple substitutions specified in non-positional format of string resource string/Gift2ActiveAuctionsActiveBidActive. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4416:4: Multiple substitutions specified in non-positional format of string resource string/Gift2ActiveAuctionsActiveRound. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4467:4: Multiple substitutions specified in non-positional format of string resource string/Gift2AuctionInfo2_one. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4468:4: Multiple substitutions specified in non-positional format of string resource string/Gift2AuctionInfo2_other. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4471:4: Multiple substitutions specified in non-positional format of string resource string/Gift2AuctionInfoLearnMore2_one. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4472:4: Multiple substitutions specified in non-positional format of string resource string/Gift2AuctionInfoLearnMore2_other. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4473:4: Multiple substitutions specified in non-positional format of string resource string/Gift2AuctionInfo_one. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4474:4: Multiple substitutions specified in non-positional format of string resource string/Gift2AuctionInfo_other. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4519:4: Multiple substitutions specified in non-positional format of string resource string/Gift2AuctionsChangeRecipient2. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4529:4: Multiple substitutions specified in non-positional format of string resource string/Gift2AveragePriceHint. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4652:4: Multiple substitutions specified in non-positional format of string resource string/Gift2InfoOutConverted_one. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4653:4: Multiple substitutions specified in non-positional format of string resource string/Gift2InfoOutConverted_other. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4946:4: Multiple substitutions specified in non-positional format of string resource string/GiftAuctionInfo1Text_one. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:4947:4: Multiple substitutions specified in non-positional format of string resource string/GiftAuctionInfo1Text_other. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:5054:4: Multiple substitutions specified in non-positional format of string resource string/GiftOfferPayMulti. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:6895:4: Multiple substitutions specified in non-positional format of string resource string/NotificationTopicExceptionsDesctription_one. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:6896:4: Multiple substitutions specified in non-positional format of string resource string/NotificationTopicExceptionsDesctription_other. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:9561:4: Multiple substitutions specified in non-positional format of string resource string/StarRatingDescription1. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:9562:4: Multiple substitutions specified in non-positional format of string resource string/StarRatingDescription2. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:9563:4: Multiple substitutions specified in non-positional format of string resource string/StarRatingDescription3. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:9974:4: Multiple substitutions specified in non-positional format of string resource string/StoryAddedToAlbumTitle_one. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:9975:4: Multiple substitutions specified in non-positional format of string resource string/StoryAddedToAlbumTitle_other. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10183:4: Multiple substitutions specified in non-positional format of string resource string/StoryRemovedFromAlbumTitle_one. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10184:4: Multiple substitutions specified in non-positional format of string resource string/StoryRemovedFromAlbumTitle_other. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10255:4: Multiple substitutions specified in non-positional format of string resource string/SuggestAPostBelowSubtitleStarsAndTime. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10309:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedAdmin1. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10310:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedAdmin1PastSimple. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10312:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedAdmin2. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10313:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedAdmin3Stars. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10314:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedAdmin3TON. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10315:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedAdmin4Stars. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10316:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedAdmin4TON. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10317:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedUser1. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10318:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedUser1PastSimple. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10321:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedUser3Stars. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10322:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedUser3TON. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10323:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedUser4Stars. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10324:4: Multiple substitutions specified in non-positional format of string resource string/SuggestionAgreementReachedUser4TON. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10759:4: Multiple substitutions specified in non-positional format of string resource string/UnconfirmedAuthMultipleFrom_one. Did you mean to add the formatted="false" attribute?
-/home/runner/work/Xtel/Xtel/src/TMessagesProj/build/intermediates/packaged_res/release/packageReleaseResources/values/values.xml:10760:4: Multiple substitutions specified in non-positional format of string resource string/UnconfirmedAuthMultipleFrom_other. Did you mean to add the formatted="false" attribute?
-
-> Task :TMessagesProj_App:parseAfatReleaseLocalResources
 > Task :TMessagesProj_App:processAfatReleaseMainManifest FROM-CACHE
 > Task :TMessagesProj_App:processAfatReleaseManifest FROM-CACHE
 > Task :TMessagesProj_App:processAfatReleaseManifestForPackage FROM-CACHE
-> Task :TMessagesProj_App:mergeAfatReleaseNativeLibs
-> Task :TMessagesProj_App:mergeAfatReleaseJavaResource
 > Task :TMessagesProj_App:stripAfatReleaseDebugSymbols
-> Task :TMessagesProj:compileReleaseJavaWithJavac
+> Task :TMessagesProj_App:processAfatReleaseResources FROM-CACHE
 > Task :TMessagesProj_App:extractAfatReleaseNativeDebugMetadata FROM-CACHE
-
-> Task :TMessagesProj_App:processAfatReleaseResources
-=== :TMessagesProj_App:processAfatReleaseResources ===
-AAPT additional parameters:
-  --stable-ids
-  /home/runner/work/Xtel/Xtel/src/TMessagesProj_App/build/generated/telegramStrings/afatRelease/stable-ids.txt
-
-warn: removing resource com.xtel.app:string/AddManyMembersAlertNamesText_few without required default value.
-warn: removing resource com.xtel.app:string/AddManyMembersAlertNamesText_two without required default value.
-warn: removing resource com.xtel.app:string/AddManyMembersAlertTitle_few without required default value.
-warn: removing resource com.xtel.app:string/AddManyMembersAlertTitle_many without required default value.
-warn: removing resource com.xtel.app:string/AddManyMembersAlertTitle_two without required default value.
-warn: removing resource com.xtel.app:string/EmailPasswordConfirmText3 without required default value.
-warn: removing resource com.xtel.app:string/Languages_few without required default value.
-warn: removing resource com.xtel.app:string/Languages_many without required default value.
-warn: removing resource com.xtel.app:string/Languages_two without required default value.
-warn: removing resource com.xtel.app:string/Languages_zero without required default value.
-warn: removing resource com.xtel.app:string/NoContactsYet without required default value.
-warn: removing resource com.xtel.app:string/NoContactsYetLine1 without required default value.
-warn: removing resource com.xtel.app:string/NoContactsYetLine2 without required default value.
-warn: removing resource com.xtel.app:string/NoContactsYetLine3 without required default value.
-warn: removing resource com.xtel.app:string/PleaseEnterFirstPassword without required default value.
-warn: removing resource com.xtel.app:string/PleaseEnterPassword without required default value.
-warn: removing resource com.xtel.app:string/ResetAccountButton without required default value.
-warn: removing resource com.xtel.app:string/ResetMyAccountText without required default value.
-warn: removing resource com.xtel.app:string/ShareTelegram without required default value.
-warn: removing resource com.xtel.app:string/UseProxyForCalls without required default value.
-warn: removing resource com.xtel.app:string/UseProxyForCallsInfo without required default value.
-warn: removing resource com.xtel.app:string/WidgetPasscodeEnable2 without required default value.
-warn: removing resource com.xtel.app:string/YourEmailCode without required default value.
-warn: removing resource com.xtel.app:string/YourEmailCodeInfo without required default value.
-warn: removing resource com.xtel.app:string/YourPasswordSuccessText without required default value.
-warn: removing resource com.xtel.app:string/formatterMonthName without required default value.
-warn: removing resource com.xtel.app:string/formatterMonthYear2 without required default value.
-
+> Task :TMessagesProj_App:compileAfatReleaseJavaWithJavac FROM-CACHE
+> Task :TMessagesProj_App:expandAfatReleaseArtProfileWildcards FROM-CACHE
+> Task :TMessagesProj_App:mergeAfatReleaseGeneratedProguardFiles
 
 > Task :TMessagesProj_App:generateAfatReleaseLottieMeta
 R.raw.photo_neon (0x7f0e00c1) — fps=60, frames=30, mono=false
@@ -2974,31 +2904,18 @@ Generated 12001 string resource IDs: /home/runner/work/Xtel/Xtel/src/TMessagesPr
 Size: 96012 bytes
 
 > Task :TMessagesProj_App:mergeAfatReleaseAssets
-> Task :TMessagesProj_App:compressAfatReleaseAssets
-> Task :TMessagesProj_App:mergeAfatReleaseNativeDebugMetadata
-
-> Task :TMessagesProj:compileReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: Some input files use unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-
-> Task :TMessagesProj:mergeReleaseGeneratedProguardFiles
-> Task :TMessagesProj:exportReleaseConsumerProguardFiles
-> Task :TMessagesProj:bundleLibRuntimeToJarRelease
-> Task :TMessagesProj:bundleLibCompileToJarRelease
-> Task :TMessagesProj_App:compileAfatReleaseJavaWithJavac
-> Task :TMessagesProj_App:mergeAfatReleaseGeneratedProguardFiles
-> Task :TMessagesProj_App:expandAfatReleaseArtProfileWildcards
-> Task :TMessagesProj_App:minifyAfatReleaseWithR8
-> Task :TMessagesProj_App:convertShrunkResourcesToBinaryAfatRelease
-> Task :TMessagesProj_App:optimizeAfatReleaseResources
-> Task :TMessagesProj_App:l8DexDesugarLibAfatRelease
-> Task :TMessagesProj_App:compileAfatReleaseArtProfile
+> Task :TMessagesProj_App:compressAfatReleaseAssets FROM-CACHE
+> Task :TMessagesProj_App:mergeAfatReleaseJavaResource
+> Task :TMessagesProj_App:minifyAfatReleaseWithR8 FROM-CACHE
+> Task :TMessagesProj_App:l8DexDesugarLibAfatRelease FROM-CACHE
+> Task :TMessagesProj_App:compileAfatReleaseArtProfile FROM-CACHE
+> Task :TMessagesProj_App:convertShrunkResourcesToBinaryAfatRelease FROM-CACHE
+> Task :TMessagesProj_App:optimizeAfatReleaseResources FROM-CACHE
 > Task :TMessagesProj_App:packageAfatRelease
 > Task :TMessagesProj_App:createAfatReleaseApkListingFileRedirect
+> Task :TMessagesProj_App:mergeAfatReleaseNativeDebugMetadata
 > Task :TMessagesProj_App:assembleAfatRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_10-1796078639159.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_10-1796084232500.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Xtel/Xtel/src/build/reports/problems/problems-report.html
 
@@ -3008,5 +2925,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1h 1m 24s
-341 actionable tasks: 187 executed, 154 from cache
+BUILD SUCCESSFUL in 52m 21s
+341 actionable tasks: 168 executed, 173 from cache
