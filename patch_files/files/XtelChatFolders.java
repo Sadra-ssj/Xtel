@@ -1,0 +1,231 @@
+package org.telegram.messenger;
+
+import android.util.SparseArray;
+
+import org.telegram.tgnet.TLRPC;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+/**
+ * Xtel item 4 / item 22: the ready-made chat folders.
+ *
+ * <p>Seven folders can be created with one tap from the Folders screen. Four of them are plain Telegram
+ * filters - users, groups, channels and bots - and need nothing from this class beyond the preset table.</p>
+ *
+ * <p>Telegram's filter flags only know "groups", "broadcasts", "bots", "contacts" and "non contacts", so
+ * supergroups, favourites and owner cannot be sent to the server as they are. Those three are really
+ * created as their closest server filter (groups / all chats / groups+channels) and are narrowed on the
+ * device by {@link #allows}, which every folder membership check goes through. The preset is remembered
+ * per folder id and name in the account's main settings, so it survives a restart and a server refresh,
+ * and renaming or recreating a folder with another id drops it.</p>
+ *
+ * <p>Known limitation, also written in the stage report: the unread badge of a narrowed folder still
+ * comes from the server, so it counts the wider server filter.</p>
+ */
+public class XtelChatFolders {
+
+    public static final int PRESET_NONE = 0;
+    public static final int PRESET_USERS = 1;
+    public static final int PRESET_GROUPS = 2;
+    public static final int PRESET_SUPERGROUPS = 3;
+    public static final int PRESET_CHANNELS = 4;
+    public static final int PRESET_BOTS = 5;
+    public static final int PRESET_FAVOURITES = 6;
+    public static final int PRESET_OWNER = 7;
+    public static final int PRESET_LAST = PRESET_OWNER;
+
+    /** synthetic ids in the suggestion list; they never reach the server, the folder gets a real id */
+    private static final int FIRST_SUGGESTION_ID = 9901;
+    private static final String KEY_PRESET = "xtel_folder_preset";
+
+    /** account -> "filterId|name" -> preset, so a chat list sort does not parse the settings for every row */
+    private static final SparseArray<HashMap<String, Integer>> presetCache = new SparseArray<>();
+
+    public static String title(int preset) {
+        switch (preset) {
+            case PRESET_USERS: return "Users";
+            case PRESET_GROUPS: return "Groups";
+            case PRESET_SUPERGROUPS: return "Supergroups";
+            case PRESET_CHANNELS: return "Channels";
+            case PRESET_BOTS: return "Bots";
+            case PRESET_FAVOURITES: return "Favourites";
+            case PRESET_OWNER: return "Owner";
+            default: return "";
+        }
+    }
+
+    public static String description(int preset) {
+        switch (preset) {
+            case PRESET_USERS: return "Private chats with people";
+            case PRESET_GROUPS: return "Classic group chats";
+            case PRESET_SUPERGROUPS: return "Groups with more than 200 members";
+            case PRESET_CHANNELS: return "Broadcast channels";
+            case PRESET_BOTS: return "Chats with bots";
+            case PRESET_FAVOURITES: return "Chats you pinned in All chats";
+            case PRESET_OWNER: return "Groups and channels you own";
+            default: return "";
+        }
+    }
+
+    /** the closest server filter; the rest is narrowed on the device in {@link #allows} */
+    private static int flags(int preset) {
+        switch (preset) {
+            case PRESET_USERS:
+                return MessagesController.DIALOG_FILTER_FLAG_CONTACTS | MessagesController.DIALOG_FILTER_FLAG_NON_CONTACTS;
+            case PRESET_GROUPS:
+            case PRESET_SUPERGROUPS:
+                return MessagesController.DIALOG_FILTER_FLAG_GROUPS | MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_ARCHIVED;
+            case PRESET_CHANNELS:
+                return MessagesController.DIALOG_FILTER_FLAG_CHANNELS | MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_ARCHIVED;
+            case PRESET_BOTS:
+                return MessagesController.DIALOG_FILTER_FLAG_BOTS;
+            case PRESET_FAVOURITES:
+                return MessagesController.DIALOG_FILTER_FLAG_ALL_CHATS;
+            case PRESET_OWNER:
+                return MessagesController.DIALOG_FILTER_FLAG_GROUPS | MessagesController.DIALOG_FILTER_FLAG_CHANNELS | MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_ARCHIVED;
+            default:
+                return 0;
+        }
+    }
+
+    /** the rows shown above the server's own suggestions; a folder with the same name hides its preset */
+    public static ArrayList<TLRPC.TL_dialogFilterSuggested> suggestions(int account) {
+        ArrayList<TLRPC.TL_dialogFilterSuggested> result = new ArrayList<>();
+        ArrayList<MessagesController.DialogFilter> filters = MessagesController.getInstance(account).getDialogFilters();
+        for (int preset = PRESET_USERS; preset <= PRESET_LAST; preset++) {
+            String name = title(preset);
+            boolean take = true;
+            for (int a = 0; a < filters.size(); a++) {
+                MessagesController.DialogFilter filter = filters.get(a);
+                if (filter != null && filter.name != null && filter.name.equalsIgnoreCase(name)) {
+                    take = false;
+                    break;
+                }
+            }
+            if (take) {
+                result.add(suggestion(preset));
+            }
+        }
+        return result;
+    }
+
+    private static TLRPC.TL_dialogFilterSuggested suggestion(int preset) {
+        TLRPC.TL_dialogFilterSuggested suggested = new TLRPC.TL_dialogFilterSuggested();
+        suggested.description = description(preset);
+        TLRPC.TL_dialogFilter filter = new TLRPC.TL_dialogFilter();
+        filter.id = FIRST_SUGGESTION_ID + preset;
+        filter.title = new TLRPC.TL_textWithEntities();
+        filter.title.text = title(preset);
+        filter.title.entities = new ArrayList<>();
+        filter.pinned_peers = new ArrayList<>();
+        filter.include_peers = new ArrayList<>();
+        filter.exclude_peers = new ArrayList<>();
+        final int flags = flags(preset);
+        filter.contacts = (flags & MessagesController.DIALOG_FILTER_FLAG_CONTACTS) != 0;
+        filter.non_contacts = (flags & MessagesController.DIALOG_FILTER_FLAG_NON_CONTACTS) != 0;
+        filter.groups = (flags & MessagesController.DIALOG_FILTER_FLAG_GROUPS) != 0;
+        filter.broadcasts = (flags & MessagesController.DIALOG_FILTER_FLAG_CHANNELS) != 0;
+        filter.bots = (flags & MessagesController.DIALOG_FILTER_FLAG_BOTS) != 0;
+        filter.exclude_archived = (flags & MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_ARCHIVED) != 0;
+        suggested.filter = filter;
+        return suggested;
+    }
+
+    /** the preset a suggestion row stands for, or none when the row came from the server */
+    public static int presetOf(TLRPC.TL_dialogFilterSuggested suggested) {
+        if (suggested == null || suggested.filter == null) {
+            return PRESET_NONE;
+        }
+        final int preset = suggested.filter.id - FIRST_SUGGESTION_ID;
+        return preset >= PRESET_USERS && preset <= PRESET_LAST ? preset : PRESET_NONE;
+    }
+
+    public static void rememberPreset(int account, int filterId, String name, int preset) {
+        if (preset == PRESET_NONE || name == null) {
+            return;
+        }
+        StringBuilder builder = new StringBuilder();
+        String stored = MessagesController.getMainSettings(account).getString(KEY_PRESET, "");
+        if (!stored.isEmpty()) {
+            for (String line : stored.split("\n")) {
+                if (line.isEmpty() || line.startsWith(filterId + ":")) {
+                    continue;
+                }
+                builder.append(line).append('\n');
+            }
+        }
+        builder.append(filterId).append(':').append(preset).append(':').append(name).append('\n');
+        MessagesController.getMainSettings(account).edit().putString(KEY_PRESET, builder.toString()).apply();
+        presetCache.remove(account);
+    }
+
+    public static int presetFor(int account, MessagesController.DialogFilter filter) {
+        if (filter == null) {
+            return PRESET_NONE;
+        }
+        HashMap<String, Integer> map = presetCache.get(account);
+        if (map == null) {
+            map = new HashMap<>();
+            String stored = MessagesController.getMainSettings(account).getString(KEY_PRESET, "");
+            for (String line : stored.split("\n")) {
+                String[] parts = line.split(":", 3);
+                if (parts.length != 3) {
+                    continue;
+                }
+                try {
+                    map.put(parts[0] + "|" + parts[2], Integer.parseInt(parts[1]));
+                } catch (NumberFormatException ignore) {
+                }
+            }
+            presetCache.put(account, map);
+        }
+        Integer preset = map.get(filter.id + "|" + filter.name);
+        return preset == null ? PRESET_NONE : preset;
+    }
+
+    /** the device-side half of a preset: true when the dialog belongs to the narrowed folder */
+    public static boolean allows(AccountInstance accountInstance, MessagesController.DialogFilter filter, long dialogId, TLRPC.Dialog d) {
+        final int preset = presetFor(accountInstance.getCurrentAccount(), filter);
+        if (preset == PRESET_NONE) {
+            return true;
+        }
+        final MessagesController messagesController = accountInstance.getMessagesController();
+        if (preset == PRESET_FAVOURITES) {
+            return d != null && d.pinned;
+        }
+        if (preset == PRESET_USERS) {
+            if (dialogId > 0) {
+                TLRPC.User user = messagesController.getUser(dialogId);
+                return user == null || !user.bot;
+            }
+            return true;
+        }
+        if (preset == PRESET_BOTS) {
+            return true;
+        }
+        if (preset == PRESET_CHANNELS) {
+            if (dialogId >= 0) {
+                return true;
+            }
+            TLRPC.Chat chat = messagesController.getChat(-dialogId);
+            return chat == null || ChatObject.isChannelAndNotMegaGroup(chat);
+        }
+        // groups, supergroups and owner are all chats
+        if (dialogId >= 0) {
+            return false;
+        }
+        TLRPC.Chat chat = messagesController.getChat(-dialogId);
+        if (chat == null) {
+            return true;
+        }
+        final boolean supergroup = ChatObject.isChannel(chat) && chat.megagroup;
+        if (preset == PRESET_GROUPS) {
+            return !supergroup;
+        }
+        if (preset == PRESET_SUPERGROUPS) {
+            return supergroup;
+        }
+        return chat.creator || chat.admin_rights != null && chat.admin_rights.add_admins;
+    }
+}

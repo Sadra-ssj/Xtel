@@ -23,7 +23,7 @@
 | ۱ | آیکون اختصاصی هواپیمای کاغذی، طرح متفاوت از تلگرام | ✅ | `085af80` `c4ebb37` `0df3031` | — |
 | ۲ | صفحهٔ «Welcome to Xtel» + ورود شماره + پروکسی، صورتی، افکت نرم، اسکن QR پروکسی | 🟡 | `3e58786` `b6ffa83` + stage-12 | QR پروکسی روی اسپلش هست. **D2:** `Theme.xtelPinkifyBlueAccents` هر آبیِ باقی‌ماندهٔ جدول رنگ (روز/شب، دیالوگ و پاپ‌آپ مجوز) را صورتی می‌کند؛ فقط تست بصری بیلد مانده |
 | ۳ | آیکون‌های Chat Settings (۳ رنگ) + رفع پاک‌شدن آیکون اپ بعد از تغییر آیکون + سرچ «Xtel» | 🟡 | `b6ffa83` `3e58786` + کامیت جاری | DefaultIcon alias صریح شد (icon/roundIcon/label)؛ ردیف‌های Change Icon در این فورک وجود ندارد؛ باگ کامل نیاز به تست روی گوشی |
-| ۴ | تکمیل Chat Folders (User/Group/Sgroup/Channel/Bot/Favorite/Owner) + Sort «More & Last Seen» + رفع پریدن لیست | ❌ | — | کل مورد |
+| ۴ | تکمیل Chat Folders (User/Group/Sgroup/Channel/Bot/Favorite/Owner) + Sort «More & Last Seen» + رفع پریدن لیست | 🟡 | stage-20 | هفت فولدر آماده ساخته می‌شوند (بخش ۱، stage-20)؛ **مانده:** Sort «More & Last Seen»، رفع پرش لیست، و بج نخواندهٔ فولدرهای باریک‌شده |
 | ۵ | دو مدل چیدمان List + Grid (پروفایل مربعی) + Ghost Mode (پیش‌نمایش ۲۰ پیام بدون Seen) | ❌ | — | کل مورد |
 | ۶ | گزینه‌های منوی پیام از Plus Messenger (موارد غیرتکراری) | 🟡 | — | هیچ آیتمی از Plus اضافه نشده |
 | ۷ | بخش «Xtel Settings» در تنظیمات | 🟡 | `0df3031` + کامیت جاری | صفحهٔ `XtelSettingsActivity` ساخته و در SettingsActivity (id 100) و منوی کناری وصل شد؛ محتوا حداقلی (Full-width/Ghost Mode placeholder) |
@@ -41,11 +41,11 @@
 | ۱۹ | (درخواست ۲۰۲۶-۱۱-۳۰) سبز‌کردن بیلد و گرفتن APK — «آخرین بیلد خطا داده» | ✅ | stage-16 | ران [46407008695](https://github.com/Sadra-ssj/Xtel/actions/runs/46407008695) روی `76c531d` **success** (۳/۳ job)، ریلیز `xtel-18` با APK امضاشدهٔ هر دو ABI؛ کاربر نصب و ورود موفق را گزارش کرد |
 | ۲۰ | (PDF ۲) آبی‌های باقی‌مانده در نصب/ورود: لینک `Didn't get the code?`، لیبل `Enter password`، لینک `Not now / Settings`، متن نوار پایین، دکمه‌های `Continue/Allow` پاپ‌آپ مجوز، صفحهٔ قفل، تأیید کد، هشدار ورود تازه، مجوز اعلان و تک‌تک مجوزهای مخاطبین/لاگ تماس/عکس/ویدئو | 🟡 | stage-17 | **ریشه پیدا شد (D8):** `Xtel-patch.zip` که ورکفلو بیلد می‌کند از ۲۹-۱۱ به‌روز نشده بود و پچ `xtelPinkifyBlueAccents` (R2) را نداشت؛ زیپ بازسازی شد و `--check` سبز است. تأیید بصری با APK تازه مانده |
 | ۲۱ | (PDF ۲) اسپلش‌اسکرین لوگوی رسمی تلگرام را نشان می‌دهد؛ باید لوگوی اختصاصی Xtel باشد | ✅ | stage-17 | `drawable/xtel_splash_320.xml` (دایرهٔ صورتی + هواپیمای سفید) و هر دو استایل اسپلش (روشن/شب) به آن وصل شد؛ بند ۳۰ پچ. تأیید بصری با APK تازه مانده |
-| ۲۲ | (PDF ۳) ساخت فولدرهای آماده در Chat Folders: User، Group، S'group، Channel، Bot، Favorite، Owner (الان فقط All Chats) | ❌ | — | کل مورد؛ مرحلهٔ ۱ نوبت **B8** |
+| ۲۲ | (PDF ۳) ساخت فولدرهای آماده در Chat Folders: User، Group، S'group، Channel، Bot، Favorite، Owner (الان فقط All Chats) | 🟡 | stage-20 | هفت ردیف در صفحهٔ Folders با یک تپ فولدر واقعی می‌سازند؛ Supergroups/Favourites/Owner روی دستگاه باریک می‌شوند. تأیید بصری و بج نخوانده مانده |
 | ۲۳ | (PDF ۴) آیکون‌های اپ طلایی، برنزی و بنفش (الان فقط Default/Vintage/Aqua) | ❌ | — | کل مورد؛ نوبت تازهٔ **B12** |
 | ۲۴ | (PDF ۵) منوی سه‌گزینه‌ای روی آواتار (Share / Copy / Direct Share) برای همهٔ انواع آیدی | ❌ | — | کل مورد؛ نوبت تازهٔ **B13** |
 
-خلاصه: **۸ مورد ✅، ۱ مورد ⛔، ۹ مورد 🟡، ۶ مورد ❌** (۲۴ سطر).
+خلاصه: **۸ مورد ✅، ۱ مورد ⛔، ۱۱ مورد 🟡، ۴ مورد ❌** (۲۴ سطر).
 
 > **بیلد stage-17 کنسل شد:** ران `46519076896` روی `4d8e6de` با `concurrency: cancel-in-progress` هنگام شروع
 > ران stage-18 کنسل شد (`arm64-v8a` موفق، `armeabi-v7a` و Publish کنسل)؛ پس ریلیز تازه‌ای نساخت و آخرین ریلیز
@@ -86,10 +86,16 @@
 - هست: سه ردیف Chat Settings رنگ اختصاصی گرفتند (طلایی `0xffd4a017`، برنزی `0xffb87333`، بنفش `0xff8e44ad`) با `setColors(-1, …)` تا با تغییر تم پاک نشود. نام اپ هم `Xtel` است، پس جست‌وجوی «Xtel» در تنظیمات پیدایش می‌کند.
 - کم است: باگ «بعد از تغییر آیکون، آیکون از صفحهٔ گوشی پاک می‌شود». هیچ تغییری در `AndroidManifest.xml` یا `activity-alias`های تغییر آیکون انجام نشده (در `apply_patches.py` حتی یک اشاره به manifest نیست). تا این Fix نشود، این مورد ناقص است.
 
-### ۴ — Chat Folders و Sort ❌
-- PDF می‌خواهد: ست فولدرهای آماده (User، Group، Sgroup، Channel، Bot، Favorite، Owner) که موقع Add موجود باشند؛ حالت مرتب‌سازی «More & Last Seen» به‌عنوان گزینهٔ قابل انتخاب در هر فولدر؛ و رفع این حس که با هر پیام تازه، گروه‌ها و کانال‌ها به بالا می‌پرند و صفحه گیج‌کننده می‌شود.
-- در مخزن فقط آیکون تب فولدرها (مورد ۱۵) اضافه شده؛ خودِ ساخت فولدرها، Sort و رفتار پرش دست‌نخورده است.
-- ⚠️ جای قبلی در `CHECKLIST.md` این مورد را با «آیکون تب» یکی گرفته بود؛ در این نسخه تفکیک شد.
+### ۴ — Chat Folders و Sort 🟡 (stage-20: فولدرهای آماده)
+- **انجام‌شده (stage-20 — بخش ۱):** هفت ردیف آماده در صفحهٔ Folders (Users، Groups، Supergroups، Channels،
+  Bots، Favourites، Owner). هر ردیف با یک تپ یک فولدر واقعی سروری می‌سازد
+  (`FilterCreateActivity.saveFilterToServer` → `TL_messages_updateDialogFilter`).
+  `XtelChatFolders` ست را در `mainPreferences` (id + ست + نام) نگه می‌دارد و `DialogFilter.includesDialog`
+  محتوای Supergroups (فقط `megagroup`)، Favourites (فقط پین‌شده‌ها) و Owner (فقط `creator`/ادمین با
+  `add_admins`) را روی دستگاه باریک می‌کند؛ بقیهٔ فولدرها دقیقاً رفتار تلگرام را دارند.
+- **مانده (بخش ۲):** حالت مرتب‌سازی «More & Last Seen» به‌عنوان گزینهٔ هر فولدر، و رفع پرش لیست با
+  رسیدن پیام تازه. بج نخواندهٔ سه فولدر باریک‌شده هنوز از فولدر پهن‌تر سرور می‌آید.
+- گزارش: [stage-20](reports/stage-20-ready-made-folders.md).
 
 ### ۵ — List / Grid و Ghost Mode ❌
 - هیچ کدی برای Grid (پروفایل مربعی + نام زیر عکس + شمارندهٔ نخوانده) وجود ندارد. `DialogsActivity` همان `DialogsAdapter` لیستی تلگرام را دارد.
@@ -165,9 +171,12 @@
 - حالا `drawable/xtel_splash_320.xml`: دایرهٔ صورتی `#FFE91E78` (قطر ۱۱۲dp در بوم ۳۲۰dp) + هواپیمای کاغذی سفید وسط‌چین، در هر دو استایل روشن (`values-v31`) و شب (`values-night`).
 - بند ۳۰ `apply_patches.py`؛ پس از این هیچ دراوابل تلگرامی در مسیر راه‌اندازی اپ دیده نمی‌شود.
 
-### ۲۲ — فولدرهای آمادهٔ Chat Folders ❌ (داخل B8)
-- ست خواسته‌شده: User، Group، S'group، Channel، Bot، Favorite، Owner. الان فقط «All Chats» ساخته می‌شود.
-- این همان مرحلهٔ ۱ نوبت B8 است (`BACKLOG.md`)، چون به `TL_messages_updateDialogFilter` و `DialogFilter` دست می‌زند؛ جدا انجام نمی‌شود که دو بار به همان فایل پچ نخورد.
+### ۲۲ — فولدرهای آمادهٔ Chat Folders 🟡 (stage-20، بخش ۱ از B8)
+- ست خواسته‌شده درست شد: User، Group، S'group، Channel، Bot، Favorite، Owner — هر هفت ردیف در بخش
+  «Ready-made folders» صفحهٔ Folders با دکمهٔ Add ساخته می‌شوند.
+- محدودیت واقعی سرور (در گزارش هم نوشته شده): فیلتر تلگرام فقط users/groups/channels/bots را می‌شناسد،
+  پس سه ست با باریک‌کردن روی دستگاه پیاده شده‌اند و بج نخوانده‌شان پهن‌تر از محتواست.
+- مانده: تأیید بصری روی APK (مورد ۴).
 
 ### ۲۳ — آیکون‌های طلایی/برنزی/بنفش ❌ (نوبت B12)
 - الان `LauncherIconController.LauncherIcon` شش عضو دارد: DEFAULT، VINTAGE، AQUA و سهٔ Premium/Turbo/Nox (فقط با پرمیوم). کاربر فقط Default/Vintage/Aqua را می‌بیند.

@@ -877,8 +877,67 @@ replace_exact(CELL,
               "        highlightCaptionToSetStart = highlightCaptionToSetEnd = -1;\n\n        applyXtelFullWidth();\n        updateFlagSecure();\n    }\n\n    public void checkPollFileState() {\n")
 print("ok  item 9: one width applied to every bubble")
 
+# 32. B8 / items 4 and 22: the ready-made chat folders. Telegram's own "add folder" flow only offers an empty
+# folder, and the server's filter flags only describe users/groups/channels/bots. So seven presets are offered
+# above the server's suggestions, one tap creates a real folder with TL_messages_updateDialogFilter, and the
+# three folders the server cannot express (supergroups, favourites, owner) are narrowed on the device in
+# DialogFilter.includesDialog, which every folder membership check in the app already goes through.
+shutil.copy(os.path.join(FILES, "XtelChatFolders.java"),
+            path("TMessagesProj", "src", "main", "java", "org", "telegram", "messenger", "XtelChatFolders.java"))
+print("ok  XtelChatFolders.java added")
+
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/FiltersSetupActivity.java",
+              "import org.telegram.messenger.UserConfig;\n",
+              "import org.telegram.messenger.UserConfig;\nimport org.telegram.messenger.XtelChatFolders;\n")
+
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/FiltersSetupActivity.java",
+              "        ArrayList<MessagesController.DialogFilter> dialogFilters = getMessagesController().getDialogFilters();\n        items.add(ItemInner.asHint());\n",
+              "        ArrayList<MessagesController.DialogFilter> dialogFilters = getMessagesController().getDialogFilters();\n"
+              "        items.add(ItemInner.asHint());\n"
+              "        // Xtel item 4: the ready-made folders, one tap each, above the server's own suggestions\n"
+              "        ArrayList<TLRPC.TL_dialogFilterSuggested> xtelPresets = XtelChatFolders.suggestions(currentAccount);\n"
+              "        if (!xtelPresets.isEmpty() && dialogFilters.size() < getMessagesController().config.dialogFiltersLimitPremium.get()) {\n"
+              "            int start = items.size();\n"
+              "            items.add(ItemInner.asHeader(LocaleController.getString(R.string.XtelReadyFolders)));\n"
+              "            for (int i = 0; i < xtelPresets.size(); ++i) {\n"
+              "                items.add(ItemInner.asSuggested(xtelPresets.get(i)));\n"
+              "            }\n"
+              "            if (listView != null) listView.forcedSections.add(AndroidUtilities.pack(start, items.size() - 1));\n"
+              "            items.add(ItemInner.asShadow(LocaleController.getString(R.string.XtelReadyFoldersInfo)));\n"
+              "        }\n")
+
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/FiltersSetupActivity.java",
+              "                        FilterCreateActivity.saveFilterToServer(filter, filter.flags, filter.name, filter.entities, filter.title_noanimate, filter.color, filter.alwaysShow, filter.neverShow, filter.pinnedDialogs, true, true, true, true, true, FiltersSetupActivity.this, () -> {\n",
+              "                        XtelChatFolders.rememberPreset(currentAccount, filter.id, filter.name, XtelChatFolders.presetOf(suggested));\n"
+              "                        FilterCreateActivity.saveFilterToServer(filter, filter.flags, filter.name, filter.entities, filter.title_noanimate, filter.color, filter.alwaysShow, filter.neverShow, filter.pinnedDialogs, true, true, true, true, true, FiltersSetupActivity.this, () -> {\n")
+print("ok  B8: the Folders screen offers the seven ready-made folders")
+
+replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java",
+              "        /** ignoreRead: skip the exclude_read check (a read dialog kept in the list while it is open) */\n"
+              "        public boolean includesDialog(AccountInstance accountInstance, long dialogId, TLRPC.Dialog d, boolean ignoreRead) {\n"
+              "            if (accountInstance.getMessagesController().isNewsOnlyDialog(dialogId)) return false;\n",
+              "        /** ignoreRead: skip the exclude_read check (a read dialog kept in the list while it is open) */\n"
+              "        public boolean includesDialog(AccountInstance accountInstance, long dialogId, TLRPC.Dialog d, boolean ignoreRead) {\n"
+              "            // Xtel ready-made folders: supergroups, favourites and owner are narrowed here, every other\n"
+              "            // folder answers true at once so the server's own rules stay exactly as they were\n"
+              "            return includesDialogIgnoringPreset(accountInstance, dialogId, d, ignoreRead)\n"
+              "                    && XtelChatFolders.allows(accountInstance, this, dialogId, d);\n"
+              "        }\n"
+              "\n"
+              "        private boolean includesDialogIgnoringPreset(AccountInstance accountInstance, long dialogId, TLRPC.Dialog d, boolean ignoreRead) {\n"
+              "            if (accountInstance.getMessagesController().isNewsOnlyDialog(dialogId)) return false;\n")
+print("ok  B8: one membership check for every folder, preset narrowing on the device")
+
+replace_exact(STRINGS,
+              '    <string name="XtelGhostMode">Ghost Mode</string>\n',
+              '    <string name="XtelGhostMode">Ghost Mode</string>\n'
+              '    <string name="XtelReadyFolders">Ready-made folders</string>\n'
+              '    <string name="XtelReadyFoldersInfo">Tap Add to create the folder on your account. Supergroups, Favourites and Owner are narrowed on the device, because Telegram folders only know users, groups, channels and bots; their unread badge still follows the wider server folder.</string>\n')
+print("ok  B8: strings for the ready-made folders section")
+
 print("ok  B3: XtelSettingsActivity + Settings row + side menu")
 print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")
 print("ok  B5: full-width messages with an Xtel Settings switch")
+print("ok  B8: ready-made chat folders")
 print("ALL PATCHES APPLIED")

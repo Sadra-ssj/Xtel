@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 19b - the bubble floor obeys the row, and the build survives Telegram 13.4.0 on AGP 9
+# build marker: stage 20 - the seven ready-made folders are one tap away
 
 on:
   workflow_dispatch:
