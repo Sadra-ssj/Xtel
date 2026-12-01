@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 20 - the seven ready-made folders are one tap away
+# build marker: stage 21 - folders sort by unread first and the tabs are icons
 
 on:
   workflow_dispatch:

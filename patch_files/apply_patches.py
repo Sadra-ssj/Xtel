@@ -935,6 +935,239 @@ replace_exact(STRINGS,
               '    <string name="XtelReadyFoldersInfo">Tap Add to create the folder on your account. Supergroups, Favourites and Owner are narrowed on the device, because Telegram folders only know users, groups, channels and bots; their unread badge still follows the wider server folder.</string>\n')
 print("ok  B8: strings for the ready-made folders section")
 
+# 33. B8 part 2 / item 4: the second half of the chat folders work, from the screenshots the user sent.
+#     (a) every folder gets its own sort mode: "More & Last Seen" (unread first) or Telegram's own "newest
+#         message", chosen from the folder's menu and stored on the device - so a read chat no longer jumps to
+#         the top of the list when a message arrives;
+#     (b) the list is anchored while it reloads, so the row under the finger stays where it is;
+#     (c) the folder strip shows one glyph per folder (Plus Messenger's look) and the name of the open folder is
+#         written in the top bar, which keeps a phone with many folders to a single row. Long-press still reorders.
+replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java",
+              "                            // the \"Show Unread\" mode drops read dialogs at the end, once the community lists are built\n"
+              "                            dialogs.add(d);\n"
+              "                        }\n"
+              "                    }\n"
+              "                }\n",
+              "                            // the \"Show Unread\" mode drops read dialogs at the end, once the community lists are built\n"
+              "                            dialogs.add(d);\n"
+              "                        }\n"
+              "                    }\n"
+              "                    // Xtel item 4: a folder that sorts by \"More & Last Seen\" is re-ordered here, once its\n"
+              "                    // chats are all collected. Everything else keeps Telegram's own newest-first order.\n"
+              "                    XtelChatFolders.sortDialogs(currentAccount, sortingDialogFilter, dialogs);\n"
+              "                }\n")
+print("ok  B8: a folder can sort its chats by \"More & Last Seen\"")
+
+replace_exact(DIALOGS,
+              "import org.telegram.messenger.XiaomiUtilities;\n",
+              "import org.telegram.messenger.XiaomiUtilities;\nimport org.telegram.messenger.XtelChatFolders;\n")
+replace_exact(DIALOGS,
+              "    private FilterTabsView filterTabsView;\n",
+              "    private FilterTabsView filterTabsView;\n    /** Xtel item 4: the brand title of the chats screen, put back when the All chats tab is open */\n    private CharSequence xtelBrandTitle;\n")
+replace_exact(DIALOGS,
+              "                SpannableStringBuilder ssb = new SpannableStringBuilder(getString(R.string.AppName));\n",
+              "                SpannableStringBuilder ssb = new SpannableStringBuilder(getString(R.string.AppName));\n"
+              "                xtelBrandTitle = ssb;\n")
+replace_exact(DIALOGS,
+              "                filterTabsView.removeTabs();\n"
+              "                for (int a = 0, N = filters.size(); a < N; a++) {\n",
+              "                filterTabsView.removeTabs();\n"
+              "                // Xtel item 4: the icon-only strip - the tab carries a glyph and the counter, the name of the\n"
+              "                // open folder is written in the top bar instead, so the row of tabs stays short\n"
+              "                final boolean xtelIconTabs = XtelChatFolders.iconTabs(currentAccount);\n"
+              "                for (int a = 0, N = filters.size(); a < N; a++) {\n")
+replace_exact(DIALOGS,
+              "                        filterTabsView.addTab(a, 0, LocaleController.getString(R.string.FilterAllChats), null, false, true, filters.get(a).locked);\n",
+              "                        filterTabsView.addTab(a, 0, xtelIconTabs ? \"\" : LocaleController.getString(R.string.FilterAllChats), null, false, true, filters.get(a).locked);\n")
+replace_exact(DIALOGS,
+              "                        filterTabsView.addTab(a, filter.localId, filter.name, filter.entities, filter.title_noanimate, false, filters.get(a).locked);\n",
+              "                        filterTabsView.addTab(a, filter.localId, xtelIconTabs ? \"\" : filter.name, filter.entities, filter.title_noanimate, false, filters.get(a).locked);\n")
+replace_exact(DIALOGS,
+              "                filterTabsView.finishAddingTabs(animatedUpdateItems);\n",
+              "                filterTabsView.finishAddingTabs(animatedUpdateItems);\n"
+              "                updateXtelFolderTitle();\n")
+replace_exact(DIALOGS,
+              "        viewPages[a].dialogsAdapter.setDialogsType(viewPages[a].dialogsType);\n",
+              "        viewPages[a].dialogsAdapter.setDialogsType(viewPages[a].dialogsType);\n"
+              "        updateXtelFolderTitle();\n")
+replace_exact(DIALOGS,
+              "    private void updateFilterTabs(boolean force, boolean animated) {\n",
+              "    /**\n"
+              "     * Xtel item 4: with the icon-only strip the open folder's name is written where the Xtel title sits, and\n"
+              "     * the brand title comes back on All chats. Nothing else on the screen changes, so the strip keeps its\n"
+              "     * place, its counters and its long-press reorder.\n"
+              "     */\n"
+              "    private void updateXtelFolderTitle() {\n"
+              "        if (actionBar == null || viewPages == null || filterTabsView == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        if (folderId != 0 || communityId != 0 || searchIsShowed || !XtelChatFolders.iconTabs(currentAccount)) {\n"
+              "            return;\n"
+              "        }\n"
+              "        if (selectedDialogs != null && !selectedDialogs.isEmpty()) {\n"
+              "            return;\n"
+              "        }\n"
+              "        final ArrayList<MessagesController.DialogFilter> filters = getMessagesController().getDialogFilters();\n"
+              "        final int selected = viewPages[0].selectedType;\n"
+              "        if (filters.size() > 1 && selected > 0 && selected < filters.size()) {\n"
+              "            final MessagesController.DialogFilter filter = filters.get(selected);\n"
+              "            actionBar.setTitle(filter.name == null ? \"\" : filter.name);\n"
+              "        } else if (xtelBrandTitle != null) {\n"
+              "            actionBar.setTitle(xtelBrandTitle, statusDrawable);\n"
+              "        }\n"
+              "    }\n\n"
+              "    private void updateFilterTabs(boolean force, boolean animated) {\n")
+print("ok  B8: icon-only folder tabs with the folder name in the top bar")
+
+replace_exact(DIALOGS,
+              "                    final MessagesController.DialogFilter finalFilter = filter;\n",
+              "                    final MessagesController.DialogFilter finalFilter = filter;\n"
+              "                    // Xtel item 4: which sort mode this folder is on right now\n"
+              "                    final boolean xtelSortMoreAndLastSeen = dialogFilter != null && XtelChatFolders.sortModeFor(currentAccount, dialogFilter) == XtelChatFolders.SORT_MORE_AND_LAST_SEEN;\n")
+replace_exact(DIALOGS,
+              "                            .addIf(hasUnread, R.drawable.msg_markread, LocaleController.getString(R.string.MarkAllAsRead), () -> {\n"
+              "                                markDialogsAsRead(dialogs);\n"
+              "                            })\n",
+              "                            .addIf(hasUnread, R.drawable.msg_markread, LocaleController.getString(R.string.MarkAllAsRead), () -> {\n"
+              "                                markDialogsAsRead(dialogs);\n"
+              "                            })\n"
+              "                            .addIf(dialogFilter != null, xtelSortMoreAndLastSeen ? R.drawable.menu_sort_date : R.drawable.msg_markunread, LocaleController.getString(xtelSortMoreAndLastSeen ? R.string.XtelSortNewest : R.string.XtelSortMoreAndLastSeen), () -> {\n"
+              "                                final int xtelSort = xtelSortMoreAndLastSeen ? XtelChatFolders.SORT_NEWEST : XtelChatFolders.SORT_MORE_AND_LAST_SEEN;\n"
+              "                                XtelChatFolders.rememberSortMode(currentAccount, dialogFilter, xtelSort);\n"
+              "                                getMessagesController().sortDialogs(null);\n"
+              "                                getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);\n"
+              "                                BulletinFactory.of(DialogsActivity.this).createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(xtelSort == XtelChatFolders.SORT_NEWEST ? R.string.XtelSortNewestDone : R.string.XtelSortUnreadDone)).show();\n"
+              "                            })\n"
+              "                            .addIf(dialogFilter != null && !dialogs.isEmpty(), R.drawable.msg_mute_period, LocaleController.getString(R.string.MuteForPopup), () -> {\n"
+              "                                if (getParentActivity() == null) {\n"
+              "                                    return;\n"
+              "                                }\n"
+              "                                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());\n"
+              "                                builder.setItems(new CharSequence[]{\n"
+              "                                        LocaleController.getString(R.string.XtelMute1Hour),\n"
+              "                                        LocaleController.getString(R.string.XtelMute8Hours),\n"
+              "                                        LocaleController.getString(R.string.XtelMute2Days)\n"
+              "                                }, (dialog3, which) -> {\n"
+              "                                    final int setting = which == 0 ? NotificationsController.SETTING_MUTE_HOUR : which == 1 ? NotificationsController.SETTING_MUTE_8_HOURS : NotificationsController.SETTING_MUTE_2_DAYS;\n"
+              "                                    for (int i = 0; i < dialogs.size(); ++i) {\n"
+              "                                        final TLRPC.Dialog muted = dialogs.get(i);\n"
+              "                                        if (muted != null) {\n"
+              "                                            getNotificationsController().setDialogNotificationsSettings(muted.id, 0, setting);\n"
+              "                                        }\n"
+              "                                    }\n"
+              "                                    getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);\n"
+              "                                });\n"
+              "                                showDialog(builder.create());\n"
+              "                            })\n"
+              "                            .add(R.drawable.xtel_folder_all, LocaleController.getString(XtelChatFolders.iconTabs(currentAccount) ? R.string.XtelShowFolderNames : R.string.XtelShowOnlyIcons), () -> {\n"
+              "                                XtelChatFolders.setIconTabs(currentAccount, !XtelChatFolders.iconTabs(currentAccount));\n"
+              "                                updateFilterTabs(true, false);\n"
+              "                            })\n")
+print("ok  B8: sort, mute for and icon tabs in the folder menu")
+
+replace_exact(DIALOGS,
+              "    private void reloadViewPageDialogs(ViewPage viewPage, boolean newMessage) {\n"
+              "        if (viewPage.getVisibility() != View.VISIBLE) {\n"
+              "            return;\n"
+              "        }\n"
+              "        int oldItemCount = viewPage.dialogsAdapter.getCurrentCount();\n",
+              "    private void reloadViewPageDialogs(ViewPage viewPage, boolean newMessage) {\n"
+              "        if (viewPage.getVisibility() != View.VISIBLE) {\n"
+              "            return;\n"
+              "        }\n"
+              "        int oldItemCount = viewPage.dialogsAdapter.getCurrentCount();\n"
+              "\n"
+              "        // Xtel item 4: a list must not shift under the finger when a chat gets a message. The row at the top\n"
+              "        // of the screen is remembered and put back at the same offset after the update. At the very top\n"
+              "        // nothing is remembered, so a new chat still appears above as it always did.\n"
+              "        final long xtelAnchorId;\n"
+              "        final int xtelAnchorOffset;\n"
+              "        final LinearLayoutManager xtelLayoutManager = (LinearLayoutManager) viewPage.listView.getLayoutManager();\n"
+              "        if (newMessage && xtelLayoutManager != null && !pageHidesRead(viewPage)) {\n"
+              "            final int xtelFirst = xtelLayoutManager.findFirstVisibleItemPosition();\n"
+              "            final View xtelFirstView = xtelFirst >= 0 ? xtelLayoutManager.findViewByPosition(xtelFirst) : null;\n"
+              "            if (xtelFirst > 0 && xtelFirstView != null) {\n"
+              "                xtelAnchorId = viewPage.dialogsAdapter.xtelDialogIdAt(xtelFirst);\n"
+              "                xtelAnchorOffset = xtelFirstView.getTop();\n"
+              "            } else {\n"
+              "                xtelAnchorId = 0;\n"
+              "                xtelAnchorOffset = 0;\n"
+              "            }\n"
+              "        } else {\n"
+              "            xtelAnchorId = 0;\n"
+              "            xtelAnchorOffset = 0;\n"
+              "        }\n")
+replace_exact(DIALOGS,
+              "        try {\n"
+              "            viewPage.listView.setEmptyView(folderId == 0 && communityId == 0 ? viewPage.progressView : null);\n"
+              "        } catch (Exception e) {\n"
+              "            FileLog.e(e);\n"
+              "        }\n"
+              "        checkListLoad(viewPage);\n"
+              "    }\n",
+              "        try {\n"
+              "            viewPage.listView.setEmptyView(folderId == 0 && communityId == 0 ? viewPage.progressView : null);\n"
+              "        } catch (Exception e) {\n"
+              "            FileLog.e(e);\n"
+              "        }\n"
+              "        if (xtelAnchorId != 0) {\n"
+              "            // the update itself runs one frame later, so the row is put back once the list is filled again\n"
+              "            AndroidUtilities.runOnUIThread(() -> {\n"
+              "                final int xtelPosition = viewPage.dialogsAdapter.xtelIndexOfDialog(xtelAnchorId);\n"
+              "                if (xtelPosition >= 0 && xtelLayoutManager != null) {\n"
+              "                    xtelLayoutManager.scrollToPositionWithOffset(xtelPosition, xtelAnchorOffset);\n"
+              "                }\n"
+              "            }, 120);\n"
+              "        }\n"
+              "        checkListLoad(viewPage);\n"
+              "    }\n")
+print("ok  B8: the folder list keeps the row under the finger in place")
+
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java",
+              "    @Override\n"
+              "    public void notifyDataSetChanged() {\n"
+              "        if (isCalculatingDiff) {\n",
+              "    /**\n"
+              "     * Xtel item 4: the dialog a row stands for (0 for header and hint rows), so the chats screen can\n"
+              "     * remember the row at the top of the screen and put it back after a folder is re-sorted.\n"
+              "     */\n"
+              "    public long xtelDialogIdAt(int position) {\n"
+              "        if (position < 0 || position >= itemInternals.size()) {\n"
+              "            return 0;\n"
+              "        }\n"
+              "        return itemInternals.get(position).dialogId;\n"
+              "    }\n\n"
+              "    /** the row of a dialog in the list as it is now, or -1 when it is not there any more */\n"
+              "    public int xtelIndexOfDialog(long dialogId) {\n"
+              "        if (dialogId == 0) {\n"
+              "            return -1;\n"
+              "        }\n"
+              "        for (int a = 0; a < itemInternals.size(); a++) {\n"
+              "            if (itemInternals.get(a).dialogId == dialogId) {\n"
+              "                return a;\n"
+              "            }\n"
+              "        }\n"
+              "        return -1;\n"
+              "    }\n\n"
+              "    @Override\n"
+              "    public void notifyDataSetChanged() {\n"
+              "        if (isCalculatingDiff) {\n")
+print("ok  B8: the chats adapter can name the dialog of a row")
+
+replace_exact(STRINGS,
+              '    <string name="XtelGhostMode">Ghost Mode</string>\n',
+              '    <string name="XtelGhostMode">Ghost Mode</string>\n'
+              '    <string name="XtelSortMoreAndLastSeen">Sort: More &amp; Last Seen</string>\n'
+              '    <string name="XtelSortNewest">Sort: newest message</string>\n'
+              '    <string name="XtelSortUnreadDone">Folder now sorts by unread chats first</string>\n'
+              '    <string name="XtelSortNewestDone">Folder now sorts by the newest message</string>\n'
+              '    <string name="XtelShowFolderNames">Show folder names</string>\n'
+              '    <string name="XtelShowOnlyIcons">Show only folder icons</string>\n'
+              '    <string name="XtelMute1Hour">Mute for 1 hour</string>\n'
+              '    <string name="XtelMute8Hours">Mute for 8 hours</string>\n'
+              '    <string name="XtelMute2Days">Mute for 2 days</string>\n')
+print("ok  B8: strings for the folder menu and the icon tabs")
+
 print("ok  B3: XtelSettingsActivity + Settings row + side menu")
 print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")
