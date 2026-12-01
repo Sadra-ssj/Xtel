@@ -45,9 +45,20 @@
 | [stage-18](stage-18-full-width-messages.md) | 2026-11-30 | `003642c` | B5: پیام‌های تمام‌عرض؛ `XtelFullWidth` + سوییچ واقعی در Xtel Settings + عرض یکسان برای متن/عکس/ویدئو/فایل/لینک | ۹، ۷ |
 | [stage-20](stage-20-ready-made-folders.md) | 2026-12-01 | کامیت جاری | B8 بخش ۱: هفت فولدر آماده در صفحهٔ Folders (Users/Groups/Supergroups/Channels/Bots/Favourites/Owner) + باریک‌کردن محلی سوپرگروه/فِیوریت/اونر در `includesDialog` | ۴، ۲۲ |
 | [stage-21](stage-21-folder-sort-and-icon-tabs.md) | 2026-12-01 | کامیت جاری | B8 بخش ۲: Sort هر فولدر «More & Last Seen» / «newest message» + لنگر شدن لیست هنگام پیام تازه + منوی فولدر (Sort، Mute for…) + تب‌های آیکونی با نام فولدر در نوار بالا | ۴، ۲۲ |
+| [stage-22](stage-22-icon-tabs-keep-name.md) | 2026-12-01 | کامیت جاری | B8: تب آیکونی نام کامل فولدر را روی `Tab.title` نگه می‌دارد (خواندهٔ TalkBack و حالت ویرایش) و فقط گلیف را می‌کشد؛ گلیف/حالت آیکونی با `setXtelFolderGlyph` هم‌زمان و عرضِ گلیف در `allTabsWidth` اصلاح شد | ۴، ۲۲ |
 | [stage-19](stage-19-unified-bubble-width.md) | 2026-12-01 | `eee4f34` | تعمیر B5: یک منبع واحد عرض در `XtelFullWidth`، رفع بیرون‌زدگی متن/ریپلای، مدیا با نسبت واقعی و سقف ارتفاع، رفع شکست پچ روی master ۱۳.۴.۰، حذف کف ۱۶۰dp حباب (صفحهٔ تقسیم‌شده) + اسکریپت `tools/check_full_width.py` و رفع شکست بیلد روی AGP 9 (D10) | ۹ |
 
-## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-01, stage-21)
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-01, stage-22)
+
+- **stage-22 — تب آیکونی نام را نگه می‌دارد:** `FilterTabsView.Tab.xtelIconOnly` + `getXtelTitleWidth()`؛
+  `addTab` دوباره نام کامل را می‌گیرد و `setXtelFolderGlyph(...)` گلیف و عرض را با هم می‌گذارد؛ فقط رسم
+  عنوان در حالت آیکونی حذف می‌شود. `ALL PATCHES APPLIED`، `javalang` parse ok، زیپ ۵۱ ورودی `up to date`
+  ([stage-22](stage-22-icon-tabs-keep-name.md)).
+- **آخرین ریلیز:** `xtel-25` — ران `46748377871` روی `9255022` سبز (۳/۳)، با
+  [Xtel-arm64-v8a.apk](https://github.com/Sadra-ssj/Xtel/releases/download/xtel-25/Xtel-arm64-v8a.apk) و
+  [Xtel-armeabi-v7a.apk](https://github.com/Sadra-ssj/Xtel/releases/download/xtel-25/Xtel-armeabi-v7a.apk).
+- **بیلد سبز شد (stage-21):** ران `46748377871` روی `9255022` هر سه job را **success** برد و ریلیز `xtel-25`
+  ساخته شد (arm64: ۴۴٬۹۷۶٬۲۸۸ بایت، armv7: ۴۴٬۳۷۴٬۱۸۴ بایت).
 
 - ۸ مورد ✅، ۱ مورد ⛔، ۱۱ مورد 🟡، ۴ مورد ❌ (۲۴ سطر) — جزئیات در `CHECKLIST.md`.
 - **بیلد سبز شد (stage-20b):** ران `46651460933` روی `f4864a4` هر سه job را **success** برد و ریلیز
@@ -57,7 +68,8 @@
   لیست هنگام پیام تازه لنگر می‌شود (شناسه + آفست ردیف بالای صفحه برمی‌گردد) تا زیر انگشت جابه‌جا نشود. منوی فولدر
   «Sort» و «Mute for…» گرفت و نوار تب‌ها آیکونی شد: نام فولدر باز در نوار بالا نوشته می‌شود و عنوان Xtel روی
   «All chats» برمی‌گردد (کلید `xtel_folder_icon_tabs`، پیش‌فرض روشن). منوی فولدر هم کلید «Show folder names» دارد.
-- **ماندهٔ B8:** فقط تأیید بصری، به‌علاوهٔ محدودیت بج نخواندهٔ فولدرهای باریک‌شده (شمارندهٔ سرور).
+- **ماندهٔ B8:** فقط تأیید بصری روی APK تازه (گلیف تب، خواندن نام با TalkBack، نام فولدر باز در نوار بالا،
+  و برگشت با خاموش‌کردن کلید «Show only folder icons»)، به‌علاوهٔ محدودیت بج نخواندهٔ فولدرهای باریک‌شده (شمارندهٔ سرور).
 - **آیتم بعدی صف:** B9 (مورد ۵) — List/Grid + Ghost Mode.
 - **بیلد سبز شد (stage 19b):** ران `46584445619` روی `eee4f34` هر سه job را **success** برد و ریلیز
   **`xtel-23`** ساخته شد (arm64: ۴۴٬۹۷۲٬۱۹۲ بایت، armv7: ۴۴٬۳۷۰٬۰۸۸ بایت). گام تازهٔ `sed` برای حذف

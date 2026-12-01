@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 21 - folders sort by unread first and the tabs are icons
+# build marker: stage 22 - icon tabs keep the full folder name and only draw the glyph
 
 on:
   workflow_dispatch:

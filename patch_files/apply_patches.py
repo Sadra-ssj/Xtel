@@ -343,10 +343,20 @@ replace_exact(FILTER_TABS,
               "        public boolean isDefault;\n"
               "        public boolean isLocked;\n"
               "        public boolean noanimate;\n"
-              "        public int iconRes;")
+              "        public int iconRes;\n"
+              "        public boolean xtelIconOnly;")
+
+replace_exact(FILTER_TABS,
+              "        public int getWidth(boolean store) {",
+              "        /** Xtel item 4: the drawn width of the title. An icon-only tab draws no title at all, but its\n"
+              "         *  name stays in tab.title, so the screen reader and edit mode still read the folder name. */\n"
+              "        public int getXtelTitleWidth() {\n"
+              "            return xtelIconOnly ? 0 : titleWidth;\n"
+              "        }\n\n"
+              "        public int getWidth(boolean store) {")
 replace_exact(FILTER_TABS,
               "            int width = titleWidth = (int) Math.ceil(HintView2.measureCorrectly(title, textPaint));",
-              "            int width = titleWidth = (int) Math.ceil(HintView2.measureCorrectly(title, textPaint));\n"
+              "            int width = titleWidth = xtelIconOnly ? 0 : (int) Math.ceil(HintView2.measureCorrectly(title, textPaint));\n"
               "            if (iconRes != 0) {\n"
               "                width += dp(19);\n"
               "            }")
@@ -359,7 +369,7 @@ replace_exact(FILTER_TABS,
               "            tabWidth = currentTab.titleWidth + ((countWidth != 0 && !animateCounterRemove) ? countWidth + dp(-2 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
               "            float textX = (getMeasuredWidth() - tabWidth) / 2f;",
               "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(19) : 0;\n"
-              "            tabWidth = currentTab.titleWidth + xtelIconSpace + ((countWidth != 0 && !animateCounterRemove) ? countWidth + dp(-2 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
+              "            tabWidth = currentTab.getXtelTitleWidth() + xtelIconSpace + ((countWidth != 0 && !animateCounterRemove) ? countWidth + dp(-2 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
               "            float textX = (getMeasuredWidth() - tabWidth) / 2f + xtelIconSpace;\n"
               "            if (currentTab.iconRes != 0) {\n"
               "                if (xtelIconDrawable == null || xtelIconRes != currentTab.iconRes) {\n"
@@ -382,18 +392,59 @@ replace_exact(FILTER_TABS,
               "            int tabWidth = currentTab.titleWidth + (countWidth != 0 ? countWidth + dp(6 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
               "            int textX = (getMeasuredWidth() - tabWidth) / 2;",
               "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(19) : 0;\n"
-              "            int tabWidth = currentTab.titleWidth + xtelIconSpace + (countWidth != 0 ? countWidth + dp(6 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
+              "            int tabWidth = currentTab.getXtelTitleWidth() + xtelIconSpace + (countWidth != 0 ? countWidth + dp(6 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
               "            int textX = (getMeasuredWidth() - tabWidth) / 2 + xtelIconSpace;")
+replace_exact(FILTER_TABS,
+              "            if (!TextUtils.equals(currentTab.title, currentText)) {\n"
+              "                currentText = currentTab.title;\n"
+              "                textLayout = new StaticLayout(currentText, textPaint, dp(400), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0, false);\n"
+              "                textLayoutEmojis = AnimatedEmojiSpan.update(currentTab.noanimate ? AnimatedEmojiDrawable.CACHE_TYPE_NOANIMATE_FOLDER : AnimatedEmojiDrawable.CACHE_TYPE_MESSAGES, this, textLayoutEmojis, textLayout);\n"
+              "                textHeight = textLayout.getHeight();\n"
+              "                textOffsetX = (int) -textLayout.getLineLeft(0);\n"
+              "            }",
+              "            if (currentTab.xtelIconOnly ? textLayout != null : (textLayout == null || !TextUtils.equals(currentTab.title, currentText))) {\n"
+              "                if (currentTab.xtelIconOnly) {\n"
+              "                    // Xtel item 4: only the glyph is drawn; the whole folder name stays on the tab for the\n"
+              "                    // screen reader, so accessibility and edit mode keep reading it\n"
+              "                    textLayout = null;\n"
+              "                    currentText = null;\n"
+              "                    textHeight = 0;\n"
+              "                } else {\n"
+              "                    currentText = currentTab.title;\n"
+              "                    textLayout = new StaticLayout(currentText, textPaint, dp(400), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0, false);\n"
+              "                    textLayoutEmojis = AnimatedEmojiSpan.update(currentTab.noanimate ? AnimatedEmojiDrawable.CACHE_TYPE_NOANIMATE_FOLDER : AnimatedEmojiDrawable.CACHE_TYPE_MESSAGES, this, textLayoutEmojis, textLayout);\n"
+              "                    textHeight = textLayout.getHeight();\n"
+              "                    textOffsetX = (int) -textLayout.getLineLeft(0);\n"
+              "                }\n"
+              "            }")
+replace_exact(FILTER_TABS,
+              "            if (lastTitle != null && !currentTab.title.equals(lastTitle)) {",
+              "            if (!currentTab.xtelIconOnly && lastTitle != null && !currentTab.title.equals(lastTitle)) {")
+replace_exact(FILTER_TABS,
+              "    public int getTabsCount() {",
+              "    /**\n"
+              "     * Xtel item 4: the glyph of a folder tab. The icon-only flag is set together with the glyph, so the\n"
+              "     * width of the strip is corrected once - the tab keeps its whole name for the screen reader and\n"
+              "     * edit mode, only the drawing shows the glyph alone.\n"
+              "     */\n"
+              "    public void setXtelFolderGlyph(int position, int glyphRes, boolean iconOnly) {\n"
+              "        if (position < 0 || position >= tabs.size()) {\n"
+              "            return;\n"
+              "        }\n"
+              "        final Tab tab = tabs.get(position);\n"
+              "        final int before = tab.getWidth(true);\n"
+              "        tab.iconRes = glyphRes;\n"
+              "        tab.xtelIconOnly = iconOnly;\n"
+              "        allTabsWidth += tab.getWidth(true) - before;\n"
+              "    }\n\n"
+              "    public int getTabsCount() {")
 replace_exact(DIALOGS,
               "                        filterTabsView.addTab(a, filter.localId, filter.name, filter.entities, filter.title_noanimate, false, filters.get(a).locked);\n"
               "                    }\n"
               "                }",
               "                        filterTabsView.addTab(a, filter.localId, filter.name, filter.entities, filter.title_noanimate, false, filters.get(a).locked);\n"
               "                    }\n"
-              "                    final FilterTabsView.Tab xtelTab = filterTabsView.getTab(filterTabsView.getTabsCount() - 1);\n"
-              "                    if (xtelTab != null) {\n"
-              "                        xtelTab.iconRes = org.telegram.ui.Components.XtelFolderIcons.iconFor(currentAccount, filters.get(a));\n"
-              "                    }\n"
+              "                    filterTabsView.setXtelFolderGlyph(filterTabsView.getTabsCount() - 1, org.telegram.ui.Components.XtelFolderIcons.iconFor(currentAccount, filters.get(a)), xtelIconTabs);\n"
               "                }")
 
 # 17. deleting a chat also drops its draft on the server, so an unsent message can never bring the chat back
@@ -972,16 +1023,16 @@ replace_exact(DIALOGS,
               "                filterTabsView.removeTabs();\n"
               "                for (int a = 0, N = filters.size(); a < N; a++) {\n",
               "                filterTabsView.removeTabs();\n"
-              "                // Xtel item 4: the icon-only strip - the tab carries a glyph and the counter, the name of the\n"
-              "                // open folder is written in the top bar instead, so the row of tabs stays short\n"
+              "                // Xtel item 4: the icon-only strip - the tab draws the folder glyph and its counter only, while\n"
+              "                // the whole folder name stays on the tab (screen reader, edit mode) and in the top bar\n"
               "                final boolean xtelIconTabs = XtelChatFolders.iconTabs(currentAccount);\n"
               "                for (int a = 0, N = filters.size(); a < N; a++) {\n")
 replace_exact(DIALOGS,
               "                        filterTabsView.addTab(a, 0, LocaleController.getString(R.string.FilterAllChats), null, false, true, filters.get(a).locked);\n",
-              "                        filterTabsView.addTab(a, 0, xtelIconTabs ? \"\" : LocaleController.getString(R.string.FilterAllChats), null, false, true, filters.get(a).locked);\n")
+              "                        filterTabsView.addTab(a, 0, LocaleController.getString(R.string.FilterAllChats), null, false, true, filters.get(a).locked);\n")
 replace_exact(DIALOGS,
               "                        filterTabsView.addTab(a, filter.localId, filter.name, filter.entities, filter.title_noanimate, false, filters.get(a).locked);\n",
-              "                        filterTabsView.addTab(a, filter.localId, xtelIconTabs ? \"\" : filter.name, filter.entities, filter.title_noanimate, false, filters.get(a).locked);\n")
+              "                        filterTabsView.addTab(a, filter.localId, filter.name, filter.entities, filter.title_noanimate, false, filters.get(a).locked);\n")
 replace_exact(DIALOGS,
               "                filterTabsView.finishAddingTabs(animatedUpdateItems);\n",
               "                filterTabsView.finishAddingTabs(animatedUpdateItems);\n"

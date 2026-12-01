@@ -125,6 +125,8 @@
 
 - **انجام شد (بخش ۱، stage-20):** هفت فولدر آماده در صفحهٔ Folders با یک تپ (`XtelChatFolders.suggestions` + سکشن تازه در `FiltersSetupActivity`)؛ چهار ست سروری خالص، سه ست (Supergroups/Favourites/Owner) با باریک‌کردن روی دستگاه در `DialogFilter.includesDialog`.
 - **انجام شد (بخش ۲، stage-21):**
+  - تب آیکونی نام کامل فولدر را روی `Tab.title` نگه می‌دارد (خواندهٔ TalkBack/contentDescription، حالت ویرایش) و
+    در رسم فقط گلیف+شمارنده کشیده می‌شود؛ `setXtelFolderGlyph` گلیف و عرضِ ۱۹dp را با هم حساب می‌کند (stage-22).
   - Sort هر فولدر: «More & Last Seen» (نخوانده‌ها اول) در کنار «newest message»، از منوی فولدر و ذخیره در `mainPreferences` (`xtel_folder_sort`)؛ اعمال در `MessagesController.sortDialogs` با یک مرتب‌سازی پایدار.
   - پرش لیست: `reloadViewPageDialogs` ردیف بالای صفحه را پیش از آپدیت به خاطر می‌سپارد و با همان آفست برمی‌گرداند (`DialogsAdapter.xtelDialogIdAt` / `xtelIndexOfDialog`).
   - منوی فولدر: «Mute for…» (۱ ساعت / ۸ ساعت / ۲ روز) و کلید «Show only folder icons».
