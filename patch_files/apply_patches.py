@@ -1480,4 +1480,117 @@ print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")
 print("ok  B5: full-width messages with an Xtel Settings switch")
 print("ok  B8: ready-made chat folders")
+
+# 29. B12: three Xtel launcher icon themes (gold, bronze, purple). Keep the Xtel foreground unchanged.
+ICON_CONTROLLER = "TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java"
+replace_exact(ICON_CONTROLLER,
+              '        AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconAqua),\n',
+              '        AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconAqua),\n'
+              '        GOLD("GoldIcon", R.drawable.xtel_gold_icon_bg, R.mipmap.icon_foreground_sa, R.string.AppIconGold),\n'
+              '        BRONZE("BronzeIcon", R.drawable.xtel_bronze_icon_bg, R.mipmap.icon_foreground_sa, R.string.AppIconBronze),\n'
+              '        PURPLE("PurpleIcon", R.drawable.xtel_purple_icon_bg, R.mipmap.icon_foreground_sa, R.string.AppIconPurple),\n')
+replace_exact(STRINGS,
+              '    <string name="AppIconAqua">Aqua</string>\n',
+              '    <string name="AppIconAqua">Aqua</string>\n'
+              '    <string name="AppIconGold">Gold</string>\n'
+              '    <string name="AppIconBronze">Bronze</string>\n'
+              '    <string name="AppIconPurple">Purple</string>\n')
+NOX_ALIAS = '''        <activity-alias
+            android:enabled="false"
+            android:name="org.telegram.messenger.NoxIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:icon="@mipmap/icon_2_launcher"
+            android:roundIcon="@mipmap/icon_2_launcher_round"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+'''
+NEW_ALIASES = NOX_ALIAS + '''
+        <activity-alias
+            android:enabled="false"
+            android:name="org.telegram.messenger.GoldIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:icon="@mipmap/xtel_gold_launcher"
+            android:roundIcon="@mipmap/xtel_gold_launcher_round"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:enabled="false"
+            android:name="org.telegram.messenger.BronzeIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:icon="@mipmap/xtel_bronze_launcher"
+            android:roundIcon="@mipmap/xtel_bronze_launcher_round"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:enabled="false"
+            android:name="org.telegram.messenger.PurpleIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:icon="@mipmap/xtel_purple_launcher"
+            android:roundIcon="@mipmap/xtel_purple_launcher_round"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+'''
+replace_exact(MANIFEST,
+              NOX_ALIAS + '\n        <activity\n            android:name="org.telegram.ui.LaunchActivity"',
+              NEW_ALIASES + '\n        <activity\n            android:name="org.telegram.ui.LaunchActivity"')
+ICON_RES = path("TMessagesProj", "src", "main", "res")
+icon_themes = {
+    "gold": ("#F7D77A", "#A96C12"),
+    "bronze": ("#E0A477", "#70402B"),
+    "purple": ("#C39BFF", "#54269A"),
+}
+for theme, (start, end) in icon_themes.items():
+    bg = f'''<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:type="linear" android:angle="270"
+        android:startColor="{start}" android:endColor="{end}" />
+</shape>
+'''
+    write(os.path.join(ICON_RES, "drawable", f"xtel_{theme}_icon_bg.xml"), bg)
+    # Pre-Android 8 fallback: same Xtel foreground over the theme gradient.
+    fallback = f'''<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/xtel_{theme}_icon_bg" />
+    <item><bitmap android:src="@mipmap/icon_foreground_sa" android:gravity="center" /></item>
+</layer-list>
+'''
+    write(os.path.join(ICON_RES, "mipmap", f"xtel_{theme}_launcher.xml"), fallback)
+    adaptive = f'''<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/xtel_{theme}_icon_bg" />
+    <foreground android:drawable="@mipmap/icon_foreground_sa" />
+    <monochrome android:drawable="@drawable/icon_plane" />
+</adaptive-icon>
+'''
+    for suffix in ("", "_round"):
+        write(os.path.join(ICON_RES, "mipmap-anydpi-v26", f"xtel_{theme}_launcher{suffix}.xml"), adaptive)
+print("ok  B12: Gold, Bronze and Purple launcher icons added with the existing Xtel foreground")
+
 print("ALL PATCHES APPLIED")
