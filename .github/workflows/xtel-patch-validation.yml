@@ -75,6 +75,7 @@ jobs:
             echo "Xtel-patch.zip is already synchronized"
             exit 0
           fi
+          cp Xtel-patch.zip "$RUNNER_TEMP/Xtel-patch.zip"
           git commit -m "ci: synchronize Xtel-patch.zip with patch_files"
           for attempt in 1 2 3 4 5; do
             if git push origin "HEAD:$GITHUB_REF_NAME"; then
@@ -82,10 +83,18 @@ jobs:
               exit 0
             fi
             git fetch origin "$GITHUB_REF_NAME"
-            if ! git rebase FETCH_HEAD; then
-              git rebase --abort || true
-              sleep 2
+            if [ "$(git rev-parse FETCH_HEAD:patch_files)" != "$(git rev-parse HEAD:patch_files)" ]; then
+              echo "Patch sources advanced on the remote; a newer validation run will sync its ZIP"
+              exit 0
             fi
+            if git show FETCH_HEAD:Xtel-patch.zip | cmp -s - "$RUNNER_TEMP/Xtel-patch.zip"; then
+              echo "Remote already contains the same deterministic patch archive"
+              exit 0
+            fi
+            git reset --hard FETCH_HEAD
+            cp "$RUNNER_TEMP/Xtel-patch.zip" Xtel-patch.zip
+            git add Xtel-patch.zip
+            git commit -m "ci: synchronize Xtel-patch.zip with patch_files"
           done
           echo "Could not synchronize Xtel-patch.zip after five push attempts"
           exit 1
