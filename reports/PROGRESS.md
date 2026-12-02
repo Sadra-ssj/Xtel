@@ -57,9 +57,10 @@
 | [stage-31](stage-31-patch-validation-pass.md) | 2026-12-02 | `50a0fc8` / `0ca28e1` | CI validation سبز: syntax پایتون، بازسازی ZIP، اعمال کامل پچ با exact-match و parse منابع XML آیکون‌های جدید | ۲۳، ۲۴ |
 | [stage-32](stage-32-patch-archive-sync.md) | 2026-12-02 | `d2a3fec` / `b329809` | ZIP بازسازی‌شده از `patch_files/` با CI به شاخه برگشت داده شد؛ retry/rebase برای push هم‌زمان اضافه شد | — |
 | [stage-33](stage-33-deterministic-patch-zip.md) | 2026-12-02 | `e8484f1` / `4760ef6` / `c78dcb1` / `a788a02` | ZIP با timestamp/metadata ثابت بازتولیدپذیر شد؛ دو ساخت پیاپی در CI با `cmp` یکسان بودند و آرشیو commitشده همگام ماند | — |
+| [stage-34](stage-34-b6-stream-requeue-root-cause.md) | 2026-12-02 | `632d19e` | ریشهٔ احتمالی B6: `FileStreamLoadOperation.read()` بعد از cancel و در نبود داده دوباره `loadStreamFile()` را فراخوانی می‌کند؛ candidate fix نیازمند تست دستگاهی است | ۸ |
 | [stage-19](stage-19-unified-bubble-width.md) | 2026-12-01 | `eee4f34` | تعمیر B5: یک منبع واحد عرض در `XtelFullWidth`، رفع بیرون‌زدگی متن/ریپلای، مدیا با نسبت واقعی و سقف ارتفاع، رفع شکست پچ روی master ۱۳.۴.۰، حذف کف ۱۶۰dp حباب (صفحهٔ تقسیم‌شده) + اسکریپت `tools/check_full_width.py` و رفع شکست بیلد روی AGP 9 (D10) | ۹ |
 
-## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-02, stage-33)
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-02, stage-34)
 
 - **بیلد `#28` سبز شد:** ران `46847338671` روی `bc2c4b2` هر سه job را **success** برد و
   ریلیز **`xtel-28`** منتشر شد (arm64: ۴۴٬۹۷۶٬۰۰۳ بایت، armv7: ۴۴٬۳۷۳٬۸۹۹ بایت).
@@ -69,6 +70,7 @@
 - **stage-30 — B13 (مورد ۲۴) پیاده‌سازی اولیه شد:** تپ روی محدودهٔ آواتار در `DialogCell`، callback به `DialogsActivity` و منوی Share/Copy/Direct Share؛ منوی long-press دست‌نخورده است. تست CI و رفتار واقعی روی گوشی مانده.
 - **stage-29 — B12 (مورد ۲۳) پیاده‌سازی اولیه شد:** سه آیکون Gold/Bronze/Purple در enum، رشته‌ها، aliasهای Manifest و منابع adaptive/legacy اضافه شدند؛ foreground اصلی Xtel ثابت است. CI و تست روی گوشی هنوز مانده.
 - **stage-28 — ایمنی بستهٔ پچ:** ورک‌فلو اکنون قبل از هر بیلد، `Xtel-patch.zip` را از `patch_files/` بازسازی و صحت تطابق را بررسی می‌کند. ران جاری `46866735796` از کامیت قبلی شروع شده و این گام را اجرا نکرده است.
+- **stage-34 — ریشهٔ بازصف‌بندی دانلود B6 مشخص‌تر شد:** `FileStreamLoadOperation.read()` وقتی دادهٔ بافرشده ندارد، دوباره `loadStreamFile()` را صدا می‌زند؛ پس cancel کردن عملیات در حالی که stream باز است می‌تواند با read بعدی دانلود را برگرداند. بستن player/stream قبل از cancel نامزد رفع است اما playback را هم متوقف می‌کند؛ تست دستگاهی هنوز لازم است.
 - **stage-27 — B6 ممیزی شد:** مسیر اصلی لغو در `ChatMessageCell.didPressButton()` پرچم `loadingCancelled` را ثبت و `FileLoader.cancelLoadFile()` را فراخوانی می‌کند؛ اما `FileStreamLoadOperation.read()` در نبود داده دوباره `loadStreamFile()` را صدا می‌زند و می‌تواند دانلود را از نو صف کند. بستن stream قبل از cancel نامزد رفع است، ولی چون playback را متوقف می‌کند، بازتولید/تأیید دستگاهی لازم است؛ پچ حدسی اعمال نشد.
 - **stage-26 — B10 (مورد ۶) بیلد سبز شد:** ران `46866735796` روی `391c1c4` هر سه job را **success** برد و ریلیز `xtel-29` با دو APK امضاشده منتشر شد (arm64: ۴۴٬۹۷۶٬۰۰۳ بایت، armv7: ۴۴٬۳۷۳٬۸۹۹ بایت). آیتم «Message details» در منوی پیام کانال از شمارنده‌های خود لیست استفاده می‌کند؛ تأیید بصری روی گوشی مانده.
 - **stage-24 — بیلد `#27` قرمز شد و رفع شد:** ران `46836890889` روی `ac38139` در
