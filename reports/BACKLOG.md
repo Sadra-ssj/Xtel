@@ -100,7 +100,7 @@
 
 ## B6 — مورد ۸: کنسل واقعی دانلود ویدئو در پخش
 
-- **ممیزی ایستا (stage-27):** مسیر لغو موجود در `ChatMessageCell.didPressButton()`، فراخوانی `FileLoader.cancelLoadFile()` و پرچم `loadingCancelled` تأیید شد. این پرچم در شاخهٔ دانلود خودکار `updateButtonState()` رعایت می‌شود.
+- **ممیزی ایستا (stage-27):** مسیر لغو موجود در `ChatMessageCell.didPressButton()`، فراخوانی `FileLoader.cancelLoadFile()` و پرچم `loadingCancelled` تأیید شد. این پرچم در شاخهٔ دانلود خودکار `updateButtonState()` رعایت می‌شود. نکتهٔ تازه: هنگام Streaming، `MediaController.playMessage()` مقدار `downloadingCurrentMessage` را false می‌گذارد؛ بنابراین لغو شرطی داخل `cleanupPlayer()` مسیر اصلی این حالت نیست. Player هنوز ممکن است برای همان فایل درخواست stream تازه بدهد.
 - **هنوز باز:** بازتولید روی گوشی هنگام Streaming؛ مشخص شود آیا خود player پس از لغو درخواست chunk تازه می‌دهد و عملیات را دوباره صف می‌کند. تا آن زمان B6 بسته نمی‌شود.
 - **متن PDF (تأیید‌شده):** وقتی دانلود ویدئو در حال پخش شروع می‌شود، باید امکان کنسل واقعی وجود داشته باشد و دانلود **خودکار ادامه پیدا نکند**.
 - **اول بررسی، بعد کد:** سناریو را روی گوشی بازتولید کن (ویدئوی در حال Streaming، دکمهٔ کنسل، آیا `FileLoadOperation` واقعاً `cancel` می‌شود یا دوباره صف می‌شود).
