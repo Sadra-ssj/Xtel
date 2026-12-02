@@ -1,6 +1,6 @@
-run_id=46908897288
+run_id=46912886484
 run_attempt=1
-commit=262f9f88edffd97da25f03c91b68ffadb0b2d4b6
+commit=5c5e108c5980ddea1c66783aae6e4d6565f30b3b
 abi=armeabi-v7a
 job_status=failure
 --- signed apk
