@@ -1247,7 +1247,20 @@ replace_exact(STRINGS,
               '    <string name="XtelGhostPreviewEmpty">No messages to preview</string>\n'
               '    <string name="XtelGhostPreviewMedia">Media</string>\n'
               '    <string name="XtelGhostOpenChat">Open chat</string>\n'
-              '    <string name="XtelPreviewMessages">Preview messages</string>\n')
+              '    <string name="XtelPreviewMessages">Preview messages</string>\n'
+              '    <string name="XtelAppearanceSection">Appearance</string>\n'
+              '    <string name="XtelAppIconTheme">App icon theme</string>\n'
+              '    <string name="XtelAppIconThemeInfo">Choose the launcher icon for Xtel.</string>\n'
+              '    <string name="XtelIconTabs">Icons-only folder tabs</string>\n'
+              '    <string name="XtelIconTabsInfo">When enabled, folder names are hidden and the active folder name appears next to Xtel in the top bar.</string>\n'
+              '    <string name="XtelDefaultFolderLayout">Default folder layout</string>\n'
+              '    <string name="XtelDefaultFolderLayoutInfo">Applies to folders that do not have an individual layout override.</string>\n'
+              '    <string name="XtelDefaultFolderSort">Default folder sort</string>\n'
+              '    <string name="XtelDefaultFolderSortInfo">Applies to folders that do not have an individual sort override.</string>\n'
+              '    <string name="XtelDefaultSortMoreAndLastSeen">More &amp; Last Seen</string>\n'
+              '    <string name="XtelDefaultSortNewest">Newest message</string>\n'
+              '    <string name="XtelPrivacySection">Privacy</string>\n'
+              '    <string name="XtelMessagesSection">Messages</string>\n')
 print("ok  B9: strings for the grid, Ghost Mode and the preview")
 
 # the tap area of the unread counter, so a tap there can open the preview instead of the chat
@@ -2153,5 +2166,24 @@ replace_exact(CHAT,
               "                }\n")
 
 print("ok  PDF-05: Forward without quoting uses drop_author for single and multiple destinations")
+
+
+# PDF-06: returning from Xtel Settings re-applies global tab/layout defaults to the live chat list.
+replace_exact(DIALOGS,
+              "    public void onResume() {\n"
+              "        super.onResume();\n"
+              "        listViewTick();\n",
+              "    public void onResume() {\n"
+              "        super.onResume();\n"
+              "        if (viewPages != null) {\n"
+              "            updateXtelFolderTitle();\n"
+              "            applyXtelLayoutMode();\n"
+              "            if (filterTabsView != null) {\n"
+              "                filterTabsView.requestLayout();\n"
+              "                filterTabsView.invalidate();\n"
+              "            }\n"
+              "        }\n"
+              "        listViewTick();\n")
+print("ok  PDF-06: Xtel global settings re-applied when returning to the chat list")
 
 print("ALL PATCHES APPLIED")

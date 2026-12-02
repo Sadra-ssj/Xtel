@@ -202,6 +202,7 @@ public class XtelChatFolders {
     public static final int SORT_MORE_AND_LAST_SEEN = 1;
 
     private static final String KEY_SORT = "xtel_folder_sort";
+    private static final String KEY_DEFAULT_SORT = "xtel_default_folder_sort";
     private static final String KEY_ICON_TABS = "xtel_folder_icon_tabs";
 
     /** account -> "filterId|name" -> sort mode */
@@ -220,21 +221,34 @@ public class XtelChatFolders {
         MessagesController.getMainSettings(account).edit().putBoolean(KEY_ICON_TABS, value).apply();
     }
 
+    public static int defaultSortMode(int account) {
+        int mode = MessagesController.getMainSettings(account).getInt(KEY_DEFAULT_SORT, SORT_MORE_AND_LAST_SEEN);
+        return mode == SORT_NEWEST ? SORT_NEWEST : SORT_MORE_AND_LAST_SEEN;
+    }
+
+    public static void setDefaultSortMode(int account, int mode) {
+        MessagesController.getMainSettings(account).edit()
+                .putInt(KEY_DEFAULT_SORT, mode == SORT_NEWEST ? SORT_NEWEST : SORT_MORE_AND_LAST_SEEN)
+                .apply();
+        sortCache.remove(account);
+    }
+
     /* ------------------------------------------------------------------ *
      * B9 part 1: a layout of its own for every folder - the Telegram list or
      * the square-profile grid - and B9 part 2: Ghost Mode.
      *
      * The layout is remembered per folder id in the account's main settings
      * ("0:1:0" lines: id, mode, version), so a restart or a server refresh of
-     * the folder never loses it and Telegram's own list stays the default. The
-     * same file holds the one global Ghost Mode switch: a preview of up to 20
-     * messages that never marks the chat as seen.
+     * the folder never loses it. Folders without an explicit override inherit the
+     * global default selected in Xtel Settings. The same file holds the global
+     * Ghost Mode switch: a preview of up to 20 messages without marking the chat seen.
      * ------------------------------------------------------------------ */
 
     public static final int LAYOUT_LIST = 0;
     public static final int LAYOUT_GRID = 1;
 
     private static final String KEY_LAYOUT = "xtel_folder_layout";
+    private static final String KEY_DEFAULT_LAYOUT = "xtel_default_folder_layout";
     private static final String KEY_GHOST = "xtel_ghost_mode";
 
     /** account -> filter id -> layout */
@@ -246,6 +260,18 @@ public class XtelChatFolders {
 
     public static void setGhostMode(int account, boolean value) {
         MessagesController.getMainSettings(account).edit().putBoolean(KEY_GHOST, value).apply();
+    }
+
+    public static int defaultLayoutMode(int account) {
+        int mode = MessagesController.getMainSettings(account).getInt(KEY_DEFAULT_LAYOUT, LAYOUT_LIST);
+        return mode == LAYOUT_GRID ? LAYOUT_GRID : LAYOUT_LIST;
+    }
+
+    public static void setDefaultLayoutMode(int account, int mode) {
+        MessagesController.getMainSettings(account).edit()
+                .putInt(KEY_DEFAULT_LAYOUT, mode == LAYOUT_GRID ? LAYOUT_GRID : LAYOUT_LIST)
+                .apply();
+        layoutCache.remove(account);
     }
 
     public static int layoutMode(int account, int filterId) {
@@ -266,7 +292,7 @@ public class XtelChatFolders {
             layoutCache.put(account, map);
         }
         Integer mode = map.get(filterId);
-        return mode == null ? LAYOUT_LIST : mode;
+        return mode == null ? defaultLayoutMode(account) : mode;
     }
 
     public static void setLayoutMode(int account, int filterId, int mode) {
@@ -287,7 +313,7 @@ public class XtelChatFolders {
 
     public static int sortModeFor(int account, MessagesController.DialogFilter filter) {
         if (filter == null) {
-            return SORT_MORE_AND_LAST_SEEN;
+            return defaultSortMode(account);
         }
         HashMap<String, Integer> map = sortCache.get(account);
         if (map == null) {
@@ -306,7 +332,7 @@ public class XtelChatFolders {
             sortCache.put(account, map);
         }
         Integer mode = map.get(filter.id + "|" + sortFilterName(filter));
-        return mode == null ? SORT_MORE_AND_LAST_SEEN : mode;
+        return mode == null ? defaultSortMode(account) : mode;
     }
 
     private static String sortFilterName(MessagesController.DialogFilter filter) {

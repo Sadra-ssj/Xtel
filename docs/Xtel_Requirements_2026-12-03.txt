@@ -45,3 +45,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 ## Implementation update — PDF-05 (2026-12-03)
 - Upstream already supplies Reply, Copy, Copy Link, Forward, Pin, Translate, and its built-in text-selection helper. These are retained without duplicate menu entries.
 - The missing Plus-only action **Forward without quoting** is being added as a separate message-menu item. It uses Telegram's existing `drop_author` forwarding flag, including both one-destination preview/send and multi-destination direct-send paths. Protected/hidden-sensitive messages remain ineligible.
+
+
+## Implementation update — PDF-06 (2026-12-03)
+- Xtel Settings is being expanded into the central registry for Xtel-only controls: launcher icon theme, icon-only folder tabs, default folder layout, default folder sorting, Ghost Mode and Full-width messages.
+- Per-folder sort/layout overrides remain available from each folder's own menu; global values apply only when no folder-specific override exists.
+- Returning from Xtel Settings re-applies the active folder title, layout and tab presentation.
