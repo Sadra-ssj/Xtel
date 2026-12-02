@@ -34,7 +34,13 @@ def build():
     names = entries()
     with zipfile.ZipFile(ZIP_PATH, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for rel in names:
-            z.write(os.path.join(HERE, rel), rel)
+            full = os.path.join(HERE, rel)
+            info = zipfile.ZipInfo(rel, date_time=(2020, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = (0o100644 & 0xFFFF) << 16
+            with open(full, "rb") as source:
+                z.writestr(info, source.read(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     print(f"Xtel-patch.zip written from patch_files/: {len(names)} entries")
     return 0
 
