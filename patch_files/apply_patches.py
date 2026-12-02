@@ -2204,13 +2204,8 @@ replace_exact(CELL,
               "            return;\n",
               "            backgroundWidth = maxChildWidth + dp(31);\n"
               "            applyXtelFullWidthWidth();\n"
-              "            return;\n")
-replace_exact(CELL,
-              "            backgroundWidth = maxChildWidth + dp(31);\n"
               "            return;\n",
-              "            backgroundWidth = maxChildWidth + dp(31);\n"
-              "            applyXtelFullWidthWidth();\n"
-              "            return;\n")
+              count=2)
 replace_exact(CELL,
               "        if (isCompactIn()) {\n"
               "            // there is no bubble: span exactly the text width so time, labels and reply end 16dp from the edge\n"

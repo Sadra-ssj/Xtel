@@ -25,7 +25,7 @@
 
 | مرحله | تاریخ | کامیت | کار انجام‌شده | موارد چک‌لیست |
 |-------|-------|-------|----------------|----------------|
-| [stage-51](stage-51-full-width-layout-redesign.md) | 2026-12-03 | pending | اعمال عرض نهایی پیش از محاسبهٔ محتوا، یکسان‌سازی inset متن/حباب، وسط‌چین‌کردن مدیای حفظ‌کنندهٔ نسبت | PDF-07 (در انتظار CI) |
+| [stage-51](stage-51-full-width-layout-redesign.md) | 2026-12-03 | fix pending | اعمال عرض نهایی پیش از محاسبهٔ محتوا، یکسان‌سازی inset متن/حباب، وسط‌چین‌کردن مدیای حفظ‌کنندهٔ نسبت | PDF-07 (در انتظار CI) |
 | [stage-50](stage-50-central-xtel-settings.md) | 2026-12-03 | `7f2b88f` | تجمیع تنظیمات اختصاصی، تنظیم پیش‌فرض سراسری sort/layout، انتخاب آیکون و refresh هنگام بازگشت به چت‌ها | PDF-06 (patch validation سبز؛ APK compile مانده) |
 | [stage-49](stage-49-plus-forward-without-quote.md) | 2026-12-03 | `ff0ad01` | افزودن فقط اکشن Plus غایب: Forward without quoting با drop_author، در مسیر تک‌مقصد و چندمقصد | PDF-05 (patch validation سبز؛ APK compile مانده) |
 | [stage-48](stage-48-grid-ghost-preview.md) | 2026-12-03 | `799460a` | بازطراحی Grid چهار/پنج‌ستونه، آیکون مستقل پیش‌نمایش، مدیریت چرخهٔ عمر Ghost Preview | PDF-04 (patch validation سبز؛ APK compile مانده) |

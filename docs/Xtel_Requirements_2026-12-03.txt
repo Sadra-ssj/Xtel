@@ -57,3 +57,8 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - Full-width measurement is being moved into the early `calcBackgroundWidth` path so text, photos, videos, documents, links and map previews are measured against the same target before child layouts are created.
 - Ratio-preserving tall media is centered inside the expanded bubble rather than left/right pinned; no aspect-ratio distortion is introduced.
 - MessageObject and ChatMessageCell now share the same avatar-column predicate for text/bubble width calculations. Albums, stickers, round videos and compact no-bubble mode retain their native Telegram layouts.
+
+
+## PDF-07 validation correction
+- First patch-validation attempt stopped safely at an exact-match guard: the upstream `calcBackgroundWidth` contains two identical early-return branches, while the initial patch expected one.
+- The patch now declares the exact expected count as two. No cloned upstream source was modified directly; the patcher remains the only source of changes.
