@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 40 - B6 cancel/read race guard
+# build marker: stage 41 - B6 patcher escaping correction
 
 on:
   workflow_dispatch:
