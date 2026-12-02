@@ -1615,6 +1615,11 @@ replace_exact(DIALOG_CELL,
               "        }\n"
               "        if (rightFragmentOpenedProgress == 0 && !isTopic && !isShareToStoryCell && storyParams.checkOnTouchEvent(ev, this)) {\n")
 replace_exact(DIALOG_CELL,
+              "    public boolean dispatchTouchEvent(MotionEvent ev) {\n"
+              "        if (!isTopic && !isShareToStoryCell && ev.getAction() == MotionEvent.ACTION_UP || ev.getAction() == MotionEvent.ACTION_CANCEL) {\n",
+              "    public boolean dispatchTouchEvent(MotionEvent ev) {\n"
+              "        if (!xtelAvatarPressed && !isTopic && !isShareToStoryCell && (ev.getAction() == MotionEvent.ACTION_UP || ev.getAction() == MotionEvent.ACTION_CANCEL)) {\n")
+replace_exact(DIALOG_CELL,
               "    public boolean onTouchEvent(MotionEvent event) {\n"
               "        if (rightFragmentOpenedProgress == 0 && !isTopic && !isShareToStoryCell && storyParams.checkOnTouchEvent(event, this)) {\n",
               "    public boolean onTouchEvent(MotionEvent event) {\n"
