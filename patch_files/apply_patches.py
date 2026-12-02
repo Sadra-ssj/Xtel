@@ -806,7 +806,7 @@ replace_exact(MESSAGE_OBJECT,
               "            // width - so a message can never be measured with two different formulas (that mismatch\n"
               "            // pushed text out of its bubble, most visibly in a split-screen window).\n"
               "            final boolean xfIncoming = !isOutOwner();\n"
-              "            final boolean xfAvatar = xfIncoming && (messageOwner == null || !messageOwner.isThreadMessage) && needDrawAvatarInternal();\n"
+              "            final boolean xfAvatar = xfIncoming && messageOwner != null && !messageOwner.isThreadMessage && needDrawAvatarInternal();\n"
               "            final int xfInset = org.telegram.ui.Components.XtelFullWidth.insetDp(xfIncoming, sideMenuEnabled, xfAvatar);\n"
               "            return org.telegram.ui.Components.XtelFullWidth.textWidth(getParentWidth(), xfInset);\n"
               "        }\n"
@@ -876,7 +876,7 @@ replace_exact(CELL,
               "        if (isSideMenuLeftMargin()) {\n"
               "            return ChatActivity.SIDE_MENU_WIDTH;\n"
               "        }\n"
-              "        final boolean avatarColumn = isAvatarVisible && (isChat || currentMessageObject.isRepostPreview || currentMessageObject.forceAvatar || currentMessageObject.messageOwner.guestchat_via_from != null || currentMessageObject.getDialogId() == UserObject.VERIFY);\n"
+              "        final boolean avatarColumn = currentMessageObject.messageOwner != null && !currentMessageObject.messageOwner.isThreadMessage && currentMessageObject.needDrawAvatarInternal();\n"
               "        return avatarColumn ? org.telegram.ui.Components.XtelFullWidth.AVATAR_DP : 0;\n"
               "    }\n\n"
               "    /** Xtel item 9: the backgroundWidth that draws the bubble across the chat row. */\n"
@@ -890,6 +890,21 @@ replace_exact(CELL,
               "    /** Xtel item 9: the width a text layout gets inside that bubble. */\n"
               "    public int getXtelFullWidthTextWidth() {\n"
               "        return org.telegram.ui.Components.XtelFullWidth.textWidth(getParentWidth(), getXtelFullWidthInset());\n"
+              "    }\n\n"
+              "    private void applyXtelFullWidthWidth() {\n"
+              "        if (!org.telegram.ui.Components.XtelFullWidth.isEnabled() || currentMessageObject == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        if (currentMessagesGroup != null || currentPosition != null || isCompactIn()) {\n"
+              "            return;\n"
+              "        }\n"
+              "        if (currentMessageObject.isAnyKindOfSticker() || currentMessageObject.type == MessageObject.TYPE_ROUND_VIDEO || currentMessageObject.isExpiredStory()) {\n"
+              "            return;\n"
+              "        }\n"
+              "        if (!drawBackground && !mediaBackground) {\n"
+              "            return;\n"
+              "        }\n"
+              "        backgroundWidth = getXtelFullWidthTarget();\n"
               "    }\n\n"
               "    /**\n"
               "     * Xtel item 9: one bubble width for the whole chat, so text, files and links line up on both edges\n"
@@ -910,15 +925,7 @@ replace_exact(CELL,
               "        if (!drawBackground && !mediaBackground) {\n"
               "            return;\n"
               "        }\n"
-              "        final int target = getXtelFullWidthTarget();\n"
-              "        if (mediaBackground) {\n"
-              "            // a picture keeps the width its own ratio allows, it is only stopped before the chat edge\n"
-              "            if (backgroundWidth > target) {\n"
-              "                backgroundWidth = target;\n"
-              "            }\n"
-              "        } else if (backgroundWidth < target) {\n"
-              "            backgroundWidth = target;\n"
-              "        }\n"
+              "        applyXtelFullWidthWidth();\n"
               "        if (availableTimeWidth > dp(60)) {\n"
               "            availableTimeWidth = Math.max(dp(60), Math.min(availableTimeWidth, getXtelFullWidthTextWidth()));\n"
               "        }\n"
@@ -2185,5 +2192,51 @@ replace_exact(DIALOGS,
               "        }\n"
               "        listViewTick();\n")
 print("ok  PDF-06: Xtel global settings re-applied when returning to the chat list")
+
+
+replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java",
+              "    private boolean needDrawAvatarInternal() {\n",
+              "    public boolean needDrawAvatarInternal() {\n")
+
+CELL = "TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java"
+replace_exact(CELL,
+              "            backgroundWidth = maxChildWidth + dp(31);\n"
+              "            return;\n",
+              "            backgroundWidth = maxChildWidth + dp(31);\n"
+              "            applyXtelFullWidthWidth();\n"
+              "            return;\n")
+replace_exact(CELL,
+              "            backgroundWidth = maxChildWidth + dp(31);\n"
+              "            return;\n",
+              "            backgroundWidth = maxChildWidth + dp(31);\n"
+              "            applyXtelFullWidthWidth();\n"
+              "            return;\n")
+replace_exact(CELL,
+              "        if (isCompactIn()) {\n"
+              "            // there is no bubble: span exactly the text width so time, labels and reply end 16dp from the edge\n"
+              "            backgroundWidth = maxWidth + dp(31);\n"
+              "        }\n"
+              "    }\n",
+              "        if (isCompactIn()) {\n"
+              "            // there is no bubble: span exactly the text width so time, labels and reply end 16dp from the edge\n"
+              "            backgroundWidth = maxWidth + dp(31);\n"
+              "        }\n"
+              "        applyXtelFullWidthWidth();\n"
+              "    }\n")
+
+replace_exact(CELL,
+              "            if (drawInstantViewType == 17) {\n"
+              "                x += dp(10) + (instantWidth - photoImage.getImageWidth()) / 2;\n"
+              "            }\n"
+              "            if (!transitionParams.imageChangeBoundsTransition || transitionParams.updatePhotoImageX) {\n",
+              "            if (drawInstantViewType == 17) {\n"
+              "                x += dp(10) + (instantWidth - photoImage.getImageWidth()) / 2;\n"
+              "            }\n"
+              "            if (org.telegram.ui.Components.XtelFullWidth.isEnabled() && mediaBackground && currentMessagesGroup == null && currentPosition == null && currentMessageObject.type != MessageObject.TYPE_ROUND_VIDEO && !currentMessageObject.isAnyKindOfSticker() && !currentMessageObject.isExpiredStory()) {\n"
+              "                x = getBackgroundDrawableLeft() + (backgroundWidth - (int) photoImage.getImageWidth()) / 2;\n"
+              "            }\n"
+              "            if (!transitionParams.imageChangeBoundsTransition || transitionParams.updatePhotoImageX) {\n")
+
+print("ok  PDF-07: full-width target applied before child measurement and media is centered")
 
 print("ALL PATCHES APPLIED")

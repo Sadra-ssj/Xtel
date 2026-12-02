@@ -51,3 +51,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - Xtel Settings is being expanded into the central registry for Xtel-only controls: launcher icon theme, icon-only folder tabs, default folder layout, default folder sorting, Ghost Mode and Full-width messages.
 - Per-folder sort/layout overrides remain available from each folder's own menu; global values apply only when no folder-specific override exists.
 - Returning from Xtel Settings re-applies the active folder title, layout and tab presentation.
+
+
+## Implementation update — PDF-07 (2026-12-03)
+- Full-width measurement is being moved into the early `calcBackgroundWidth` path so text, photos, videos, documents, links and map previews are measured against the same target before child layouts are created.
+- Ratio-preserving tall media is centered inside the expanded bubble rather than left/right pinned; no aspect-ratio distortion is introduced.
+- MessageObject and ChatMessageCell now share the same avatar-column predicate for text/bubble width calculations. Albums, stickers, round videos and compact no-bubble mode retain their native Telegram layouts.
