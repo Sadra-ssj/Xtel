@@ -1561,6 +1561,9 @@ replace_exact(MANIFEST,
               NOX_ALIAS + '\n        <activity\n            android:name="org.telegram.ui.LaunchActivity"',
               NEW_ALIASES + '\n        <activity\n            android:name="org.telegram.ui.LaunchActivity"')
 ICON_RES = path("TMessagesProj", "src", "main", "res")
+os.makedirs(os.path.join(ICON_RES, "drawable"), exist_ok=True)
+os.makedirs(os.path.join(ICON_RES, "mipmap"), exist_ok=True)
+os.makedirs(os.path.join(ICON_RES, "mipmap-anydpi-v26"), exist_ok=True)
 icon_themes = {
     "gold": ("#F7D77A", "#A96C12"),
     "bronze": ("#E0A477", "#70402B"),
