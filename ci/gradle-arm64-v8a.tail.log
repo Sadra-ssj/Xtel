@@ -72,48 +72,65 @@ Installing NDK (Side by side) 28.2.13676358 in /usr/local/lib/android/sdk/ndk/28
 "Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" complete.
 "Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" finished.
 
-> Task :media:lib-datasource:preBuild UP-TO-DATE
-> Task :media:lib-extractor:preBuild UP-TO-DATE
-> Task :media:lib-common:preBuild UP-TO-DATE
-> Task :media:lib-common:preReleaseBuild UP-TO-DATE
-> Task :TMessagesProj_Modules:jlatexmath:preBuild UP-TO-DATE
-> Task :TMessagesProj_Modules:jlatexmath:preReleaseBuild UP-TO-DATE
-> Task :TMessagesProj_App:preBuild UP-TO-DATE
-> Task :TMessagesProj_App:preAfatReleaseBuild UP-TO-DATE
+> Task :media:lib-container:preBuild UP-TO-DATE
+> Task :media:lib-exoplayer:preBuild UP-TO-DATE
+> Task :media:lib-exoplayer:preReleaseBuild UP-TO-DATE
+> Task :media:lib-decoder:preBuild UP-TO-DATE
+> Task :media:lib-decoder:preReleaseBuild UP-TO-DATE
+> Task :media:lib-session:preBuild UP-TO-DATE
+> Task :media:lib-container:preReleaseBuild UP-TO-DATE
+> Task :media:lib-session:preReleaseBuild UP-TO-DATE
 > Task :TMessagesProj:checkVisibility
 > Task :TMessagesProj:preBuild
 > Task :TMessagesProj:preStandaloneBuild
+> Task :media:lib-session:mergeReleaseJniLibFolders
+> Task :TMessagesProj_App:preBuild UP-TO-DATE
+> Task :TMessagesProj_App:preAfatReleaseBuild UP-TO-DATE
+> Task :media:lib-container:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:jlatexmath:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:jlatexmath:preReleaseBuild UP-TO-DATE
+> Task :media:lib-decoder:mergeReleaseJniLibFolders
+> Task :media:lib-exoplayer:mergeReleaseJniLibFolders
 > Task :TMessagesProj_Modules:webrtc:preBuild UP-TO-DATE
 > Task :TMessagesProj_Modules:webrtc:preReleaseBuild UP-TO-DATE
+> Task :media:lib-decoder:mergeReleaseNativeLibs NO-SOURCE
+> Task :media:lib-decoder:copyReleaseJniLibsProjectOnly
+> Task :media:lib-session:mergeReleaseNativeLibs NO-SOURCE
 > Task :TMessagesProj_Modules:jlatexmath:mergeReleaseJniLibFolders
 > Task :TMessagesProj_App:mergeAfatReleaseJniLibFolders
-> Task :TMessagesProj_Modules:jlatexmath:mergeReleaseNativeLibs NO-SOURCE
-> Task :media:lib-common:mergeReleaseJniLibFolders
-> Task :media:lib-common:mergeReleaseNativeLibs NO-SOURCE
-> Task :TMessagesProj_Modules:jlatexmath:copyReleaseJniLibsProjectOnly
 > Task :TMessagesProj_Modules:webrtc:mergeReleaseJniLibFolders
-> Task :TMessagesProj_Modules:jlatexmath:prepareReleaseArtProfile
-> Task :TMessagesProj_Modules:jlatexmath:generateReleaseResources FROM-CACHE
 > Task :TMessagesProj_Modules:webrtc:mergeReleaseNativeLibs NO-SOURCE
-> Task :TMessagesProj_Modules:webrtc:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:jlatexmath:mergeReleaseNativeLibs NO-SOURCE
+> Task :media:lib-session:copyReleaseJniLibsProjectOnly
+> Task :media:lib-exoplayer:mergeReleaseNativeLibs NO-SOURCE
+> Task :media:lib-exoplayer:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:jlatexmath:copyReleaseJniLibsProjectOnly
+> Task :media:lib-container:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:jlatexmath:prepareReleaseArtProfile
 > Task :TMessagesProj_Modules:webrtc:prepareReleaseArtProfile
+> Task :TMessagesProj_Modules:jlatexmath:generateReleaseResources FROM-CACHE
 > Task :TMessagesProj_Modules:jlatexmath:packageReleaseResources FROM-CACHE
-> Task :TMessagesProj_Modules:webrtc:generateReleaseResources FROM-CACHE
 > Task :TMessagesProj_Modules:jlatexmath:processReleaseNavigationResources FROM-CACHE
-> Task :TMessagesProj_Modules:webrtc:packageReleaseResources FROM-CACHE
-> Task :TMessagesProj_Modules:webrtc:processReleaseNavigationResources FROM-CACHE
-> Task :TMessagesProj_Modules:webrtc:parseReleaseLocalResources FROM-CACHE
 > Task :TMessagesProj_Modules:jlatexmath:parseReleaseLocalResources FROM-CACHE
+> Task :TMessagesProj_Modules:webrtc:copyReleaseJniLibsProjectOnly
 > Task :TMessagesProj_Modules:jlatexmath:generateReleaseRFile FROM-CACHE
-> Task :TMessagesProj_Modules:webrtc:generateReleaseRFile FROM-CACHE
-> Task :TMessagesProj_Modules:webrtc:compileReleaseKotlin NO-SOURCE
+> Task :media:lib-container:copyReleaseJniLibsProjectOnly
+> Task :media:lib-extractor:preBuild UP-TO-DATE
+> Task :media:lib-extractor:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:webrtc:generateReleaseResources FROM-CACHE
+> Task :media:lib-extractor:mergeReleaseJniLibFolders
+> Task :media:lib-extractor:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:webrtc:packageReleaseResources FROM-CACHE
 > Task :TMessagesProj_Modules:jlatexmath:compileReleaseKotlin NO-SOURCE
-> Task :TMessagesProj_Modules:webrtc:javaPreCompileRelease FROM-CACHE
+> Task :TMessagesProj_Modules:webrtc:processReleaseNavigationResources FROM-CACHE
 > Task :TMessagesProj_Modules:jlatexmath:javaPreCompileRelease FROM-CACHE
-> Task :media:lib-common:copyReleaseJniLibsProjectOnly
-> Task :media:lib-datasource:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:webrtc:parseReleaseLocalResources FROM-CACHE
+> Task :TMessagesProj_Modules:webrtc:generateReleaseRFile FROM-CACHE
 > Task :TMessagesProj_App:checkAfatReleaseDuplicateClasses
 > Task :TMessagesProj_App:generateAfatReleaseBuildConfig FROM-CACHE
+> Task :TMessagesProj_Modules:webrtc:compileReleaseKotlin NO-SOURCE
+> Task :TMessagesProj_App:generateAfatReleaseResources FROM-CACHE
+> Task :TMessagesProj_Modules:webrtc:javaPreCompileRelease FROM-CACHE
 
 > Task :TMessagesProj:configureCMakeRelWithDebInfo[arm64-v8a]
 C/C++: CMake Warning (dev) in CMakeLists.txt:
@@ -126,144 +143,126 @@ C/C++:   CMake is pretending there is a "project(Project)" command on the first
 C/C++:   line.
 C/C++: This warning is for project developers.  Use -Wno-dev to suppress it.
 
-> Task :TMessagesProj_App:generateAfatReleaseResources FROM-CACHE
 > Task :TMessagesProj_App:generateAfatReleaseTelegramStrings
 > Task :TMessagesProj_App:processAfatReleaseGoogleServices FROM-CACHE
-> Task :TMessagesProj_Modules:jlatexmath:compileReleaseJavaWithJavac FROM-CACHE
-> Task :media:lib-datasource:mergeReleaseJniLibFolders
-> Task :media:lib-datasource:mergeReleaseNativeLibs NO-SOURCE
 > Task :TMessagesProj_App:packageAfatReleaseResources
-> Task :TMessagesProj_Modules:webrtc:compileReleaseJavaWithJavac FROM-CACHE
-> Task :media:lib-datasource:copyReleaseJniLibsProjectOnly
-> Task :media:lib-extractor:preReleaseBuild UP-TO-DATE
-> Task :TMessagesProj_Modules:jlatexmath:mergeReleaseGeneratedProguardFiles
-> Task :TMessagesProj_Modules:jlatexmath:bundleLibCompileToJarRelease
-> Task :TMessagesProj_Modules:webrtc:mergeReleaseGeneratedProguardFiles
-> Task :TMessagesProj_Modules:jlatexmath:exportReleaseConsumerProguardFiles
-> Task :TMessagesProj_Modules:webrtc:exportReleaseConsumerProguardFiles
-> Task :media:lib-extractor:mergeReleaseJniLibFolders
-> Task :media:lib-extractor:mergeReleaseNativeLibs NO-SOURCE
 > Task :TMessagesProj_App:javaPreCompileAfatRelease FROM-CACHE
-> Task :media:lib-extractor:copyReleaseJniLibsProjectOnly
-> Task :media:lib-session:preBuild UP-TO-DATE
-> Task :media:lib-session:preReleaseBuild UP-TO-DATE
-> Task :TMessagesProj_Modules:jlatexmath:writeReleaseAarMetadata
-> Task :TMessagesProj_Modules:webrtc:writeReleaseAarMetadata
-> Task :TMessagesProj_Modules:webrtc:bundleLibCompileToJarRelease
 > Task :TMessagesProj_App:mapAfatReleaseSourceSetPaths
-> Task :TMessagesProj_Modules:webrtc:extractDeepLinksRelease FROM-CACHE
-> Task :TMessagesProj_Modules:jlatexmath:extractDeepLinksRelease FROM-CACHE
 > Task :TMessagesProj_App:createAfatReleaseCompatibleScreenManifests
-> Task :TMessagesProj_Modules:webrtc:processReleaseManifest FROM-CACHE
-> Task :TMessagesProj_Modules:webrtc:mapReleaseSourceSetPaths
 > Task :TMessagesProj_App:extractDeepLinksAfatRelease FROM-CACHE
-> Task :TMessagesProj_Modules:jlatexmath:processReleaseManifest FROM-CACHE
-> Task :TMessagesProj_Modules:webrtc:compileReleaseLibraryResources FROM-CACHE
-> Task :TMessagesProj_Modules:jlatexmath:mapReleaseSourceSetPaths
-> Task :TMessagesProj_Modules:jlatexmath:compileReleaseLibraryResources FROM-CACHE
 > Task :TMessagesProj_App:extractProguardFiles
-> Task :TMessagesProj_Modules:jlatexmath:compressReleaseJavaRes NO-SOURCE
-> Task :TMessagesProj_Modules:webrtc:compressReleaseJavaRes NO-SOURCE
 > Task :TMessagesProj_App:mergeAfatReleaseStartupProfile
 > Task :TMessagesProj_App:generateAfatReleaseAssets UP-TO-DATE
-> Task :TMessagesProj_Modules:jlatexmath:generateReleaseAssets UP-TO-DATE
-> Task :TMessagesProj_Modules:jlatexmath:bundleLibRuntimeToJarRelease
-> Task :TMessagesProj_Modules:webrtc:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-session:mergeReleaseJniLibFolders
-> Task :media:lib-session:mergeReleaseNativeLibs NO-SOURCE
-> Task :media:lib-session:copyReleaseJniLibsProjectOnly
-> Task :TMessagesProj_Modules:webrtc:mergeReleaseAssets
-> Task :TMessagesProj_Modules:webrtc:bundleLibRuntimeToJarRelease
-> Task :media:lib-decoder:preBuild UP-TO-DATE
-> Task :media:lib-decoder:preReleaseBuild UP-TO-DATE
-> Task :media:lib-exoplayer-hls:preBuild UP-TO-DATE
-> Task :media:lib-exoplayer-hls:preReleaseBuild UP-TO-DATE
-> Task :media:lib-decoder:mergeReleaseJniLibFolders
-> Task :media:lib-exoplayer-hls:mergeReleaseJniLibFolders
-> Task :media:lib-exoplayer-hls:mergeReleaseNativeLibs NO-SOURCE
-> Task :media:lib-decoder:mergeReleaseNativeLibs NO-SOURCE
-> Task :media:lib-decoder:copyReleaseJniLibsProjectOnly
-> Task :media:lib-container:preBuild UP-TO-DATE
-> Task :media:lib-container:preReleaseBuild UP-TO-DATE
-> Task :media:lib-exoplayer-hls:copyReleaseJniLibsProjectOnly
-> Task :media:lib-database:preBuild UP-TO-DATE
-> Task :media:lib-database:preReleaseBuild UP-TO-DATE
-> Task :TMessagesProj_Modules:jlatexmath:mergeReleaseAssets
-> Task :media:lib-decoder-ffmpeg:preBuild UP-TO-DATE
-> Task :media:lib-decoder-ffmpeg:preReleaseBuild UP-TO-DATE
 > Task :TMessagesProj_App:extractAfatReleaseVersionControlInfo
-> Task :media:lib-database:mergeReleaseJniLibFolders
-> Task :media:lib-container:mergeReleaseJniLibFolders
-> Task :media:lib-database:mergeReleaseNativeLibs NO-SOURCE
-> Task :media:lib-container:mergeReleaseNativeLibs NO-SOURCE
-> Task :media:lib-container:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_App:collectAfatReleaseDependencies
+> Task :TMessagesProj_App:sdkAfatReleaseDependencyData
+> Task :TMessagesProj_App:validateSigningAfatRelease
+> Task :TMessagesProj_App:writeAfatReleaseAppMetadata
+> Task :TMessagesProj_App:writeAfatReleaseSigningConfigVersions
 > Task :media:lib-exoplayer-dash:preBuild UP-TO-DATE
 > Task :media:lib-exoplayer-dash:preReleaseBuild UP-TO-DATE
+> Task :media:lib-extractor:copyReleaseJniLibsProjectOnly
+> Task :media:lib-datasource:preBuild UP-TO-DATE
+> Task :media:lib-datasource:preReleaseBuild UP-TO-DATE
+> Task :media:lib-exoplayer-dash:mergeReleaseJniLibFolders
+> Task :media:lib-exoplayer-dash:mergeReleaseNativeLibs NO-SOURCE
+> Task :media:lib-exoplayer-dash:copyReleaseJniLibsProjectOnly
+> Task :media:lib-database:preBuild UP-TO-DATE
+> Task :media:lib-database:preReleaseBuild UP-TO-DATE
+> Task :media:lib-datasource:mergeReleaseJniLibFolders
+> Task :media:lib-datasource:mergeReleaseNativeLibs NO-SOURCE
+> Task :media:lib-datasource:copyReleaseJniLibsProjectOnly
+> Task :media:lib-decoder-ffmpeg:preBuild UP-TO-DATE
+> Task :media:lib-decoder-ffmpeg:preReleaseBuild UP-TO-DATE
+> Task :media:lib-database:mergeReleaseJniLibFolders
+> Task :media:lib-database:mergeReleaseNativeLibs NO-SOURCE
 > Task :media:lib-database:copyReleaseJniLibsProjectOnly
-> Task :media:lib-exoplayer:preBuild UP-TO-DATE
-> Task :media:lib-exoplayer:preReleaseBuild UP-TO-DATE
+> Task :media:lib-common:preBuild UP-TO-DATE
+> Task :media:lib-common:preReleaseBuild UP-TO-DATE
 > Task :media:lib-decoder-ffmpeg:mergeReleaseJniLibFolders
 > Task :media:lib-decoder-ffmpeg:mergeReleaseNativeLibs NO-SOURCE
-> Task :media:lib-exoplayer-dash:mergeReleaseJniLibFolders
-> Task :media:lib-exoplayer:mergeReleaseJniLibFolders
-> Task :media:lib-exoplayer-dash:mergeReleaseNativeLibs NO-SOURCE
-> Task :media:lib-exoplayer:mergeReleaseNativeLibs NO-SOURCE
-> Task :media:lib-exoplayer-dash:copyReleaseJniLibsProjectOnly
 > Task :media:lib-decoder-ffmpeg:copyReleaseJniLibsProjectOnly
-> Task :media:lib-decoder:prepareReleaseArtProfile
-> Task :media:lib-exoplayer-dash:prepareReleaseArtProfile
-> Task :media:lib-exoplayer-hls:prepareReleaseArtProfile
-> Task :media:lib-datasource:prepareReleaseArtProfile
+> Task :media:lib-exoplayer-hls:preBuild UP-TO-DATE
+> Task :media:lib-exoplayer-hls:preReleaseBuild UP-TO-DATE
+> Task :media:lib-common:mergeReleaseJniLibFolders
+> Task :media:lib-common:mergeReleaseNativeLibs NO-SOURCE
+> Task :media:lib-exoplayer-hls:mergeReleaseJniLibFolders
+> Task :media:lib-common:copyReleaseJniLibsProjectOnly
+> Task :media:lib-exoplayer-hls:mergeReleaseNativeLibs NO-SOURCE
 > Task :media:lib-decoder-ffmpeg:prepareReleaseArtProfile
-> Task :media:lib-common:prepareReleaseArtProfile
+> Task :media:lib-container:prepareReleaseArtProfile
 > Task :media:lib-session:prepareReleaseArtProfile
+> Task :media:lib-datasource:prepareReleaseArtProfile
+> Task :media:lib-database:prepareReleaseArtProfile
 > Task :media:lib-extractor:prepareReleaseArtProfile
 > Task :media:lib-exoplayer:prepareReleaseArtProfile
-> Task :media:lib-database:prepareReleaseArtProfile
-> Task :media:lib-container:prepareReleaseArtProfile
+> Task :media:lib-exoplayer-hls:prepareReleaseArtProfile
+> Task :media:lib-exoplayer-dash:prepareReleaseArtProfile
+> Task :TMessagesProj_Modules:jlatexmath:compileReleaseJavaWithJavac FROM-CACHE
+> Task :media:lib-decoder:prepareReleaseArtProfile
+> Task :media:lib-common:prepareReleaseArtProfile
+> Task :media:lib-exoplayer-hls:copyReleaseJniLibsProjectOnly
 > Task :media:lib-common:generateReleaseResources FROM-CACHE
-> Task :TMessagesProj_App:collectAfatReleaseDependencies
+> Task :TMessagesProj_Modules:webrtc:compileReleaseJavaWithJavac FROM-CACHE
 > Task :media:lib-common:packageReleaseResources FROM-CACHE
 > Task :media:lib-common:processReleaseNavigationResources FROM-CACHE
 > Task :media:lib-common:parseReleaseLocalResources FROM-CACHE
+> Task :TMessagesProj_Modules:jlatexmath:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:jlatexmath:mergeReleaseGeneratedProguardFiles
 > Task :media:lib-common:generateReleaseRFile FROM-CACHE
+> Task :media:lib-session:compileReleaseAidl FROM-CACHE
+> Task :TMessagesProj_Modules:webrtc:mergeReleaseGeneratedProguardFiles
 > Task :media:lib-common:compileReleaseKotlin NO-SOURCE
 > Task :media:lib-common:javaPreCompileRelease FROM-CACHE
-> Task :TMessagesProj_App:sdkAfatReleaseDependencyData
-> Task :TMessagesProj_App:validateSigningAfatRelease
-> Task :media:lib-session:compileReleaseAidl FROM-CACHE
-> Task :TMessagesProj_App:writeAfatReleaseAppMetadata
-> Task :media:lib-container:generateReleaseResources FROM-CACHE
-> Task :media:lib-container:packageReleaseResources FROM-CACHE
-> Task :media:lib-container:processReleaseNavigationResources FROM-CACHE
-> Task :TMessagesProj_App:writeAfatReleaseSigningConfigVersions
-> Task :media:lib-container:parseReleaseLocalResources FROM-CACHE
-> Task :media:lib-exoplayer:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:webrtc:exportReleaseConsumerProguardFiles
+> Task :TMessagesProj_Modules:jlatexmath:exportReleaseConsumerProguardFiles
+> Task :TMessagesProj_Modules:webrtc:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:jlatexmath:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:webrtc:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:jlatexmath:extractDeepLinksRelease FROM-CACHE
+> Task :TMessagesProj_Modules:webrtc:extractDeepLinksRelease FROM-CACHE
 > Task :media:lib-database:generateReleaseResources FROM-CACHE
-> Task :media:lib-container:generateReleaseRFile FROM-CACHE
-> Task :media:lib-container:javaPreCompileRelease FROM-CACHE
+> Task :TMessagesProj_Modules:webrtc:processReleaseManifest FROM-CACHE
 > Task :media:lib-database:packageReleaseResources FROM-CACHE
-> Task :media:lib-datasource:generateReleaseResources FROM-CACHE
 > Task :media:lib-database:processReleaseNavigationResources FROM-CACHE
+> Task :TMessagesProj_Modules:jlatexmath:processReleaseManifest FROM-CACHE
 > Task :media:lib-database:parseReleaseLocalResources FROM-CACHE
+> Task :TMessagesProj_Modules:jlatexmath:mapReleaseSourceSetPaths
+> Task :TMessagesProj_Modules:jlatexmath:compileReleaseLibraryResources FROM-CACHE
+> Task :TMessagesProj_Modules:webrtc:mapReleaseSourceSetPaths
+> Task :media:lib-database:generateReleaseRFile FROM-CACHE
+> Task :TMessagesProj_Modules:webrtc:compileReleaseLibraryResources FROM-CACHE
+> Task :TMessagesProj_Modules:jlatexmath:compressReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:jlatexmath:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:webrtc:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_Modules:webrtc:compressReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:webrtc:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:jlatexmath:bundleLibRuntimeToJarRelease
+> Task :media:lib-database:javaPreCompileRelease FROM-CACHE
+> Task :TMessagesProj_Modules:webrtc:mergeReleaseAssets
+> Task :media:lib-datasource:generateReleaseResources FROM-CACHE
+> Task :media:lib-container:generateReleaseResources FROM-CACHE
 > Task :media:lib-datasource:packageReleaseResources FROM-CACHE
 > Task :media:lib-datasource:processReleaseNavigationResources FROM-CACHE
-> Task :media:lib-database:generateReleaseRFile FROM-CACHE
+> Task :media:lib-container:packageReleaseResources FROM-CACHE
+> Task :media:lib-container:processReleaseNavigationResources FROM-CACHE
 > Task :media:lib-datasource:parseReleaseLocalResources FROM-CACHE
-> Task :media:lib-database:javaPreCompileRelease FROM-CACHE
-> Task :media:lib-decoder:generateReleaseResources FROM-CACHE
+> Task :media:lib-container:parseReleaseLocalResources FROM-CACHE
+> Task :media:lib-container:generateReleaseRFile FROM-CACHE
 > Task :media:lib-datasource:generateReleaseRFile FROM-CACHE
+> Task :media:lib-container:javaPreCompileRelease FROM-CACHE
 > Task :media:lib-datasource:javaPreCompileRelease FROM-CACHE
+> Task :media:lib-decoder:generateReleaseResources FROM-CACHE
 > Task :media:lib-decoder:packageReleaseResources FROM-CACHE
 > Task :media:lib-decoder:processReleaseNavigationResources FROM-CACHE
 > Task :media:lib-decoder:parseReleaseLocalResources FROM-CACHE
 > Task :media:lib-decoder:generateReleaseRFile FROM-CACHE
 > Task :media:lib-decoder:javaPreCompileRelease FROM-CACHE
 > Task :media:lib-extractor:generateReleaseResources FROM-CACHE
+> Task :media:lib-exoplayer:generateReleaseResources FROM-CACHE
 > Task :media:lib-extractor:packageReleaseResources FROM-CACHE
 > Task :media:lib-extractor:processReleaseNavigationResources FROM-CACHE
 > Task :media:lib-extractor:parseReleaseLocalResources FROM-CACHE
-> Task :media:lib-exoplayer:generateReleaseResources FROM-CACHE
 > Task :media:lib-extractor:generateReleaseRFile FROM-CACHE
 > Task :media:lib-extractor:javaPreCompileRelease FROM-CACHE
 > Task :media:lib-exoplayer-dash:generateReleaseResources FROM-CACHE
@@ -273,69 +272,182 @@ C/C++: This warning is for project developers.  Use -Wno-dev to suppress it.
 > Task :media:lib-exoplayer-dash:generateReleaseRFile FROM-CACHE
 > Task :media:lib-exoplayer-dash:javaPreCompileRelease FROM-CACHE
 > Task :media:lib-exoplayer-hls:generateReleaseResources FROM-CACHE
+> Task :media:lib-common:compileReleaseJavaWithJavac FROM-CACHE
 > Task :media:lib-exoplayer-hls:packageReleaseResources FROM-CACHE
 > Task :media:lib-exoplayer-hls:processReleaseNavigationResources FROM-CACHE
 > Task :media:lib-exoplayer:packageReleaseResources FROM-CACHE
-> Task :media:lib-exoplayer-hls:parseReleaseLocalResources FROM-CACHE
 > Task :media:lib-exoplayer:processReleaseNavigationResources FROM-CACHE
+> Task :media:lib-exoplayer-hls:parseReleaseLocalResources FROM-CACHE
 > Task :media:lib-exoplayer:parseReleaseLocalResources FROM-CACHE
+> Task :media:lib-exoplayer:generateReleaseRFile FROM-CACHE
+> Task :media:lib-exoplayer:javaPreCompileRelease FROM-CACHE
 > Task :media:lib-exoplayer-hls:generateReleaseRFile FROM-CACHE
 > Task :media:lib-exoplayer-hls:javaPreCompileRelease FROM-CACHE
 > Task :media:lib-decoder-ffmpeg:generateReleaseResources FROM-CACHE
-> Task :media:lib-exoplayer:generateReleaseRFile FROM-CACHE
-> Task :media:lib-exoplayer:javaPreCompileRelease FROM-CACHE
-> Task :media:lib-common:compileReleaseJavaWithJavac FROM-CACHE
-> Task :media:lib-decoder-ffmpeg:packageReleaseResources FROM-CACHE
-> Task :media:lib-decoder-ffmpeg:processReleaseNavigationResources FROM-CACHE
-> Task :media:lib-decoder-ffmpeg:parseReleaseLocalResources FROM-CACHE
-> Task :media:lib-decoder-ffmpeg:generateReleaseRFile FROM-CACHE
-> Task :media:lib-decoder-ffmpeg:javaPreCompileRelease FROM-CACHE
-> Task :media:lib-common:mergeReleaseGeneratedProguardFiles
-> Task :media:lib-session:generateReleaseResources FROM-CACHE
-> Task :media:lib-common:exportReleaseConsumerProguardFiles
-> Task :media:lib-container:writeReleaseAarMetadata
-> Task :media:lib-database:writeReleaseAarMetadata
-> Task :media:lib-datasource:writeReleaseAarMetadata
-> Task :media:lib-exoplayer:writeReleaseAarMetadata
 > Task :media:lib-common:bundleLibCompileToJarRelease
-> Task :media:lib-decoder:writeReleaseAarMetadata
-> Task :media:lib-session:packageReleaseResources FROM-CACHE
-> Task :media:lib-container:compileReleaseKotlin NO-SOURCE
+> Task :media:lib-decoder-ffmpeg:packageReleaseResources FROM-CACHE
 > Task :media:lib-database:compileReleaseKotlin NO-SOURCE
+> Task :media:lib-session:generateReleaseResources FROM-CACHE
+> Task :media:lib-container:compileReleaseKotlin NO-SOURCE
 > Task :media:lib-decoder:compileReleaseKotlin NO-SOURCE
 > Task :media:lib-database:compileReleaseJavaWithJavac FROM-CACHE
 > Task :media:lib-database:bundleLibCompileToJarRelease
 > Task :media:lib-decoder:compileReleaseJavaWithJavac FROM-CACHE
-> Task :media:lib-datasource:compileReleaseKotlin NO-SOURCE
-> Task :media:lib-decoder:bundleLibCompileToJarRelease
 > Task :media:lib-container:compileReleaseJavaWithJavac FROM-CACHE
-> Task :media:lib-session:processReleaseNavigationResources FROM-CACHE
-> Task :media:lib-session:parseReleaseLocalResources FROM-CACHE
-> Task :media:lib-session:generateReleaseRFile FROM-CACHE
-> Task :media:lib-container:bundleLibCompileToJarRelease
-> Task :media:lib-session:javaPreCompileRelease FROM-CACHE
+> Task :media:lib-datasource:compileReleaseKotlin NO-SOURCE
+> Task :TMessagesProj_Modules:jlatexmath:mergeReleaseAssets
+> Task :media:lib-decoder:bundleLibCompileToJarRelease
+> Task :media:lib-decoder-ffmpeg:processReleaseNavigationResources FROM-CACHE
+> Task :media:lib-decoder-ffmpeg:parseReleaseLocalResources FROM-CACHE
+> Task :media:lib-decoder-ffmpeg:generateReleaseRFile FROM-CACHE
+> Task :media:lib-decoder-ffmpeg:javaPreCompileRelease FROM-CACHE
 > Task :media:lib-container:mergeReleaseGeneratedProguardFiles
 > Task :media:lib-container:exportReleaseConsumerProguardFiles
+> Task :media:lib-container:bundleLibCompileToJarRelease
 > Task :media:lib-decoder:mergeReleaseGeneratedProguardFiles
-> Task :media:lib-extractor:compileReleaseKotlin NO-SOURCE
+> Task :media:lib-datasource:compileReleaseJavaWithJavac FROM-CACHE
 > Task :media:lib-decoder:exportReleaseConsumerProguardFiles
+> Task :media:lib-datasource:mergeReleaseGeneratedProguardFiles
+> Task :media:lib-extractor:compileReleaseKotlin NO-SOURCE
+> Task :media:lib-datasource:bundleLibCompileToJarRelease
+> Task :media:lib-session:packageReleaseResources FROM-CACHE
 > Task :media:lib-database:mergeReleaseGeneratedProguardFiles
+> Task :media:lib-session:processReleaseNavigationResources FROM-CACHE
 > Task :media:lib-database:exportReleaseConsumerProguardFiles
-> Task :media:lib-session:writeReleaseAarMetadata
-> Task :media:lib-decoder-ffmpeg:writeReleaseAarMetadata
+> Task :media:lib-datasource:exportReleaseConsumerProguardFiles
+> Task :media:lib-session:parseReleaseLocalResources FROM-CACHE
+> Task :media:lib-common:mergeReleaseGeneratedProguardFiles
+> Task :media:lib-session:generateReleaseRFile FROM-CACHE
+> Task :media:lib-decoder:writeReleaseAarMetadata
+> Task :media:lib-common:exportReleaseConsumerProguardFiles
+> Task :media:lib-datasource:writeReleaseAarMetadata
+> Task :media:lib-session:compileReleaseKotlin NO-SOURCE
+> Task :media:lib-container:writeReleaseAarMetadata
+> Task :media:lib-common:writeReleaseAarMetadata
+> Task :media:lib-session:javaPreCompileRelease FROM-CACHE
+> Task :media:lib-exoplayer:writeReleaseAarMetadata
 > Task :media:lib-exoplayer-dash:writeReleaseAarMetadata
 > Task :media:lib-exoplayer-hls:writeReleaseAarMetadata
-> Task :media:lib-common:writeReleaseAarMetadata
+> Task :media:lib-decoder-ffmpeg:writeReleaseAarMetadata
+> Task :media:lib-database:writeReleaseAarMetadata
 > Task :media:lib-database:extractDeepLinksRelease FROM-CACHE
-> Task :media:lib-datasource:compileReleaseJavaWithJavac FROM-CACHE
+> Task :media:lib-common:extractDeepLinksRelease FROM-CACHE
+> Task :media:lib-exoplayer-hls:processReleaseManifest FROM-CACHE
+> Task :media:lib-database:processReleaseManifest FROM-CACHE
+> Task :media:lib-decoder:extractDeepLinksRelease FROM-CACHE
+> Task :media:lib-container:processReleaseManifest FROM-CACHE
+> Task :media:lib-datasource:processReleaseManifest FROM-CACHE
+> Task :media:lib-container:extractDeepLinksRelease FROM-CACHE
+> Task :media:lib-decoder-ffmpeg:processReleaseManifest FROM-CACHE
+> Task :media:lib-datasource:extractDeepLinksRelease FROM-CACHE
+> Task :media:lib-decoder-ffmpeg:extractDeepLinksRelease FROM-CACHE
+> Task :media:lib-common:processReleaseManifest FROM-CACHE
 > Task :media:lib-exoplayer-dash:processReleaseManifest FROM-CACHE
-> Task :media:lib-exoplayer-dash:extractDeepLinksRelease FROM-CACHE
-> Task :media:lib-datasource:mergeReleaseGeneratedProguardFiles
-> Task :media:lib-datasource:bundleLibCompileToJarRelease
-> Task :media:lib-exoplayer-hls:extractDeepLinksRelease FROM-CACHE
 > Task :media:lib-exoplayer:extractDeepLinksRelease FROM-CACHE
-> Task :media:lib-datasource:exportReleaseConsumerProguardFiles
-> Task :media:lib-session:compileReleaseKotlin NO-SOURCE
+> Task :media:lib-exoplayer-dash:extractDeepLinksRelease FROM-CACHE
+> Task :media:lib-exoplayer-hls:extractDeepLinksRelease FROM-CACHE
+> Task :media:lib-decoder:processReleaseManifest FROM-CACHE
+> Task :media:lib-exoplayer:processReleaseManifest FROM-CACHE
+> Task :media:lib-decoder:mapReleaseSourceSetPaths
+> Task :media:lib-exoplayer:mapReleaseSourceSetPaths
+> Task :media:lib-database:mapReleaseSourceSetPaths
+> Task :media:lib-decoder:compileReleaseLibraryResources FROM-CACHE
+> Task :media:lib-decoder-ffmpeg:mapReleaseSourceSetPaths
+> Task :media:lib-exoplayer:compileReleaseLibraryResources FROM-CACHE
+> Task :media:lib-datasource:mapReleaseSourceSetPaths
+> Task :media:lib-container:mapReleaseSourceSetPaths
+> Task :media:lib-container:compileReleaseLibraryResources FROM-CACHE
+> Task :media:lib-datasource:compileReleaseLibraryResources FROM-CACHE
+> Task :media:lib-common:mapReleaseSourceSetPaths
+> Task :media:lib-exoplayer-hls:mapReleaseSourceSetPaths
+> Task :media:lib-exoplayer-dash:mapReleaseSourceSetPaths
+> Task :media:lib-exoplayer-hls:compileReleaseLibraryResources FROM-CACHE
+> Task :media:lib-exoplayer-dash:compileReleaseLibraryResources FROM-CACHE
+> Task :media:lib-common:compileReleaseLibraryResources FROM-CACHE
+> Task :media:lib-database:compileReleaseLibraryResources FROM-CACHE
+> Task :media:lib-decoder-ffmpeg:compileReleaseLibraryResources FROM-CACHE
+> Task :media:lib-container:bundleLibRuntimeToJarRelease
+> Task :media:lib-datasource:bundleLibRuntimeToJarRelease
+> Task :media:lib-database:bundleLibRuntimeToJarRelease
+> Task :media:lib-decoder:bundleLibRuntimeToJarRelease
+> Task :media:lib-common:bundleLibRuntimeToJarRelease
+> Task :media:lib-container:compressReleaseJavaRes NO-SOURCE
+> Task :media:lib-common:compressReleaseJavaRes NO-SOURCE
+> Task :media:lib-database:compressReleaseJavaRes NO-SOURCE
+> Task :media:lib-decoder:compressReleaseJavaRes NO-SOURCE
+> Task :media:lib-exoplayer-hls:generateReleaseAssets UP-TO-DATE
+> Task :media:lib-datasource:compressReleaseJavaRes NO-SOURCE
+> Task :media:lib-container:generateReleaseAssets UP-TO-DATE
+> Task :media:lib-container:mergeReleaseAssets
+> Task :media:lib-exoplayer:generateReleaseAssets UP-TO-DATE
+> Task :media:lib-exoplayer-hls:mergeReleaseAssets
+> Task :media:lib-decoder:generateReleaseAssets UP-TO-DATE
+> Task :media:lib-decoder:mergeReleaseAssets
+> Task :media:lib-common:generateReleaseAssets UP-TO-DATE
+> Task :media:lib-exoplayer:mergeReleaseAssets
+> Task :media:lib-decoder-ffmpeg:generateReleaseAssets UP-TO-DATE
+> Task :media:lib-decoder-ffmpeg:mergeReleaseAssets
+> Task :media:lib-datasource:generateReleaseAssets UP-TO-DATE
+> Task :media:lib-common:mergeReleaseAssets
+> Task :media:lib-database:generateReleaseAssets UP-TO-DATE
+> Task :media:lib-session:compileReleaseJavaWithJavac FROM-CACHE
+> Task :media:lib-database:mergeReleaseAssets
+> Task :media:lib-exoplayer-dash:generateReleaseAssets UP-TO-DATE
+> Task :media:lib-datasource:mergeReleaseAssets
+> Task :media:lib-exoplayer-dash:mergeReleaseAssets
+> Task :media:lib-session:mergeReleaseGeneratedProguardFiles
+> Task :media:lib-session:exportReleaseConsumerProguardFiles
+> Task :media:lib-session:writeReleaseAarMetadata
+> Task :media:lib-session:processReleaseManifest FROM-CACHE
+> Task :media:lib-session:bundleLibCompileToJarRelease
+> Task :media:lib-session:extractDeepLinksRelease FROM-CACHE
+> Task :media:lib-session:mapReleaseSourceSetPaths
+> Task :media:lib-extractor:compileReleaseJavaWithJavac FROM-CACHE
+> Task :media:lib-extractor:mergeReleaseGeneratedProguardFiles
+> Task :media:lib-session:compileReleaseLibraryResources FROM-CACHE
+> Task :media:lib-extractor:exportReleaseConsumerProguardFiles
+> Task :media:lib-extractor:writeReleaseAarMetadata
+> Task :media:lib-session:compressReleaseJavaRes NO-SOURCE
+> Task :media:lib-session:generateReleaseAssets UP-TO-DATE
+> Task :media:lib-extractor:processReleaseManifest FROM-CACHE
+> Task :media:lib-extractor:bundleLibCompileToJarRelease
+> Task :media:lib-session:mergeReleaseAssets
+> Task :media:lib-extractor:extractDeepLinksRelease FROM-CACHE
+> Task :media:lib-extractor:mapReleaseSourceSetPaths
+> Task :media:lib-extractor:compileReleaseLibraryResources FROM-CACHE
+> Task :media:lib-session:bundleLibRuntimeToJarRelease
+> Task :media:lib-extractor:compressReleaseJavaRes NO-SOURCE
+> Task :media:lib-extractor:generateReleaseAssets UP-TO-DATE
+> Task :media:lib-extractor:mergeReleaseAssets
+> Task :media:lib-exoplayer:compileReleaseKotlin NO-SOURCE
+> Task :media:lib-extractor:bundleLibRuntimeToJarRelease
+> Task :media:lib-exoplayer:compileReleaseJavaWithJavac FROM-CACHE
+> Task :media:lib-exoplayer:mergeReleaseGeneratedProguardFiles
+> Task :media:lib-exoplayer:exportReleaseConsumerProguardFiles
+> Task :media:lib-exoplayer:compressReleaseJavaRes NO-SOURCE
+> Task :media:lib-exoplayer:bundleLibCompileToJarRelease
+> Task :media:lib-exoplayer-hls:compileReleaseKotlin NO-SOURCE
+> Task :media:lib-exoplayer-dash:compileReleaseKotlin NO-SOURCE
+> Task :media:lib-exoplayer:bundleLibRuntimeToJarRelease
+> Task :media:lib-decoder-ffmpeg:compileReleaseKotlin NO-SOURCE
+> Task :media:lib-decoder-ffmpeg:compileReleaseJavaWithJavac FROM-CACHE
+> Task :media:lib-decoder-ffmpeg:mergeReleaseGeneratedProguardFiles
+> Task :media:lib-decoder-ffmpeg:exportReleaseConsumerProguardFiles
+> Task :media:lib-decoder-ffmpeg:bundleLibCompileToJarRelease
+> Task :media:lib-exoplayer-dash:compileReleaseJavaWithJavac FROM-CACHE
+> Task :media:lib-decoder-ffmpeg:compressReleaseJavaRes NO-SOURCE
+> Task :media:lib-decoder-ffmpeg:bundleLibRuntimeToJarRelease
+> Task :media:lib-exoplayer-dash:mergeReleaseGeneratedProguardFiles
+> Task :media:lib-exoplayer-dash:bundleLibCompileToJarRelease
+> Task :media:lib-exoplayer-dash:compressReleaseJavaRes NO-SOURCE
+> Task :media:lib-exoplayer-dash:exportReleaseConsumerProguardFiles
+> Task :media:lib-exoplayer-dash:bundleLibRuntimeToJarRelease
+> Task :media:lib-exoplayer-hls:compileReleaseJavaWithJavac FROM-CACHE
+> Task :media:lib-exoplayer-hls:mergeReleaseGeneratedProguardFiles
+> Task :media:lib-exoplayer-hls:exportReleaseConsumerProguardFiles
+> Task :media:lib-exoplayer-hls:compressReleaseJavaRes NO-SOURCE
+> Task :media:lib-exoplayer-hls:bundleLibCompileToJarRelease
+> Task :media:lib-exoplayer-hls:bundleLibRuntimeToJarRelease
 
 > Task :TMessagesProj:buildCMakeRelWithDebInfo[arm64-v8a][tmessages.49,twidget]
 C/C++: ninja: Entering directory `/home/runner/work/Xtel/Xtel/src/TMessagesProj/.cxx/RelWithDebInfo/4g4z86u2/arm64-v8a'
@@ -375,121 +487,6 @@ C/C++:   715 |             if (connectionType == ConnectionTypeGenericMedia && c
 C/C++:       |                                                                                                                                                   ^                                                                                                                                                                                                                                                          
 C/C++:       |                                                                                                           (                                                                                                                                                                                                                                                                                                  )
 C/C++: 5 warnings generated.
-
-> Task :media:lib-datasource:extractDeepLinksRelease FROM-CACHE
-> Task :media:lib-common:processReleaseManifest FROM-CACHE
-> Task :media:lib-datasource:processReleaseManifest FROM-CACHE
-> Task :media:lib-exoplayer-hls:processReleaseManifest FROM-CACHE
-> Task :media:lib-decoder:extractDeepLinksRelease FROM-CACHE
-> Task :media:lib-common:extractDeepLinksRelease FROM-CACHE
-> Task :media:lib-decoder:processReleaseManifest FROM-CACHE
-> Task :media:lib-decoder-ffmpeg:extractDeepLinksRelease FROM-CACHE
-> Task :media:lib-decoder-ffmpeg:processReleaseManifest FROM-CACHE
-> Task :media:lib-container:extractDeepLinksRelease FROM-CACHE
-> Task :media:lib-exoplayer:processReleaseManifest FROM-CACHE
-> Task :media:lib-database:processReleaseManifest FROM-CACHE
-> Task :media:lib-container:processReleaseManifest FROM-CACHE
-> Task :media:lib-common:mapReleaseSourceSetPaths
-> Task :media:lib-common:compileReleaseLibraryResources FROM-CACHE
-> Task :media:lib-exoplayer:mapReleaseSourceSetPaths
-> Task :media:lib-exoplayer:compileReleaseLibraryResources FROM-CACHE
-> Task :media:lib-decoder:mapReleaseSourceSetPaths
-> Task :media:lib-database:mapReleaseSourceSetPaths
-> Task :media:lib-database:compileReleaseLibraryResources FROM-CACHE
-> Task :media:lib-decoder-ffmpeg:mapReleaseSourceSetPaths
-> Task :media:lib-decoder:compileReleaseLibraryResources FROM-CACHE
-> Task :media:lib-exoplayer-dash:mapReleaseSourceSetPaths
-> Task :media:lib-datasource:mapReleaseSourceSetPaths
-> Task :media:lib-container:mapReleaseSourceSetPaths
-> Task :media:lib-exoplayer-hls:mapReleaseSourceSetPaths
-> Task :media:lib-exoplayer-hls:compileReleaseLibraryResources FROM-CACHE
-> Task :media:lib-container:compileReleaseLibraryResources FROM-CACHE
-> Task :media:lib-extractor:compileReleaseJavaWithJavac FROM-CACHE
-> Task :media:lib-decoder-ffmpeg:compileReleaseLibraryResources FROM-CACHE
-> Task :media:lib-exoplayer-dash:compileReleaseLibraryResources FROM-CACHE
-> Task :media:lib-extractor:mergeReleaseGeneratedProguardFiles
-> Task :media:lib-extractor:exportReleaseConsumerProguardFiles
-> Task :media:lib-extractor:writeReleaseAarMetadata
-> Task :media:lib-extractor:extractDeepLinksRelease FROM-CACHE
-> Task :media:lib-extractor:bundleLibCompileToJarRelease
-> Task :media:lib-extractor:processReleaseManifest FROM-CACHE
-> Task :media:lib-datasource:compileReleaseLibraryResources FROM-CACHE
-> Task :media:lib-extractor:mapReleaseSourceSetPaths
-> Task :media:lib-extractor:compileReleaseLibraryResources FROM-CACHE
-> Task :media:lib-decoder:bundleLibRuntimeToJarRelease
-> Task :media:lib-exoplayer:compileReleaseKotlin NO-SOURCE
-> Task :media:lib-session:compileReleaseJavaWithJavac FROM-CACHE
-> Task :media:lib-extractor:bundleLibRuntimeToJarRelease
-> Task :media:lib-session:mergeReleaseGeneratedProguardFiles
-> Task :media:lib-session:bundleLibCompileToJarRelease
-> Task :media:lib-session:exportReleaseConsumerProguardFiles
-> Task :media:lib-session:extractDeepLinksRelease FROM-CACHE
-> Task :media:lib-datasource:bundleLibRuntimeToJarRelease
-> Task :media:lib-database:bundleLibRuntimeToJarRelease
-> Task :media:lib-common:bundleLibRuntimeToJarRelease
-> Task :media:lib-container:bundleLibRuntimeToJarRelease
-> Task :media:lib-datasource:compressReleaseJavaRes NO-SOURCE
-> Task :media:lib-extractor:compressReleaseJavaRes NO-SOURCE
-> Task :media:lib-session:processReleaseManifest FROM-CACHE
-> Task :media:lib-decoder:compressReleaseJavaRes NO-SOURCE
-> Task :media:lib-container:compressReleaseJavaRes NO-SOURCE
-> Task :media:lib-session:mapReleaseSourceSetPaths
-> Task :media:lib-database:compressReleaseJavaRes NO-SOURCE
-> Task :media:lib-common:compressReleaseJavaRes NO-SOURCE
-> Task :media:lib-decoder:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-decoder:mergeReleaseAssets
-> Task :media:lib-exoplayer-dash:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-session:compileReleaseLibraryResources FROM-CACHE
-> Task :media:lib-exoplayer-dash:mergeReleaseAssets
-> Task :media:lib-session:compressReleaseJavaRes NO-SOURCE
-> Task :media:lib-decoder-ffmpeg:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-decoder-ffmpeg:mergeReleaseAssets
-> Task :media:lib-common:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-common:mergeReleaseAssets
-> Task :media:lib-database:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-session:bundleLibRuntimeToJarRelease
-> Task :media:lib-datasource:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-database:mergeReleaseAssets
-> Task :media:lib-session:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-datasource:mergeReleaseAssets
-> Task :media:lib-extractor:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-session:mergeReleaseAssets
-> Task :media:lib-container:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-extractor:mergeReleaseAssets
-> Task :media:lib-exoplayer-hls:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-container:mergeReleaseAssets
-> Task :media:lib-exoplayer-hls:mergeReleaseAssets
-> Task :media:lib-exoplayer:compileReleaseJavaWithJavac FROM-CACHE
-> Task :media:lib-exoplayer:mergeReleaseGeneratedProguardFiles
-> Task :media:lib-exoplayer:exportReleaseConsumerProguardFiles
-> Task :media:lib-exoplayer:compressReleaseJavaRes NO-SOURCE
-> Task :media:lib-exoplayer:generateReleaseAssets UP-TO-DATE
-> Task :media:lib-exoplayer:mergeReleaseAssets
-> Task :media:lib-exoplayer:bundleLibCompileToJarRelease
-> Task :media:lib-exoplayer-dash:compileReleaseKotlin NO-SOURCE
-> Task :media:lib-exoplayer-hls:compileReleaseKotlin NO-SOURCE
-> Task :media:lib-exoplayer:bundleLibRuntimeToJarRelease
-> Task :media:lib-decoder-ffmpeg:compileReleaseKotlin NO-SOURCE
-> Task :media:lib-decoder-ffmpeg:compileReleaseJavaWithJavac FROM-CACHE
-> Task :media:lib-decoder-ffmpeg:bundleLibCompileToJarRelease
-> Task :media:lib-exoplayer-dash:compileReleaseJavaWithJavac FROM-CACHE
-> Task :media:lib-decoder-ffmpeg:mergeReleaseGeneratedProguardFiles
-> Task :media:lib-exoplayer-dash:mergeReleaseGeneratedProguardFiles
-> Task :media:lib-exoplayer-dash:bundleLibCompileToJarRelease
-> Task :media:lib-exoplayer-dash:exportReleaseConsumerProguardFiles
-> Task :media:lib-decoder-ffmpeg:exportReleaseConsumerProguardFiles
-> Task :media:lib-exoplayer-dash:bundleLibRuntimeToJarRelease
-> Task :media:lib-exoplayer-dash:compressReleaseJavaRes NO-SOURCE
-> Task :media:lib-decoder-ffmpeg:bundleLibRuntimeToJarRelease
-> Task :media:lib-decoder-ffmpeg:compressReleaseJavaRes NO-SOURCE
-> Task :media:lib-exoplayer-hls:compileReleaseJavaWithJavac FROM-CACHE
-> Task :media:lib-exoplayer-hls:mergeReleaseGeneratedProguardFiles
-> Task :media:lib-exoplayer-hls:exportReleaseConsumerProguardFiles
-> Task :media:lib-exoplayer-hls:bundleLibCompileToJarRelease
-> Task :media:lib-exoplayer-hls:compressReleaseJavaRes NO-SOURCE
-> Task :media:lib-exoplayer-hls:bundleLibRuntimeToJarRelease
-
-> Task :TMessagesProj:buildCMakeRelWithDebInfo[arm64-v8a][tmessages.49,twidget]
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgnet/ConnectionSocket.cpp:688:29: warning: '&&' within '||' [-Wlogical-op-parentheses]
 C/C++:   688 |     if (proxyAuthState == 0 && (outgoingByteStream->hasData() || !onConnectedSent) || proxyAuthState == 1 || proxyAuthState == 3 || proxyAuthState == 5 || proxyAuthState == 10) {
 C/C++:       |         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~
@@ -660,1088 +657,4 @@ C/C++:       |   ^
 C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
 C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
 C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/av1/Av1TopLayerFactory.cpp:265:24: warning: 'QueryCodecSupport' is deprecated: Use the 3-parameter version instead [-Wdeprecated-declarations]
-C/C++:   265 |         return _inner->QueryCodecSupport(format, scalabilityMode);
-C/C++:       |                        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/video_codecs/video_encoder_factory.h:85:5: note: 'QueryCodecSupport' has been explicitly marked deprecated here
-C/C++:    85 |   [[deprecated("Use the 3-parameter version instead")]]
-C/C++:       |     ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/CodecSelectHelper.cpp:3:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/platform/PlatformInterface.h:10:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/modules/audio_device/include/audio_device.h:16:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/ChannelManager.cpp:1:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/ChannelManager.h:12:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/call/call.h:30:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/call/call_config.h:28:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/call/audio_state.h:13:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/FakeAudioDeviceModule.cpp:4:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/modules/audio_device/include/audio_device_default.h:16:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/FakeAudioDeviceModule.cpp:233:25: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:   233 |        audio_callback_->RecordedDataIsAvailable(frame.audio_samples,
-C/C++:       |                         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 2 warnings generated.
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:41:12: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:    41 |     buffer.AppendData(reinterpret_cast<const char*>(&bytes), sizeof(bytes));
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:41:12: warning: 'AppendData<char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:    41 |     buffer.AppendData(reinterpret_cast<const char*>(&bytes), sizeof(bytes));
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:84:12: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:    84 |     result.AppendData(writer.Data(), writer.Length());
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:84:12: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:    84 |     result.AppendData(writer.Data(), writer.Length());
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:109:12: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   109 |     result.AppendData(writer.Data(), writer.Length());
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:109:12: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   109 |     result.AppendData(writer.Data(), writer.Length());
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:111:12: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   111 |     result.AppendData(buffer);
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:178:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   178 |   void AppendData(const VecT& v) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:111:12: warning: 'AppendData<webrtc::CopyOnWriteBuffer, const unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   111 |     result.AppendData(buffer);
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:177:3: note: 'AppendData<webrtc::CopyOnWriteBuffer, const unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   177 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:116:21: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   116 |     encryptedBuffer.AppendData(encryptedPacket.bytes.data(), encryptedPacket.bytes.size());
-C/C++:       |                     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:116:21: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   116 |     encryptedBuffer.AppendData(encryptedPacket.bytes.data(), encryptedPacket.bytes.size());
-C/C++:       |                     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:133:29: warning: 'BufferT' is deprecated: Use CreateUninitializedWithSize() [-Wdeprecated-declarations]
-C/C++:   133 |     auto decryptionBuffer = webrtc::Buffer(dataSize);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/buffer.h:99:5: note: 'BufferT' has been explicitly marked deprecated here
-C/C++:    99 |   [[deprecated("Use CreateUninitializedWithSize()")]]
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:154:18: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   154 |     resultBuffer.AppendData(decryptionBuffer.data() + 4, decryptionBuffer.size() - 4);
-C/C++:       |                  ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:154:18: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   154 |     resultBuffer.AppendData(decryptionBuffer.data() + 4, decryptionBuffer.size() - 4);
-C/C++:       |                  ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:164:21: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   164 |     encryptedBuffer.AppendData(encryptedPacket.bytes.data(), encryptedPacket.bytes.size());
-C/C++:       |                     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:164:21: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   164 |     encryptedBuffer.AppendData(encryptedPacket.bytes.data(), encryptedPacket.bytes.size());
-C/C++:       |                     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:181:29: warning: 'BufferT' is deprecated: Use CreateUninitializedWithSize() [-Wdeprecated-declarations]
-C/C++:   181 |     auto decryptionBuffer = webrtc::Buffer(dataSize);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/buffer.h:99:5: note: 'BufferT' has been explicitly marked deprecated here
-C/C++:    99 |   [[deprecated("Use CreateUninitializedWithSize()")]]
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:202:18: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   202 |     resultBuffer.AppendData(decryptionBuffer.data(), decryptionBuffer.size());
-C/C++:       |                  ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:202:18: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   202 |     resultBuffer.AppendData(decryptionBuffer.data(), decryptionBuffer.size());
-C/C++:       |                  ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:344:16: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   344 |         buffer.AppendData(&kAckId, 1);
-C/C++:       |                ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:344:16: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   344 |         buffer.AppendData(&kAckId, 1);
-C/C++:       |                ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:390:20: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   390 |             buffer.AppendData(resending.data);
-C/C++:       |                    ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:178:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   178 |   void AppendData(const VecT& v) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:390:20: warning: 'AppendData<webrtc::CopyOnWriteBuffer, const unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   390 |             buffer.AppendData(resending.data);
-C/C++:       |                    ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:177:3: note: 'AppendData<webrtc::CopyOnWriteBuffer, const unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   177 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:470:29: warning: 'BufferT' is deprecated: Use CreateUninitializedWithSize() [-Wdeprecated-declarations]
-C/C++:   470 |     auto decryptionBuffer = webrtc::Buffer(dataSize);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/buffer.h:99:5: note: 'BufferT' has been explicitly marked deprecated here
-C/C++:    99 |   [[deprecated("Use CreateUninitializedWithSize()")]]
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/EncryptedConnection.cpp:505:29: warning: 'BufferT' is deprecated: Use CreateUninitializedWithSize() [-Wdeprecated-declarations]
-C/C++:   505 |     auto decryptionBuffer = webrtc::Buffer(dataSize);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/buffer.h:99:5: note: 'BufferT' has been explicitly marked deprecated here
-C/C++:    99 |   [[deprecated("Use CreateUninitializedWithSize()")]]
-C/C++:       |     ^
-C/C++: 24 warnings generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/StaticThreads.cpp:4:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/call/call.h:30:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/call/call_config.h:28:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/call/audio_state.h:13:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/VideoCaptureInterface.cpp:3:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/VideoCaptureInterfaceImpl.h:9:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/platform/PlatformInterface.h:10:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/modules/audio_device/include/audio_device.h:16:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/Message.cpp:208:5: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   208 |         to.AppendData(from.Data(), length);
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/Message.cpp:208:5: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   208 |         to.AppendData(from.Data(), length);
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/Message.cpp:359:9: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   359 |         result.AppendData(writer.Data(), writer.Length());
-C/C++:       |                ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/Message.cpp:359:9: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   359 |         result.AppendData(writer.Data(), writer.Length());
-C/C++:       |                ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 4 warnings generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/SctpDataChannelProviderInterfaceImpl.cpp:1:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/SctpDataChannelProviderInterfaceImpl.h:9:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/dtls/dtls_transport_internal.h:26:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/base/ice_transport_internal.h:24:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/VideoCaptureInterfaceImpl.cpp:1:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/VideoCaptureInterfaceImpl.h:9:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/platform/PlatformInterface.h:10:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/modules/audio_device/include/audio_device.h:16:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupNetworkManager.cpp:1:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupNetworkManager.h:16:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/pc/sctp_transport.h:25:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/media/sctp/sctp_transport_internal.h:25:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/dtls/dtls_transport_internal.h:26:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/base/ice_transport_internal.h:24:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ContentNegotiation.cpp:1:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ContentNegotiation.h:8:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/media/base/media_engine.h:21:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/MtProtoDtlsTransport.cpp:1:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/MtProtoDtlsTransport.h:11:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/dtls/dtls_transport_internal.h:26:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/base/ice_transport_internal.h:24:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/MtProtoDtlsTransport.cpp:78:16: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:    78 |         buffer.AppendData((const unsigned char *)&magic, 4);
-C/C++:       |                ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/MtProtoDtlsTransport.cpp:78:16: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:    78 |         buffer.AppendData((const unsigned char *)&magic, 4);
-C/C++:       |                ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/MtProtoDtlsTransport.cpp:80:12: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:    80 |     buffer.AppendData((const unsigned char *)data, len);
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/MtProtoDtlsTransport.cpp:80:12: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:    80 |     buffer.AppendData((const unsigned char *)data, len);
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 5 warnings generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:6:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/create_modular_peer_connection_factory.h:14:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:574:11: warning: field '_isConference' will be initialized after field '_userIds' [-Wreorder-ctor]
-C/C++:   572 |         , _e2eEncryptDecrypt(std::move(descriptor.e2eEncryptDecrypt))
-C/C++:       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++:       |           _userIds(std::make_shared<GRUserIdRegistry>())
-C/C++:   573 |         , _onAudioFrame(std::move(descriptor.onAudioFrame))
-C/C++:       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++:       |           _e2eEncryptDecrypt(std::move(descriptor.e2eEncryptDecrypt))
-C/C++:   574 |         , _isConference(descriptor.isConference)
-C/C++:       |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++:       |           _onAudioFrame(std::move(descriptor.onAudioFrame))
-C/C++:   575 |         , _userIds(std::make_shared<GRUserIdRegistry>())
-C/C++:       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++:       |           _isConference(descriptor.isConference)
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:867:101: warning: lambda capture 'opusPayloadType' is not required to be captured for this use [-Wunused-lambda-capture]
-C/C++:   867 |             _peerConnectionObserver->onUnDemuxableRtpPacket = [tap, weak, threads, userIds, hasE2e, opusPayloadType](const webrtc::RtpPacketReceived &packet) {
-C/C++:       |                                                                                                   ~~^~~~~~~~~~~~~~~
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:995:54: warning: 'SetEncoderToPacketizerFrameTransformer' is deprecated: Use SetFrameTransformer [-Wdeprecated-declarations]
-C/C++:   995 |                 _outgoingAudioTransceiver->sender()->SetEncoderToPacketizerFrameTransformer(
-C/C++:       |                                                      ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/rtp_sender_interface.h:125:5: note: 'SetEncoderToPacketizerFrameTransformer' has been explicitly marked deprecated here
-C/C++:   125 |   [[deprecated("Use SetFrameTransformer")]] virtual void
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:1030:58: warning: 'SetEncoderToPacketizerFrameTransformer' is deprecated: Use SetFrameTransformer [-Wdeprecated-declarations]
-C/C++:  1030 |                     _outgoingVideoTransceiver->sender()->SetEncoderToPacketizerFrameTransformer(
-C/C++:       |                                                          ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/rtp_sender_interface.h:125:5: note: 'SetEncoderToPacketizerFrameTransformer' has been explicitly marked deprecated here
-C/C++:   125 |   [[deprecated("Use SetFrameTransformer")]] virtual void
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:1445:56: warning: 'CreateUniqueFromRfc4572' is deprecated [-Wdeprecated-declarations]
-C/C++:  1445 |             auto fingerprint = webrtc::SSLFingerprint::CreateUniqueFromRfc4572(fp.hash, fp.fingerprint);
-C/C++:       |                                                        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/ssl_fingerprint.h:61:5: note: 'CreateUniqueFromRfc4572' has been explicitly marked deprecated here
-C/C++:    61 |   [[deprecated]] ABSL_REFACTOR_INLINE static absl_nullable
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:2126:45: warning: 'SetDepacketizerToDecoderFrameTransformer' is deprecated: Use SetFrameTransformer [-Wdeprecated-declarations]
-C/C++:  2126 |                 ep.transceiver->receiver()->SetDepacketizerToDecoderFrameTransformer(
-C/C++:       |                                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/rtp_receiver_interface.h:135:5: note: 'SetDepacketizerToDecoderFrameTransformer' has been explicitly marked deprecated here
-C/C++:   135 |   [[deprecated("Use SetFrameTransformer")]] virtual void
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:2317:27: warning: 'SetDepacketizerToDecoderFrameTransformer' is deprecated: Use SetFrameTransformer [-Wdeprecated-declarations]
-C/C++:  2317 |                         ->SetDepacketizerToDecoderFrameTransformer(info.perReceiverTransformer);
-C/C++:       |                           ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/rtp_receiver_interface.h:135:5: note: 'SetDepacketizerToDecoderFrameTransformer' has been explicitly marked deprecated here
-C/C++:   135 |   [[deprecated("Use SetFrameTransformer")]] virtual void
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:3156:29: warning: 'SetLogToStderr' is deprecated: Use LoggingConfig::set_log_to_stderr() instead. [-Wdeprecated-declarations]
-C/C++:  3156 |         webrtc::LogMessage::SetLogToStderr(true);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:635:5: note: 'SetLogToStderr' has been explicitly marked deprecated here
-C/C++:   635 |   [[deprecated("Use LoggingConfig::set_log_to_stderr() instead.")]]
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:3158:29: warning: 'SetLogToStderr' is deprecated: Use LoggingConfig::set_log_to_stderr() instead. [-Wdeprecated-declarations]
-C/C++:  3158 |         webrtc::LogMessage::SetLogToStderr(false);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:635:5: note: 'SetLogToStderr' has been explicitly marked deprecated here
-C/C++:   635 |   [[deprecated("Use LoggingConfig::set_log_to_stderr() instead.")]]
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:3162:29: warning: 'AddLogToStream' is deprecated: Use LoggingConfig::AddSink() and InitializeLogging() instead. [-Wdeprecated-declarations]
-C/C++:  3162 |         webrtc::LogMessage::AddLogToStream(_logSink.get(), webrtc::LS_INFO);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:644:5: note: 'AddLogToStream' has been explicitly marked deprecated here
-C/C++:   644 |   [[deprecated(
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:3177:29: warning: 'RemoveLogToStream' is deprecated: Removing sinks is not supported. Tests can use ResetLoggingForTesting(). [-Wdeprecated-declarations]
-C/C++:  3177 |         webrtc::LogMessage::RemoveLogToStream(_logSink.get());
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:650:5: note: 'RemoveLogToStream' has been explicitly marked deprecated here
-C/C++:   650 |   [[deprecated(
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:3013:10: warning: private field '_disableAudioInput' is not used [-Wunused-private-field]
-C/C++:  3013 |     bool _disableAudioInput = false;
-C/C++:       |          ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:3014:10: warning: private field '_enableSystemMute' is not used [-Wunused-private-field]
-C/C++:  3014 |     bool _enableSystemMute = false;
-C/C++:       |          ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:3024:10: warning: private field '_av1TestEncoderFails' is not used [-Wunused-private-field]
-C/C++:  3024 |     bool _av1TestEncoderFails = false;
-C/C++:       |          ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:3030:10: warning: private field '_av1InUse' is not used [-Wunused-private-field]
-C/C++:  3030 |     bool _av1InUse = false;
-C/C++:       |          ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp:3032:10: warning: private field '_av1TopLayerCodecsSet' is not used [-Wunused-private-field]
-C/C++:  3032 |     bool _av1TopLayerCodecsSet = false;
-C/C++:       |          ^
-C/C++: 17 warnings generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:4:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/VideoCaptureInterfaceImpl.h:9:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/platform/PlatformInterface.h:10:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/modules/audio_device/include/audio_device.h:16:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:1306:29: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:  1306 |                     message.AppendData(data.data(), data.size());
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:1306:29: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:  1306 |                     message.AppendData(data.data(), data.size());
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:1735:55: warning: 'CreateUniqueFromRfc4572' is deprecated [-Wdeprecated-declarations]
-C/C++:  1735 |                 fingerprint = webrtc::SSLFingerprint::CreateUniqueFromRfc4572(initialSetup->fingerprints[0].hash, initialSetup->fingerprints[0].fingerprint);
-C/C++:       |                                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/ssl_fingerprint.h:61:5: note: 'CreateUniqueFromRfc4572' has been explicitly marked deprecated here
-C/C++:    61 |   [[deprecated]] ABSL_REFACTOR_INLINE static absl_nullable
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:2291:25: warning: 'SetLogToStderr' is deprecated: Use LoggingConfig::set_log_to_stderr() instead. [-Wdeprecated-declarations]
-C/C++:  2291 |     webrtc::LogMessage::SetLogToStderr(false);
-C/C++:       |                         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:635:5: note: 'SetLogToStderr' has been explicitly marked deprecated here
-C/C++:   635 |   [[deprecated("Use LoggingConfig::set_log_to_stderr() instead.")]]
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:2293:29: warning: 'AddLogToStream' is deprecated: Use LoggingConfig::AddSink() and InitializeLogging() instead. [-Wdeprecated-declarations]
-C/C++:  2293 |         webrtc::LogMessage::AddLogToStream(_logSink.get(), webrtc::LS_INFO);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:644:5: note: 'AddLogToStream' has been explicitly marked deprecated here
-C/C++:   644 |   [[deprecated(
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2Impl.cpp:2306:25: warning: 'RemoveLogToStream' is deprecated: Removing sinks is not supported. Tests can use ResetLoggingForTesting(). [-Wdeprecated-declarations]
-C/C++:  2306 |     webrtc::LogMessage::RemoveLogToStream(_logSink.get());
-C/C++:       |                         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:650:5: note: 'RemoveLogToStream' has been explicitly marked deprecated here
-C/C++:   650 |   [[deprecated(
-C/C++:       |     ^
-C/C++: 7 warnings generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp:7:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/VideoCaptureInterfaceImpl.h:9:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/platform/PlatformInterface.h:10:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/modules/audio_device/include/audio_device.h:16:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp:3022:55: warning: 'CreateUniqueFromRfc4572' is deprecated [-Wdeprecated-declarations]
-C/C++:  3022 |                 fingerprint = webrtc::SSLFingerprint::CreateUniqueFromRfc4572(parsedTransport.fingerprints[0].hash, parsedTransport.fingerprints[0].fingerprint);
-C/C++:       |                                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/ssl_fingerprint.h:61:5: note: 'CreateUniqueFromRfc4572' has been explicitly marked deprecated here
-C/C++:    61 |   [[deprecated]] ABSL_REFACTOR_INLINE static absl_nullable
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp:3673:27: warning: 'SetLogToStderr' is deprecated: Use LoggingConfig::set_log_to_stderr() instead. [-Wdeprecated-declarations]
-C/C++:  3673 |       webrtc::LogMessage::SetLogToStderr(true);
-C/C++:       |                           ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:635:5: note: 'SetLogToStderr' has been explicitly marked deprecated here
-C/C++:   635 |   [[deprecated("Use LoggingConfig::set_log_to_stderr() instead.")]]
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp:3675:29: warning: 'SetLogToStderr' is deprecated: Use LoggingConfig::set_log_to_stderr() instead. [-Wdeprecated-declarations]
-C/C++:  3675 |         webrtc::LogMessage::SetLogToStderr(false);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:635:5: note: 'SetLogToStderr' has been explicitly marked deprecated here
-C/C++:   635 |   [[deprecated("Use LoggingConfig::set_log_to_stderr() instead.")]]
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp:3679:29: warning: 'AddLogToStream' is deprecated: Use LoggingConfig::AddSink() and InitializeLogging() instead. [-Wdeprecated-declarations]
-C/C++:  3679 |         webrtc::LogMessage::AddLogToStream(_logSink.get(), webrtc::LS_INFO);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:644:5: note: 'AddLogToStream' has been explicitly marked deprecated here
-C/C++:   644 |   [[deprecated(
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp:3693:29: warning: 'RemoveLogToStream' is deprecated: Removing sinks is not supported. Tests can use ResetLoggingForTesting(). [-Wdeprecated-declarations]
-C/C++:  3693 |         webrtc::LogMessage::RemoveLogToStream(_logSink.get());
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:650:5: note: 'RemoveLogToStream' has been explicitly marked deprecated here
-C/C++:   650 |   [[deprecated(
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp:3563:10: warning: private field '_av1TestEncoderFails' is not used [-Wunused-private-field]
-C/C++:  3563 |     bool _av1TestEncoderFails{false};
-C/C++:       |          ^
-C/C++: 7 warnings generated.
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:38:16: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:    38 |         result.AppendData(&byte, 1);
-C/C++:       |                ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:38:16: warning: 'AppendData<char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:    38 |         result.AppendData(&byte, 1);
-C/C++:       |                ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:169:19: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   169 |         peer_tag_.AppendData(rawPeerTag.data(), rawPeerTag.size() - 4);
-C/C++:       |                   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:169:19: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   169 |         peer_tag_.AppendData(rawPeerTag.data(), rawPeerTag.size() - 4);
-C/C++:       |                   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:173:23: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   173 |             peer_tag_.AppendData(&zero, 1);
-C/C++:       |                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:173:23: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   173 |             peer_tag_.AppendData(&zero, 1);
-C/C++:       |                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:176:15: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   176 |     peer_tag_.AppendData((uint8_t *)&randomTag_, 4);
-C/C++:       |               ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:176:15: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   176 |     peer_tag_.AppendData((uint8_t *)&randomTag_, 4);
-C/C++:       |               ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:214:19: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   214 |         peer_tag_.AppendData(rawPeerTag.data(), rawPeerTag.size() - 4);
-C/C++:       |                   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:214:19: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   214 |         peer_tag_.AppendData(rawPeerTag.data(), rawPeerTag.size() - 4);
-C/C++:       |                   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:218:23: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   218 |             peer_tag_.AppendData(&zero, 1);
-C/C++:       |                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:218:23: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   218 |             peer_tag_.AppendData(&zero, 1);
-C/C++:       |                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:221:15: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   221 |     peer_tag_.AppendData((uint8_t *)&randomTag_, 4);
-C/C++:       |               ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:221:15: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   221 |     peer_tag_.AppendData((uint8_t *)&randomTag_, 4);
-C/C++:       |               ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:648:19: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   648 |     targetPeerTag.AppendData(peer_tag_.data(), peer_tag_.size() - 4);
-C/C++:       |                   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:648:19: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   648 |     targetPeerTag.AppendData(peer_tag_.data(), peer_tag_.size() - 4);
-C/C++:       |                   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:649:19: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   649 |     targetPeerTag.AppendData((uint8_t *)&resolvedPeerTag, 4);
-C/C++:       |                   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:649:19: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   649 |     targetPeerTag.AppendData((uint8_t *)&resolvedPeerTag, 4);
-C/C++:       |                   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:936:13: warning: enumeration value 'PROTO_DTLS' not handled in switch [-Wswitch]
-C/C++:   936 |     switch (server_address_.proto) {
-C/C++:       |             ^~~~~~~~~~~~~~~~~~~~~
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.cpp:1:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/ReflectorPort.h:234:29: warning: private field 'turn_customizer_' is not used [-Wunused-private-field]
-C/C++:   234 |     webrtc::TurnCustomizer* turn_customizer_ = nullptr;
-C/C++:       |                             ^
-C/C++: 20 warnings generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/NativeNetworkingImpl.cpp:6:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/dtls/dtls_transport.h:34:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/base/ice_transport_internal.h:24:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2CompatImpl.cpp:4:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/VideoCaptureInterfaceImpl.h:9:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/platform/PlatformInterface.h:10:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/modules/audio_device/include/audio_device.h:16:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2CompatImpl.cpp:354:5: warning: field '_videoCapture' will be initialized after field '_signalingTranslator' [-Wreorder-ctor]
-C/C++:   352 |     _eventLog(std::make_unique<webrtc::RtcEventLogNull>()),
-C/C++:       |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++:       |     _signalingTranslator(_encryptionKey.isOutgoing)
-C/C++:   353 |     _taskQueueFactory(webrtc::CreateDefaultTaskQueueFactory()),
-C/C++:       |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++:       |     _eventLog(std::make_unique<webrtc::RtcEventLogNull>())
-C/C++:   354 |     _videoCapture(descriptor.videoCapture),
-C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++:       |     _taskQueueFactory(webrtc::CreateDefaultTaskQueueFactory())
-C/C++:   355 |     _signalingTranslator(_encryptionKey.isOutgoing) {
-C/C++:       |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++:       |     _videoCapture(descriptor.videoCapture)
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2CompatImpl.cpp:855:29: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   855 |                     message.AppendData(data.data(), data.size());
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2CompatImpl.cpp:855:29: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   855 |                     message.AppendData(data.data(), data.size());
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2CompatImpl.cpp:2185:25: warning: 'SetLogToStderr' is deprecated: Use LoggingConfig::set_log_to_stderr() instead. [-Wdeprecated-declarations]
-C/C++:  2185 |     webrtc::LogMessage::SetLogToStderr(false);
-C/C++:       |                         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:635:5: note: 'SetLogToStderr' has been explicitly marked deprecated here
-C/C++:   635 |   [[deprecated("Use LoggingConfig::set_log_to_stderr() instead.")]]
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2CompatImpl.cpp:2187:29: warning: 'AddLogToStream' is deprecated: Use LoggingConfig::AddSink() and InitializeLogging() instead. [-Wdeprecated-declarations]
-C/C++:  2187 |         webrtc::LogMessage::AddLogToStream(_logSink.get(), webrtc::LS_INFO);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:644:5: note: 'AddLogToStream' has been explicitly marked deprecated here
-C/C++:   644 |   [[deprecated(
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2CompatImpl.cpp:2200:25: warning: 'RemoveLogToStream' is deprecated: Removing sinks is not supported. Tests can use ResetLoggingForTesting(). [-Wdeprecated-declarations]
-C/C++:  2200 |     webrtc::LogMessage::RemoveLogToStream(_logSink.get());
-C/C++:       |                         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:650:5: note: 'RemoveLogToStream' has been explicitly marked deprecated here
-C/C++:   650 |   [[deprecated(
-C/C++:       |     ^
-C/C++: 7 warnings generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/Signaling.cpp:7:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/media/base/media_engine.h:21:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp:4:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/VideoCaptureInterfaceImpl.h:9:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/platform/PlatformInterface.h:10:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/modules/audio_device/include/audio_device.h:16:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp:1012:29: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:  1012 |                     message.AppendData(data.data(), data.size());
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp:1012:29: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:  1012 |                     message.AppendData(data.data(), data.size());
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp:2463:25: warning: 'SetLogToStderr' is deprecated: Use LoggingConfig::set_log_to_stderr() instead. [-Wdeprecated-declarations]
-C/C++:  2463 |     webrtc::LogMessage::SetLogToStderr(false);
-C/C++:       |                         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:635:5: note: 'SetLogToStderr' has been explicitly marked deprecated here
-C/C++:   635 |   [[deprecated("Use LoggingConfig::set_log_to_stderr() instead.")]]
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp:2465:29: warning: 'AddLogToStream' is deprecated: Use LoggingConfig::AddSink() and InitializeLogging() instead. [-Wdeprecated-declarations]
-C/C++:  2465 |         webrtc::LogMessage::AddLogToStream(_logSink.get(), webrtc::LS_INFO);
-C/C++:       |                             ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:644:5: note: 'AddLogToStream' has been explicitly marked deprecated here
-C/C++:   644 |   [[deprecated(
-C/C++:       |     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/InstanceV2ReferenceImpl.cpp:2479:25: warning: 'RemoveLogToStream' is deprecated: Removing sinks is not supported. Tests can use ResetLoggingForTesting(). [-Wdeprecated-declarations]
-C/C++:  2479 |     webrtc::LogMessage::RemoveLogToStream(_logSink.get());
-C/C++:       |                         ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/logging.h:650:5: note: 'RemoveLogToStream' has been explicitly marked deprecated here
-C/C++:   650 |   [[deprecated(
-C/C++:       |     ^
-C/C++: 6 warnings generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/create_audio_device_module.cc:11:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/create_audio_device_module.h:15:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/SignalingTranslator.cpp:1:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/SignalingTranslator.h:15:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/SignalingTranslator.cpp:379:52: warning: 'CreateUniqueFromRfc4572' is deprecated [-Wdeprecated-declarations]
-C/C++:   379 |         auto fingerprint = webrtc::SSLFingerprint::CreateUniqueFromRfc4572(
-C/C++:       |                                                    ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/ssl_fingerprint.h:61:5: note: 'CreateUniqueFromRfc4572' has been explicitly marked deprecated here
-C/C++:    61 |   [[deprecated]] ABSL_REFACTOR_INLINE static absl_nullable
-C/C++:       |     ^
-C/C++: 2 warnings generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/SignalingSctpConnection.cpp:6:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/dtls/dtls_transport_internal.h:26:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/base/ice_transport_internal.h:24:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/SignalingSctpConnection.cpp:382:17: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   382 |         payload.AppendData(data.data(), data.size());
-C/C++:       |                 ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/SignalingSctpConnection.cpp:382:17: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   382 |         payload.AppendData(data.data(), data.size());
-C/C++:       |                 ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/SignalingSctpConnection.cpp:484:21: warning: 'AppendData' is deprecated [-Wdeprecated-declarations]
-C/C++:   484 |             payload.AppendData(data.data(), data.size());
-C/C++:       |                     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:158:8: note: 'AppendData' has been explicitly marked deprecated here
-C/C++:   158 |   void AppendData(const T* data, size_t size) {
-C/C++:       |        ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/tgcalls/tgcalls/v2/SignalingSctpConnection.cpp:484:21: warning: 'AppendData<unsigned char, nullptr>' is deprecated [-Wdeprecated-declarations]
-C/C++:   484 |             payload.AppendData(data.data(), data.size());
-C/C++:       |                     ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/rtc_base/copy_on_write_buffer.h:157:3: note: 'AppendData<unsigned char, nullptr>' has been explicitly marked deprecated here
-C/C++:   157 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 5 warnings generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/create_peerconnection_factory.cc:11:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/create_peerconnection_factory.h:17:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/enable_media.cc:11:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/enable_media.h:14:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/create_modular_peer_connection_factory.cc:11:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/create_modular_peer_connection_factory.h:14:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/enable_media_with_defaults.cc:11:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/enable_media_with_defaults.h:14:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/datagram_connection_factory.cc:21:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/pc/datagram_connection_internal.h:29:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/base/ice_transport_internal.h:24:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/ice_server_parsing.cc:11:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/ice_server_parsing.h:17:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/ice_transport_factory.cc:20:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/p2p/base/ice_transport_internal.h:24:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.cc:11:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/peer_connection_interface.h:85:
-C/C++: In file included from /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device.h:17:
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:71:12: warning: 'RecordedDataIsAvailable' is deprecated [-Wdeprecated-declarations]
-C/C++:    71 |     return RecordedDataIsAvailable(
-C/C++:       |            ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/audio/audio_device_defines.h:39:3: note: 'RecordedDataIsAvailable' has been explicitly marked deprecated here
-C/C++:    39 |   ABSL_DEPRECATE_AND_INLINE()
-C/C++:       |   ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/third_party/absl/absl/base/macros.h:274:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
-C/C++:   274 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
-C/C++:       |                                       ^
-C/C++: 1 warning generated.
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/transport/network_types.cc:49:27: warning: 'transport_supports_ecn' is deprecated: Use HasPacketWithBleachedEct1() instead [-Wdeprecated-declarations]
-C/C++:    49 | TransportPacketsFeedback::TransportPacketsFeedback(
-C/C++:       |                           ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/transport/network_types.cc:50:46: note: in defaulted copy constructor for 'webrtc::TransportPacketsFeedback' first required here
-C/C++:    50 |     const TransportPacketsFeedback& other) = default;
-C/C++:       |                                              ^
-C/C++: /home/runner/work/Xtel/Xtel/src/TMessagesProj/jni/voip/webrtc/api/transport/network_types.h:214:5: note: 'transport_supports_ecn' has been explicitly marked deprecated here
-C/C++:   214 |   [[deprecated("Use HasPacketWithBleachedEct1() instead")]]
-C/C++:       |     ^
 C/C++: 1 warning generated.
