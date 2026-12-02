@@ -40,3 +40,8 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - Each grid tile keeps its square avatar, title and unread badge, and now has a distinct eye/preview action. The action opens the existing 20-message Ghost Preview; opening the preview does not call read-history APIs.
 - Ghost Preview now uses the account of the owning fragment, cancels its timeout callback and cancels outstanding requests by class GUID when finished.
 - A themed vector eye drawable and accessibility label are included. List-mode preview placement and top-bar clipping remain for PDF-17.
+
+
+## Implementation update — PDF-05 (2026-12-03)
+- Upstream already supplies Reply, Copy, Copy Link, Forward, Pin, Translate, and its built-in text-selection helper. These are retained without duplicate menu entries.
+- The missing Plus-only action **Forward without quoting** is being added as a separate message-menu item. It uses Telegram's existing `drop_author` forwarding flag, including both one-destination preview/send and multi-destination direct-send paths. Protected/hidden-sensitive messages remain ineligible.

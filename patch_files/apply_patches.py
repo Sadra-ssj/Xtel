@@ -2038,4 +2038,120 @@ print("ok  B6: buffered boundary, all stream requeue paths guarded, account-scop
 print("ok  B6: buffered playback boundary, synchronized cancel, and no stream requeue after explicit cancel")
 print("ok  B6: buffered playback boundary, synchronized cancel, and no stream requeue after explicit cancel")
 print("ok  B6: buffered playback boundary and no stream requeue after explicit cancel")
+
+
+# PDF-05: add only the Plus-specific "Forward without quoting" action.
+# Telegram already provides Reply, Copy, Copy Link, Forward, Pin, Translate and text selection;
+# this action alone is missing from the stock message menu.
+shutil.copy(os.path.join(FILES, "xtel_forward_no_quote.xml"),
+            path("TMessagesProj", "src", "main", "res", "drawable", "xtel_forward_no_quote.xml"))
+print("ok  PDF-05: forward-without-quote icon copied")
+
+replace_exact("TMessagesProj/src/main/res/values/strings.xml",
+              '    <string name="XtelMessageDetailsEmpty">No views or forwards yet.</string>\n',
+              '    <string name="XtelMessageDetailsEmpty">No views or forwards yet.</string>\n'
+              '    <string name="XtelForwardWithoutQuote">Forward without quoting</string>\n')
+
+replace_exact(CHAT,
+              "    public final static int OPTION_XTEL_MESSAGE_DETAILS = 120;\n",
+              "    public final static int OPTION_XTEL_MESSAGE_DETAILS = 120;\n"
+              "    /** Xtel PDF-05: forward with Telegram's drop_author flag. */\n"
+              "    public final static int OPTION_XTEL_FORWARD_WITHOUT_QUOTE = 121;\n")
+
+replace_exact(CHAT,
+              "    private MessageObject forwardingMessage;\n",
+              "    private MessageObject forwardingMessage;\n"
+              "    private boolean xtelForwardWithoutQuote;\n")
+
+replace_exact(CHAT,
+              "                if (canForward) {\n"
+              "                    items.add(LocaleController.getString(R.string.Forward));\n"
+              "                    options.add(OPTION_FORWARD);\n"
+              "                    icons.add(R.drawable.msg_forward);\n"
+              "                }\n",
+              "                if (canForward) {\n"
+              "                    items.add(LocaleController.getString(R.string.Forward));\n"
+              "                    options.add(OPTION_FORWARD);\n"
+              "                    icons.add(R.drawable.msg_forward);\n"
+              "                    items.add(LocaleController.getString(R.string.XtelForwardWithoutQuote));\n"
+              "                    options.add(OPTION_XTEL_FORWARD_WITHOUT_QUOTE);\n"
+              "                    icons.add(R.drawable.xtel_forward_no_quote);\n"
+              "                }\n")
+
+replace_exact(CHAT,
+              "                        case OPTION_FORWARD:\n"
+              "                        case OPTION_REPLY:\n",
+              "                        case OPTION_XTEL_FORWARD_WITHOUT_QUOTE:\n"
+              "                        case OPTION_FORWARD:\n"
+              "                        case OPTION_REPLY:\n")
+
+replace_exact(CHAT,
+              "            case OPTION_FORWARD: {\n",
+              "            case OPTION_XTEL_FORWARD_WITHOUT_QUOTE: {\n"
+              "                if (getMessagesController().isFrozen()) {\n"
+              "                    AccountFrozenAlert.show(currentAccount);\n"
+              "                    selectedObject = null;\n"
+              "                    selectedObjectToEditCaption = null;\n"
+              "                    selectedObjectGroup = null;\n"
+              "                    return;\n"
+              "                }\n"
+              "                forwardingMessage = selectedObject;\n"
+              "                forwardingMessageGroup = selectedObjectGroup;\n"
+              "                Bundle args = new Bundle();\n"
+              "                args.putBoolean(\"onlySelect\", true);\n"
+              "                args.putInt(\"dialogsType\", DialogsActivity.DIALOGS_TYPE_FORWARD);\n"
+              "                args.putInt(\"messagesCount\", 1);\n"
+              "                args.putInt(\"hasPoll\", forwardingMessage.isTodo() ? 3 : forwardingMessage.isPoll() ? (forwardingMessage.isPublicPoll() ? 2 : 1) : 0);\n"
+              "                if (ChatObject.isMonoForum(currentChat) && ChatObject.canManageMonoForum(currentAccount, currentChat) && currentChat.linked_monoforum_id != 0) {\n"
+              "                    args.putLong(\"forward_into_channel\", -currentChat.linked_monoforum_id);\n"
+              "                }\n"
+              "                args.putBoolean(\"hasInvoice\", forwardingMessage.isInvoice());\n"
+              "                args.putBoolean(\"canSelectTopics\", true);\n"
+              "                args.putBoolean(\"xtelForwardWithoutQuote\", true);\n"
+              "                DialogsActivity fragment = new DialogsActivity(args);\n"
+              "                fragment.setDelegate(this);\n"
+              "                presentFragment(fragment);\n"
+              "                break;\n"
+              "            }\n"
+              "            case OPTION_FORWARD: {\n")
+
+replace_exact(CHAT,
+              "        ArrayList<MessageObject> fmessages = new ArrayList<>();\n",
+              "        final boolean xtelDropAuthor = fragment.getArguments() != null && fragment.getArguments().getBoolean(\"xtelForwardWithoutQuote\");\n"
+              "        ArrayList<MessageObject> fmessages = new ArrayList<>();\n")
+
+replace_exact(CHAT,
+              "getSendMessagesHelper().sendMessage(fmessages, did, false, false, notify, scheduleDate, scheduleRepeatPeriod, null, -1, price == null ? 0 : price, getSendMonoForumPeerId(), getSendMessageSuggestionParams());",
+              "getSendMessagesHelper().sendMessage(fmessages, did, xtelDropAuthor, false, notify, scheduleDate, scheduleRepeatPeriod, null, -1, price == null ? 0 : price, getSendMonoForumPeerId(), getSendMessageSuggestionParams());")
+
+replace_exact(CHAT,
+              "                    } else {\n"
+              "                        chatActivity.showFieldPanelForForward(true, fmessages);\n"
+              "                    }\n",
+              "                    } else {\n"
+              "                        chatActivity.xtelForwardWithoutQuote = xtelDropAuthor;\n"
+              "                        chatActivity.showFieldPanelForForward(true, fmessages);\n"
+              "                    }\n")
+
+replace_exact(CHAT,
+              "                } else {\n"
+              "                    showFieldPanelForForward(true, fmessages);\n"
+              "                }\n"
+              "                if (AndroidUtilities.isTablet()) {\n",
+              "                } else {\n"
+              "                    xtelForwardWithoutQuote = xtelDropAuthor;\n"
+              "                    showFieldPanelForForward(true, fmessages);\n"
+              "                }\n"
+              "                if (AndroidUtilities.isTablet()) {\n")
+
+replace_exact(CHAT,
+              "                messagePreviewParams.updateForward(messageObjectsToForward, dialog_id);\n",
+              "                messagePreviewParams.updateForward(messageObjectsToForward, dialog_id);\n"
+              "                if (xtelForwardWithoutQuote) {\n"
+              "                    messagePreviewParams.hideForwardSendersName = true;\n"
+              "                    xtelForwardWithoutQuote = false;\n"
+              "                }\n")
+
+print("ok  PDF-05: Forward without quoting uses drop_author for single and multiple destinations")
+
 print("ALL PATCHES APPLIED")
