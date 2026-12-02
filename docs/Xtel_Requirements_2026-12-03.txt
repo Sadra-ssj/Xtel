@@ -27,3 +27,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - Canonical files are `CHECKLIST.md` (not the misspelled `Cheklist.md`) and `reports/BACKLOG.md` (not root-level `BACKLOG.md`).
 - Existing tracking is a legacy 24-row checklist and a locked backlog for an earlier PDF. This new 20-item PDF is a distinct, newer phase and must not be silently renumbered into the old rows.
 - The current implementation is partial for most items. In particular, existing “More & Last Seen” is documented as unread-first sorting, which does **not** satisfy the new PDF's visit-frequency/last-visited requirement.
+
+
+## Implementation updates (2026-12-03)
+- **PDF-01:** launcher/foreground generator and the three themed icon aliases now target the Xtel foreground. The upstream AQUA line remains the exact-match source anchor (`icon_foreground_sa`); the replacement output uses `icon_foreground`. A previous validation run exposed this anchor mismatch, which is corrected in the next patch set.
+- **PDF-02:** welcome animation cleanup, a shared allowlisted proxy QR parser, and broader pastel-blue-to-pink theme conversion are in the patch set. Validation is pending after the B12 anchor correction.
+- **PDF-03:** visit metadata is stored per account on-device, bounded to 4,000 records and pruned after 180 days. A real chat-open transition moves that chat to the top; remaining visited chats sort by visit count and last-visit time; unvisited chats retain newest-message order. Pinned order is preserved and newest-message sorting remains selectable.

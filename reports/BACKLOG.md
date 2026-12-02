@@ -183,7 +183,7 @@
 |---:|---:|---|---|---|
 | ۱ | ۱ | بازطراحی هندسهٔ plane در launcher/foreground و هماهنگ‌کردن Gold/Bronze/Purple با foreground اصلی Xtel | آیکون پایه و سه تم رنگی قبلاً وجود دارند؛ plane درشت‌تر/مرکزی‌تر و foreground سه تم باید واقعاً Xtel باشد | 🟡 |
 | ۲ | ۲ | ممیزی splash/login و صورتی‌سازی همهٔ حالت‌ها و QR | QR parser مشترک و انیمیشن lifecycle اصلاح شد؛ تبدیل آبی‌های کم‌اشباع نیز پوشش داده شد؛ CI مانده | 🟡 |
-| ۳ | ۳ | الگوریتم per-folder بر اساس visit count و last visit، با newest-message به‌عنوان گزینه | Sort قبلی طبق مستندات unread-first است؛ این معادل visit frequency نیست | 🟡 |
+| ۳ | ۳ | الگوریتم per-folder با آخرین بازدید در صدر، سپس visit count و last visit؛ newest-message گزینهٔ جایگزین | شمارندهٔ محلی محدود/پاک‌سازی‌شونده، ثبت روی transition واقعی چت و مرتب‌سازی پس از جمع‌آوری کامل فولدر اضافه شد؛ CI مانده | 🟡 |
 | ۴ | ۴ | تکمیل List/Grid و Ghost preview تا ۲۰ پیام، بدون read receipt | Grid/Ghost پایه موجود است؛ نیاز به تطبیق کامل رفتار و UX | 🟡 |
 | ۵ | ۵ | منوی پیام Plus: فقط اکشن‌های غایب در Telegram رسمی | Message details فعلی کافی نیست؛ screenshot شامل Forward without quoting و Copy selection و… | 🟡 |
 | ۶ | ۶ | صفحهٔ Xtel Settings به‌عنوان مرجع همهٔ گزینه‌های اختصاصی و ذخیره‌سازی امن | صفحه فعلی حداقلی است | 🟡 |

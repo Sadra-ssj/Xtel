@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 46 - PDF20 item 2 splash and login theme
+# build marker: stage 47 - PDF20 item 3 visit-frequency sorting
 
 on:
   workflow_dispatch:

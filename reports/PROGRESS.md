@@ -25,6 +25,7 @@
 
 | مرحله | تاریخ | کامیت | کار انجام‌شده | موارد چک‌لیست |
 |-------|-------|-------|----------------|----------------|
+| [stage-47](stage-47-pdf03-visit-frequency-sort.md) | 2026-12-03 | pending | جایگزینی unread-first با ثبت visit count/last visit؛ Sort پیش‌فرض More & Last Seen و گزینهٔ newest؛ اصلاح زمان‌بندی sort و anchor آیکون B12 | PDF-01 تا PDF-03 (در انتظار CI) |
 | [stage-46](stage-46-splash-login-lifecycle-and-proxy-qr.md) | 2026-12-03 | pending | یکپارچه‌سازی QR پروکسی، اصلاح چرخهٔ عمر انیمیشن خوش‌آمد و پوشش رنگ‌های آبی پاستلی در تم ورود | PDF-02 (در انتظار CI) |
 | [stage-45](stage-45-pdf20-baseline-icon-refinement.md) | 2026-12-03 | pending | ثبت PDF جدید ۲۰ موردی به‌عنوان صف مرجع مستقل؛ تحلیل مورد ۱؛ مولد تکرارپذیر آیکون و اصلاح foreground سه تم | PDF-01 (در انتظار CI) |
 | [stage-01](stage-01-branding-core.md) | 2026-11-28 | `3e58786` | پکیج مستقل، نام، وردمارک، اسپلش، صورتی | ۱ (اولیه)، ۲، ۳، ۱۲ |

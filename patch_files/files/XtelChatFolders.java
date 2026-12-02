@@ -190,10 +190,9 @@ public class XtelChatFolders {
      *
      * Telegram always orders a folder by its newest message, so a chat that receives
      * anything jumps to the top and pushes the rest of the list down - the "list jumps with
-     * every new message" complaint. "More & Last Seen" orders the unread chats first (the
-     * one with the most unread first) and only then by date, so a read chat no longer moves
-     * when a message arrives. Pinned chats stay on top in both modes, and the sort is stable,
-     * so two chats with the same unread count keep their date order.
+     * every new message" complaint. "More & Last Seen" puts the most recently opened chat
+     * first; the remaining visited chats follow by visit count and last-visit time. Unvisited
+     * chats retain Telegram's newest-message order. Pinned chats stay on top in pinned order.
      *
      * The choice belongs to the folder (id + name, like the presets above), lives in the
      * account's main settings and needs nothing from the server.
@@ -287,8 +286,8 @@ public class XtelChatFolders {
     }
 
     public static int sortModeFor(int account, MessagesController.DialogFilter filter) {
-        if (filter == null || filter.isDefault()) {
-            return SORT_NEWEST;
+        if (filter == null) {
+            return SORT_MORE_AND_LAST_SEEN;
         }
         HashMap<String, Integer> map = sortCache.get(account);
         if (map == null) {
@@ -306,14 +305,19 @@ public class XtelChatFolders {
             }
             sortCache.put(account, map);
         }
-        Integer mode = map.get(filter.id + "|" + filter.name);
-        return mode == null ? SORT_NEWEST : mode;
+        Integer mode = map.get(filter.id + "|" + sortFilterName(filter));
+        return mode == null ? SORT_MORE_AND_LAST_SEEN : mode;
+    }
+
+    private static String sortFilterName(MessagesController.DialogFilter filter) {
+        return filter.isDefault() ? "__default__" : (filter.name == null ? "" : filter.name);
     }
 
     public static void rememberSortMode(int account, MessagesController.DialogFilter filter, int mode) {
-        if (filter == null || filter.name == null) {
+        if (filter == null) {
             return;
         }
+        final String storedName = sortFilterName(filter);
         StringBuilder builder = new StringBuilder();
         String stored = MessagesController.getMainSettings(account).getString(KEY_SORT, "");
         if (!stored.isEmpty()) {
@@ -324,19 +328,150 @@ public class XtelChatFolders {
                 builder.append(line).append('\n');
             }
         }
-        builder.append(filter.id).append(':').append(mode).append(':').append(filter.name).append('\n');
+        builder.append(filter.id).append(':').append(mode).append(':').append(storedName).append('\n');
         MessagesController.getMainSettings(account).edit().putString(KEY_SORT, builder.toString()).apply();
         sortCache.remove(account);
     }
 
-    /** the unread weight of a dialog: the unread count, and a marked-as-unread chat counts as one */
-    private static int unreadOf(TLRPC.Dialog d) {
-        return Math.max(0, d.unread_count) + (d.unread_mark ? 1 : 0);
+    /*
+     * Per-account visit history. The most recently opened chat is always first;
+     * remaining visited chats are ordered by visit count, then last visit. Chats
+     * never opened by the user retain Telegram's newest-message order at the end.
+     * The bounded, age-pruned record is local only and never synced to Telegram.
+     */
+    private static final String KEY_VISITS = "xtel_dialog_visits";
+    private static final int MAX_VISIT_RECORDS = 4000;
+    private static final long VISIT_RETENTION_MS = 180L * 24L * 60L * 60L * 1000L;
+    private static final SparseArray<HashMap<Long, VisitInfo>> visitCache = new SparseArray<>();
+
+    private static final class VisitInfo {
+        final int count;
+        final long lastVisit;
+
+        VisitInfo(int count, long lastVisit) {
+            this.count = count;
+            this.lastVisit = lastVisit;
+        }
+    }
+
+    private static synchronized HashMap<Long, VisitInfo> visitDataFor(int account) {
+        HashMap<Long, VisitInfo> visits = visitCache.get(account);
+        if (visits != null) {
+            return visits;
+        }
+        visits = new HashMap<>();
+        String stored = MessagesController.getMainSettings(account).getString(KEY_VISITS, "");
+        for (String line : stored.split("\n")) {
+            if (line.isEmpty()) {
+                continue;
+            }
+            String[] parts = line.split(",", 3);
+            if (parts.length != 3) {
+                continue;
+            }
+            try {
+                long dialogId = Long.parseLong(parts[0]);
+                int count = Integer.parseInt(parts[1]);
+                long lastVisit = Long.parseLong(parts[2]);
+                if (dialogId != 0 && count > 0 && lastVisit > 0) {
+                    visits.put(dialogId, new VisitInfo(Math.min(count, 1000000), lastVisit));
+                }
+            } catch (NumberFormatException ignore) {
+            }
+        }
+        final int beforePrune = visits.size();
+        pruneVisitData(visits, System.currentTimeMillis());
+        if (visits.size() != beforePrune) {
+            persistVisitData(account, visits);
+        }
+        visitCache.put(account, visits);
+        return visits;
+    }
+
+    private static void persistVisitData(int account, HashMap<Long, VisitInfo> visits) {
+        if (visits.isEmpty()) {
+            MessagesController.getMainSettings(account).edit().remove(KEY_VISITS).apply();
+            return;
+        }
+        ArrayList<Long> ids = new ArrayList<>(visits.keySet());
+        Collections.sort(ids);
+        StringBuilder builder = new StringBuilder(ids.size() * 28);
+        for (Long id : ids) {
+            VisitInfo info = visits.get(id);
+            if (info != null) {
+                builder.append(id).append(',').append(info.count).append(',').append(info.lastVisit).append('\n');
+            }
+        }
+        MessagesController.getMainSettings(account).edit().putString(KEY_VISITS, builder.toString()).apply();
+    }
+
+    private static void pruneVisitData(HashMap<Long, VisitInfo> visits, long now) {
+        final long cutoff = now - VISIT_RETENTION_MS;
+        ArrayList<Long> ids = new ArrayList<>(visits.keySet());
+        for (Long id : ids) {
+            VisitInfo info = visits.get(id);
+            if (info == null || info.lastVisit < cutoff) {
+                visits.remove(id);
+            }
+        }
+        if (visits.size() <= MAX_VISIT_RECORDS) {
+            return;
+        }
+        ids = new ArrayList<>(visits.keySet());
+        Collections.sort(ids, (left, right) -> Long.compare(
+                visits.get(left).lastVisit,
+                visits.get(right).lastVisit
+        ));
+        final int removeCount = visits.size() - MAX_VISIT_RECORDS;
+        for (int i = 0; i < removeCount; i++) {
+            visits.remove(ids.get(i));
+        }
+    }
+
+    /** Called once when a normal chat becomes visible, not on every app resume. */
+    public static synchronized void recordVisit(int account, long dialogId) {
+        if (dialogId == 0) {
+            return;
+        }
+        HashMap<Long, VisitInfo> visits = visitDataFor(account);
+        long latestVisit = 0;
+        for (VisitInfo info : visits.values()) {
+            if (info != null && info.lastVisit > latestVisit) {
+                latestVisit = info.lastVisit;
+            }
+        }
+        long now = System.currentTimeMillis();
+        if (now <= latestVisit) {
+            now = latestVisit + 1;
+        }
+        VisitInfo previous = visits.get(dialogId);
+        int count = previous == null ? 1 : Math.min(1000000, previous.count + 1);
+        visits.put(dialogId, new VisitInfo(count, now));
+        pruneVisitData(visits, now);
+        visitCache.put(account, visits);
+        persistVisitData(account, visits);
+    }
+
+    /** Remove local visit metadata when the user permanently deletes a chat. */
+    public static synchronized void removeVisit(int account, long dialogId) {
+        if (dialogId == 0) {
+            return;
+        }
+        HashMap<Long, VisitInfo> visits = visitDataFor(account);
+        if (visits.remove(dialogId) != null) {
+            visitCache.put(account, visits);
+            persistVisitData(account, visits);
+        }
+    }
+
+    private static synchronized HashMap<Long, VisitInfo> visitSnapshot(int account) {
+        return new HashMap<>(visitDataFor(account));
     }
 
     /**
-     * Re-orders a folder's dialogs for "More & Last Seen". Called once the folder has been filled, so the
-     * list is already in Telegram's own order (pinned first, then newest) and this is a stable re-sort.
+     * Re-orders one folder after all of its dialogs have been collected.
+     * Pinned entries retain Telegram's pinned order. The newest user visit is
+     * placed first; the rest of the visited entries are frequency-ranked.
      */
     public static void sortDialogs(int account, MessagesController.DialogFilter filter, ArrayList<TLRPC.Dialog> dialogs) {
         if (filter == null || dialogs == null || dialogs.size() < 2) {
@@ -344,6 +479,16 @@ public class XtelChatFolders {
         }
         if (sortModeFor(account, filter) != SORT_MORE_AND_LAST_SEEN) {
             return;
+        }
+        final HashMap<Long, VisitInfo> visits = visitSnapshot(account);
+        long mostRecentDialogId = 0;
+        long mostRecentVisit = Long.MIN_VALUE;
+        for (Long id : visits.keySet()) {
+            VisitInfo info = visits.get(id);
+            if (info != null && info.lastVisit > mostRecentVisit) {
+                mostRecentVisit = info.lastVisit;
+                mostRecentDialogId = id;
+            }
         }
         try {
             Collections.sort(dialogs, (d1, d2) -> {
@@ -355,8 +500,8 @@ public class XtelChatFolders {
                 if (folder2 && !folder1) {
                     return 1;
                 }
-                final int pinned1 = filter.pinnedDialogs.get(d1.id, Integer.MIN_VALUE);
-                final int pinned2 = filter.pinnedDialogs.get(d2.id, Integer.MIN_VALUE);
+                final int pinned1 = filter.pinnedDialogs == null ? Integer.MIN_VALUE : filter.pinnedDialogs.get(d1.id, Integer.MIN_VALUE);
+                final int pinned2 = filter.pinnedDialogs == null ? Integer.MIN_VALUE : filter.pinnedDialogs.get(d2.id, Integer.MIN_VALUE);
                 if (pinned1 != Integer.MIN_VALUE && pinned2 == Integer.MIN_VALUE) {
                     return -1;
                 }
@@ -364,21 +509,31 @@ public class XtelChatFolders {
                     return 1;
                 }
                 if (pinned1 != Integer.MIN_VALUE) {
-                    // two pinned chats keep the order Telegram gave them
                     return 0;
                 }
-                final int unread1 = unreadOf(d1);
-                final int unread2 = unreadOf(d2);
-                if (unread1 != unread2) {
-                    return unread2 - unread1;
+                final boolean recent1 = d1.id == mostRecentDialogId && mostRecentDialogId != 0;
+                final boolean recent2 = d2.id == mostRecentDialogId && mostRecentDialogId != 0;
+                if (recent1 != recent2) {
+                    return recent1 ? -1 : 1;
                 }
-                final long date1 = d1.last_message_date;
-                final long date2 = d2.last_message_date;
-                if (date1 < date2) {
+                final VisitInfo visit1 = visits.get(d1.id);
+                final VisitInfo visit2 = visits.get(d2.id);
+                if (visit1 == null && visit2 != null) {
                     return 1;
                 }
-                if (date1 > date2) {
+                if (visit2 == null && visit1 != null) {
                     return -1;
+                }
+                if (visit1 != null && visit2 != null) {
+                    if (visit1.count != visit2.count) {
+                        return visit2.count - visit1.count;
+                    }
+                    if (visit1.lastVisit != visit2.lastVisit) {
+                        return Long.compare(visit2.lastVisit, visit1.lastVisit);
+                    }
+                }
+                if (d1.last_message_date != d2.last_message_date) {
+                    return Long.compare(d2.last_message_date, d1.last_message_date);
                 }
                 return 0;
             });

@@ -286,6 +286,15 @@ shutil.copy(os.path.join(FILES, "XtelForwardSheet.java"),
 print("ok  XtelForwardSheet.java added")
 CHAT = "TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java"
 replace_exact(CHAT,
+              "        super.onTransitionAnimationEnd(isOpen, backward);\n",
+              "        super.onTransitionAnimationEnd(isOpen, backward);\n"
+              "        // Count a real chat-open transition, not every Android activity resume.\n"
+              "        if (isOpen && chatMode == MODE_DEFAULT && dialog_id != 0 && !isInPreviewMode() && quickReplyShortcut == null) {\n"
+              "            org.telegram.messenger.XtelChatFolders.recordVisit(currentAccount, dialog_id);\n"
+              "            getMessagesController().sortDialogs(null);\n"
+              "            getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);\n"
+              "        }\n")
+replace_exact(CHAT,
               "        args.putBoolean(\"canSelectTopics\", true);\n"
               "        DialogsActivity fragment = new DialogsActivity(args);\n"
               "        fragment.setDelegate(ChatActivity.this);\n"
@@ -443,7 +452,8 @@ replace_exact(DIALOGS,
 replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java",
               "                getMediaDataController().cleanDraft(did, 0, false);\n",
               "                getMediaDataController().cleanDraft(did, 0, false);\n"
-              "                getMediaDataController().clearDraftOnServer(did);\n")
+              "                getMediaDataController().clearDraftOnServer(did);\n"
+              "                XtelChatFolders.removeVisit(currentAccount, did);\n")
 replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java",
               "    public void beginTransaction() {",
               "    public void clearDraftOnServer(long dialogId) {\n"
@@ -995,11 +1005,11 @@ replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessagesContro
               "                            dialogs.add(d);\n"
               "                        }\n"
               "                    }\n"
-              "                    // Xtel item 4: a folder that sorts by \"More & Last Seen\" is re-ordered here, once its\n"
-              "                    // chats are all collected. Everything else keeps Telegram's own newest-first order.\n"
-              "                    XtelChatFolders.sortDialogs(currentAccount, sortingDialogFilter, dialogs);\n"
-              "                }\n")
-print("ok  B8: a folder can sort its chats by \"More & Last Seen\"")
+              "                }\n"
+              "                // Xtel PDF-03: sort once, after this folder's full dialog set has been collected.\n"
+              "                XtelChatFolders.sortDialogs(currentAccount, sortingDialogFilter, dialogs);\n"
+              "            }\n")
+print("ok  PDF-03: stable per-folder visit-frequency sort after collection")
 
 replace_exact(DIALOGS,
               "import org.telegram.messenger.XiaomiUtilities;\n",
@@ -1065,8 +1075,9 @@ print("ok  B8: icon-only folder tabs with the folder name in the top bar")
 replace_exact(DIALOGS,
               "                    final MessagesController.DialogFilter finalFilter = filter;\n",
               "                    final MessagesController.DialogFilter finalFilter = filter;\n"
-              "                    // Xtel item 4: which sort mode this folder is on right now\n"
-              "                    final boolean xtelSortMoreAndLastSeen = dialogFilter != null && XtelChatFolders.sortModeFor(currentAccount, dialogFilter) == XtelChatFolders.SORT_MORE_AND_LAST_SEEN;\n")
+              "                    final MessagesController.DialogFilter xtelSortFilter = dialogFilter != null ? dialogFilter : findDefaultDialogFilter();\n"
+              "                    // Xtel PDF-03: current per-folder visit sort mode, including All Chats\n"
+              "                    final boolean xtelSortMoreAndLastSeen = xtelSortFilter != null && XtelChatFolders.sortModeFor(currentAccount, xtelSortFilter) == XtelChatFolders.SORT_MORE_AND_LAST_SEEN;\n")
 replace_exact(DIALOGS,
               "                            .addIf(hasUnread, R.drawable.msg_markread, LocaleController.getString(R.string.MarkAllAsRead), () -> {\n"
               "                                markDialogsAsRead(dialogs);\n"
@@ -1074,12 +1085,12 @@ replace_exact(DIALOGS,
               "                            .addIf(hasUnread, R.drawable.msg_markread, LocaleController.getString(R.string.MarkAllAsRead), () -> {\n"
               "                                markDialogsAsRead(dialogs);\n"
               "                            })\n"
-              "                            .addIf(dialogFilter != null, xtelSortMoreAndLastSeen ? R.drawable.menu_sort_date : R.drawable.msg_markunread, LocaleController.getString(xtelSortMoreAndLastSeen ? R.string.XtelSortNewest : R.string.XtelSortMoreAndLastSeen), () -> {\n"
+              "                            .addIf(xtelSortFilter != null, xtelSortMoreAndLastSeen ? R.drawable.menu_sort_date : R.drawable.msg_markunread, LocaleController.getString(xtelSortMoreAndLastSeen ? R.string.XtelSortNewest : R.string.XtelSortMoreAndLastSeen), () -> {\n"
               "                                final int xtelSort = xtelSortMoreAndLastSeen ? XtelChatFolders.SORT_NEWEST : XtelChatFolders.SORT_MORE_AND_LAST_SEEN;\n"
-              "                                XtelChatFolders.rememberSortMode(currentAccount, dialogFilter, xtelSort);\n"
+              "                                XtelChatFolders.rememberSortMode(currentAccount, xtelSortFilter, xtelSort);\n"
               "                                getMessagesController().sortDialogs(null);\n"
               "                                getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);\n"
-              "                                BulletinFactory.of(DialogsActivity.this).createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(xtelSort == XtelChatFolders.SORT_NEWEST ? R.string.XtelSortNewestDone : R.string.XtelSortUnreadDone)).show();\n"
+              "                                BulletinFactory.of(DialogsActivity.this).createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(xtelSort == XtelChatFolders.SORT_NEWEST ? R.string.XtelSortNewestDone : R.string.XtelSortMoreAndLastSeenDone)).show();\n"
               "                            })\n"
               "                            .addIf(dialogFilter != null && !dialogs.isEmpty(), R.drawable.msg_mute_period, LocaleController.getString(R.string.MuteForPopup), () -> {\n"
               "                                if (getParentActivity() == null) {\n"
@@ -1203,6 +1214,7 @@ replace_exact(STRINGS,
               '    <string name="XtelSortMoreAndLastSeen">Sort: More &amp; Last Seen</string>\n'
               '    <string name="XtelSortNewest">Sort: newest message</string>\n'
               '    <string name="XtelSortUnreadDone">Folder now sorts by unread chats first</string>\n'
+              '    <string name="XtelSortMoreAndLastSeenDone">Folder now puts your latest visit first, then your most visited chats</string>\n'
               '    <string name="XtelSortNewestDone">Folder now sorts by the newest message</string>\n'
               '    <string name="XtelShowFolderNames">Show folder names</string>\n'
               '    <string name="XtelShowOnlyIcons">Show only folder icons</string>\n'
@@ -1476,7 +1488,7 @@ print("ok  B8: ready-made chat folders")
 # 29. B12: three Xtel launcher icon themes (gold, bronze, purple), using the generated Xtel foreground.
 ICON_CONTROLLER = "TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java"
 replace_exact(ICON_CONTROLLER,
-              '        AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground, R.string.AppIconAqua),\n',
+              '        AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconAqua),\n',
               '        AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground, R.string.AppIconAqua),\n'
               '        GOLD("GoldIcon", R.drawable.xtel_gold_icon_bg, R.mipmap.icon_foreground, R.string.AppIconGold),\n'
               '        BRONZE("BronzeIcon", R.drawable.xtel_bronze_icon_bg, R.mipmap.icon_foreground, R.string.AppIconBronze),\n'
