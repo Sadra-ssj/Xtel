@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 30 - B12 launcher themes and B13 avatar actions
+# build marker: stage 39 - B6 buffered-playback cancellation
 
 on:
   workflow_dispatch:
