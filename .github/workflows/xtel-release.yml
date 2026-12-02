@@ -307,7 +307,8 @@ jobs:
           - Xtel-arm64-v8a.apk - for modern 64-bit phones (most devices)
           - Xtel-armeabi-v7a.apk - for older 32-bit phones
           EOF
-          gh release create "$TAG" apks/*.apk --repo "$GITHUB_REPOSITORY" \
+          # Tag the release at the exact source commit used by this workflow run.
+          gh release create "$TAG" apks/*.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Xtel $TAG" --notes-file notes.md
 
       - name: Publish the release step result to the ci-log branch and to main/ci
