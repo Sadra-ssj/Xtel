@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 42 - B6 all requeue paths guarded
+# build marker: stage 43 - B6 close/cancel ordering
 
 on:
   workflow_dispatch:

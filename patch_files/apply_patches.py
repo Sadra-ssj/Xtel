@@ -1937,6 +1937,91 @@ replace_exact("TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell
               "                        FileLoader.getInstance(currentAccount).cancelLoadFile(documentAttach);\n"
               "                    } else if (\n"
               "                        currentMessageObject.type == MessageObject.TYPE_TEXT ||")
+
+replace_exact(STREAM,
+              "        synchronized (cancelLock) {\n"
+              "            if (downloadCancelled) {\n"
+              "                return;\n"
+              "            }\n",
+              "        synchronized (cancelLock) {\n"
+              "            if (!opened || downloadCancelled) {\n"
+              "                return;\n"
+              "            }\n")
+replace_exact(STREAM,
+              "                            if (downloadCancelled) {\n"
+              "                                latch = null;\n",
+              "                            if (downloadCancelled || !opened) {\n"
+              "                                latch = null;\n")
+replace_exact(STREAM,
+              "                        if (downloadCancelled) {\n"
+              "                            continue;\n",
+              "                        if (downloadCancelled || !opened) {\n"
+              "                            continue;\n")
+replace_exact(STREAM,
+              "                                    if (!downloadCancelled && loadOperation.isFinished() && !currentFile.exists()) {\n",
+              "                                    if (opened && !downloadCancelled && loadOperation.isFinished() && !currentFile.exists()) {\n")
+replace_exact(STREAM,
+              "    public void close() {\n"
+              "        FileLog.e(\"FileStreamLoadOperation \" + document.id + \" close me=\" + this);\n"
+              "        if (loadOperation != null) {\n"
+              "            loadOperation.removeStreamListener(this);\n"
+              "        }\n"
+              "        if (file != null) {\n"
+              "            try {\n"
+              "                file.close();\n"
+              "            } catch (Exception e) {\n"
+              "                FileLog.e(e);\n"
+              "            }\n"
+              "            file = null;\n"
+              "        }\n"
+              "        uri = null;\n"
+              "        allStreams.remove(document.id, this);\n"
+              "        if (opened) {\n"
+              "            opened = false;\n"
+              "            transferEnded();\n"
+              "        }\n"
+              "        if (countDownLatch != null) {\n"
+              "         //   FileLog.d(\"FileStreamLoadOperation count down\");\n"
+              "            countDownLatch.countDown();\n"
+              "            countDownLatch = null;\n"
+              "        }\n"
+              "    }\n",
+              "    public void close() {\n"
+              "        FileLog.e(\"FileStreamLoadOperation \" + document.id + \" close me=\" + this);\n"
+              "        boolean wasOpened;\n"
+              "        synchronized (cancelLock) {\n"
+              "            wasOpened = opened;\n"
+              "            opened = false;\n"
+              "        }\n"
+              "        if (wasOpened) {\n"
+              "            transferEnded();\n"
+              "        }\n"
+              "        if (loadOperation != null) {\n"
+              "            loadOperation.removeStreamListener(this);\n"
+              "        }\n"
+              "        if (file != null) {\n"
+              "            try {\n"
+              "                file.close();\n"
+              "            } catch (Exception e) {\n"
+              "                FileLog.e(e);\n"
+              "            }\n"
+              "            file = null;\n"
+              "        }\n"
+              "        uri = null;\n"
+              "        allStreams.remove(document.id, this);\n"
+              "        if (countDownLatch != null) {\n"
+              "         //   FileLog.d(\"FileStreamLoadOperation count down\");\n"
+              "            countDownLatch.countDown();\n"
+              "            countDownLatch = null;\n"
+              "        }\n"
+              "    }\n")
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java",
+              "                        org.telegram.messenger.FileStreamLoadOperation.cancelStreamDownload(currentAccount, documentAttach.id);\n"
+              "                        FileLoader.getInstance(currentAccount).cancelLoadFile(documentAttach);\n",
+              "                        if (documentAttach != null) {\n"
+              "                            org.telegram.messenger.FileStreamLoadOperation.cancelStreamDownload(currentAccount, documentAttach.id);\n"
+              "                        }\n"
+              "                        FileLoader.getInstance(currentAccount).cancelLoadFile(documentAttach);\n")
 print("ok  B6: buffered boundary, all stream requeue paths guarded, account-scoped cancel")
 print("ok  B6: buffered playback boundary, synchronized cancel, and no stream requeue after explicit cancel")
 print("ok  B6: buffered playback boundary, synchronized cancel, and no stream requeue after explicit cancel")
