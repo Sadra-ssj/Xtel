@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 23 - square-profile grid, ghost preview and the folder name of an icon tab
+# build marker: stage 24 - fix the build of stage 23 (ConnectionsManager moved to org.telegram.tgnet)
 
 on:
   workflow_dispatch:

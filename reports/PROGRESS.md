@@ -46,11 +46,17 @@
 | [stage-20](stage-20-ready-made-folders.md) | 2026-12-01 | کامیت جاری | B8 بخش ۱: هفت فولدر آماده در صفحهٔ Folders (Users/Groups/Supergroups/Channels/Bots/Favourites/Owner) + باریک‌کردن محلی سوپرگروه/فِیوریت/اونر در `includesDialog` | ۴، ۲۲ |
 | [stage-21](stage-21-folder-sort-and-icon-tabs.md) | 2026-12-01 | کامیت جاری | B8 بخش ۲: Sort هر فولدر «More & Last Seen» / «newest message» + لنگر شدن لیست هنگام پیام تازه + منوی فولدر (Sort، Mute for…) + تب‌های آیکونی با نام فولدر در نوار بالا | ۴، ۲۲ |
 | [stage-22](stage-22-icon-tabs-keep-name.md) | 2026-12-01 | کامیت جاری | B8: تب آیکونی نام کامل فولدر را روی `Tab.title` نگه می‌دارد (خواندهٔ TalkBack و حالت ویرایش) و فقط گلیف را می‌کشد؛ گلیف/حالت آیکونی با `setXtelFolderGlyph` هم‌زمان و عرضِ گلیف در `allTabsWidth` اصلاح شد | ۴، ۲۲ |
-| [stage-23](stage-23-grid-and-ghost-mode.md) | 2026-12-02 | کامیت جاری | B9: مدل Grid (پروفایل مربعی + نام زیر تصویر + بج نخوانده) با خواندن ردیف‌های همان لیست، کلید Layout در منوی فولدر، Ghost Mode با شیت ۲۰ پیامی بدون Seen، رفع نام اشتباه فولدر در نوار بالا هنگام عوض‌کردن تب، و حذف Contacts/Calls/New Group از منوی سه‌نقطه | ۴، ۵ |
+| [stage-24](stage-24-build-fix-ghost-preview.md) | 2026-12-02 | کامیت جاری | رفع شکست بیلد `#27` (`46836890889`): `ConnectionsManager` در ۱۳.۴.۰ در `org.telegram.tgnet` است؛ ایمپورت `XtelGhostPreview` اصلاح شد، اسپن و ایمپورت‌های اضافی حذف شدند، شرط بی‌معنی ستون‌های گرید ساده شد، و همهٔ امضاها/کلیدهای ریسورس دوباره با سورس ۱۳.۴.۰ تطبیق داده شدند | ۴، ۵ |
+| [stage-23](stage-23-grid-and-ghost-mode.md) | 2026-12-02 | B9: مدل Grid (پروفایل مربعی + نام زیر تصویر + بج نخوانده) با خواندن ردیف‌های همان لیست، کلید Layout در منوی فولدر، Ghost Mode با شیت ۲۰ پیامی بدون Seen، رفع نام اشتباه فولدر در نوار بالا هنگام عوض‌کردن تب، و حذف Contacts/Calls/New Group از منوی سه‌نقطه | ۴، ۵ |
 | [stage-19](stage-19-unified-bubble-width.md) | 2026-12-01 | `eee4f34` | تعمیر B5: یک منبع واحد عرض در `XtelFullWidth`، رفع بیرون‌زدگی متن/ریپلای، مدیا با نسبت واقعی و سقف ارتفاع، رفع شکست پچ روی master ۱۳.۴.۰، حذف کف ۱۶۰dp حباب (صفحهٔ تقسیم‌شده) + اسکریپت `tools/check_full_width.py` و رفع شکست بیلد روی AGP 9 (D10) | ۹ |
 
-## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-02, stage-23)
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-02, stage-24)
 
+- **stage-24 — بیلد `#27` قرمز شد و رفع شد:** ران `46836890889` روی `ac38139` در
+  `compileReleaseJavaWithJavac` شکست؛ تنها خطا `ConnectionsManager` در `XtelGhostPreview` بود که در
+  تلگرام ۱۳.۴.۰ به `org.telegram.tgnet` منتقل شده. ایمپورت اصلاح شد، بخش اسپن/ایمپورت‌های اضافی حذف و
+  محاسبهٔ ستون‌های گرید ساده شد. `ALL PATCHES APPLIED`، `javalang` parse ok (شش فایل)، زیپ ۵۳ ورودی
+  `up to date`؛ ران تازهٔ CI در انتظار است.
 - **stage-23 — B9 (مورد ۵) پیاده شد:** `XtelGridView` (پروفایل مربعی، نام زیر تصویر، بج نخوانده)
   ردیف‌های خود لیست را می‌خواند تا دو چیدمان اختلاف نکنند؛ «Layout: grid/list» در منوی فولدر؛
   Ghost Mode با سوییچ در Xtel Settings و شیت `XtelGhostPreview` (تا ۲۰ پیام، بدون Seen، فقط روی بج

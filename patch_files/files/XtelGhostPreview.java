@@ -1,18 +1,13 @@
 package org.telegram.ui;
 
-import android.content.DialogInterface;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextUtils;
-import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
-import org.telegram.messenger.ConnectionsManager;
 import org.telegram.messenger.DialogObject;
+import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
@@ -20,6 +15,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -80,7 +76,7 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
             MessagesController.getInstance(currentAccount).loadMessages(dialogId, 0, false, MAX_MESSAGES,
                     0, 0, true, 0, classGuid, 2, 0, 0, 0, 0, 0, false);
         } catch (Exception e) {
-            org.telegram.messenger.FileLog.e(e);
+            FileLog.e(e);
             finish();
         }
     }
@@ -196,18 +192,8 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
                             : "";
                 }
 
-                final SpannableStringBuilder line = new SpannableStringBuilder();
-                line.append(sender).append(": ");
-                final int start = line.length();
-                line.append(text == null ? "" : text);
-                try {
-                    line.setSpan(new ForegroundColorSpan(Theme.getColor(Theme.key_dialogTextBlack)),
-                            start, line.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                } catch (Exception ignore) {
-                }
-
                 final TextView rowText = new TextView(fragment.getParentActivity());
-                rowText.setText(line);
+                rowText.setText(sender + ": " + (text == null ? "" : text));
                 rowText.setTextSize(14);
                 rowText.setPadding(AndroidUtilities.dp(16), AndroidUtilities.dp(5), AndroidUtilities.dp(16), AndroidUtilities.dp(5));
                 rowText.setTextColor(Theme.getColor(Theme.key_dialogTextBlack));

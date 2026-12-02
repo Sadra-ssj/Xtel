@@ -65,10 +65,8 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
         avatarDrawable.setRoundRadius(AndroidUtilities.dp(14));
         ThemeBind.backgroundColor(this, Theme.key_windowBackgroundWhite);
 
-        int columns = 3;
-        if (AndroidUtilities.displaySize.x > 0 && AndroidUtilities.dp(112) > 0) {
-            columns = Math.max(2, Math.min(4, (int) (AndroidUtilities.displaySize.x / (float) AndroidUtilities.dp(112))));
-        }
+        // two columns on a narrow screen, up to four on a tablet; 112dp is the narrowest tile that still fits a name
+        final int columns = Math.max(2, Math.min(4, AndroidUtilities.displaySize.x / AndroidUtilities.dp(112)));
 
         adapter = new GridAdapter();
         listView = new RecyclerListView(context);
