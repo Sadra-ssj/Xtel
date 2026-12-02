@@ -26,6 +26,9 @@ jobs:
           set -e
           python3 -m py_compile patch_files/apply_patches.py
           python3 patch_files/make_zip.py
+          cp Xtel-patch.zip "$RUNNER_TEMP/xtel-patch-first.zip"
+          python3 patch_files/make_zip.py
+          cmp "$RUNNER_TEMP/xtel-patch-first.zip" Xtel-patch.zip
           python3 patch_files/make_zip.py --check
           mkdir patch
           unzip -q Xtel-patch.zip -d patch
