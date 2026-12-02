@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
@@ -62,3 +62,16 @@ jobs:
               assert f"org.telegram.messenger.{alias}" in manifest, alias
           print(f"Validated {len(files)} XML resources and all three launcher aliases.")
           PY
+
+      - name: Commit the regenerated patch archive
+        run: |
+          set -e
+          git config user.name "Xtel CI"
+          git config user.email "ci@xtel.local"
+          git add Xtel-patch.zip
+          if git diff --cached --quiet; then
+            echo "Xtel-patch.zip is already synchronized"
+            exit 0
+          fi
+          git commit -m "ci: synchronize Xtel-patch.zip with patch_files"
+          git push origin "HEAD:$GITHUB_REF_NAME"
