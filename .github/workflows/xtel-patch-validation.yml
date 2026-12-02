@@ -1,0 +1,64 @@
+name: Xtel patch validation
+
+on:
+  push:
+    branches: [feature/b8-chat-folders-sort]
+    paths:
+      - "patch_files/**"
+      - ".github/workflows/xtel-patch-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Apply and validate Xtel patch set
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check patcher syntax and archive consistency
+        run: |
+          set -e
+          python3 -m py_compile patch_files/apply_patches.py
+          python3 patch_files/make_zip.py
+          python3 patch_files/make_zip.py --check
+          mkdir patch
+          unzip -q Xtel-patch.zip -d patch
+          test -f patch/apply_patches.py
+          test -f patch/files/special_elite.ttf
+
+      - name: Clone the same upstream source used by release builds
+        run: git clone --depth 1 --recursive --shallow-submodules https://github.com/DrKLO/Telegram.git src
+
+      - name: Apply every Xtel patch with exact-match guards
+        run: python3 patch_files/apply_patches.py src patch_files/files
+
+      - name: Validate generated launcher resources and manifest XML
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          root = pathlib.Path("src/TMessagesProj/src/main")
+          files = [
+              root / "AndroidManifest.xml",
+              root / "res/values/strings.xml",
+          ]
+          for color in ("gold", "bronze", "purple"):
+              files.extend([
+                  root / f"res/drawable/xtel_{color}_icon_bg.xml",
+                  root / f"res/mipmap/xtel_{color}_launcher.xml",
+                  root / f"res/mipmap/xtel_{color}_launcher_round.xml",
+                  root / f"res/mipmap-anydpi-v26/xtel_{color}_launcher.xml",
+                  root / f"res/mipmap-anydpi-v26/xtel_{color}_launcher_round.xml",
+              ])
+          for path in files:
+              ET.parse(path)
+          manifest = (root / "AndroidManifest.xml").read_text(encoding="utf-8")
+          for alias in ("GoldIcon", "BronzeIcon", "PurpleIcon"):
+              assert f"org.telegram.messenger.{alias}" in manifest, alias
+          print(f"Validated {len(files)} XML resources and all three launcher aliases.")
+          PY
