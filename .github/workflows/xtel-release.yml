@@ -1,15 +1,15 @@
 name: Xtel release build
-# build marker: stage 25 - Plus Messenger's Message details in the message menu
+# build marker: stage 30 - B12 launcher themes and B13 avatar actions
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/b8-chat-folders-sort]
     paths:
       - .github/workflows/xtel-release.yml
 
 concurrency:
-  group: xtel-release-build
+  group: xtel-release-build-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
