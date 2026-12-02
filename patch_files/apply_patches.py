@@ -1399,6 +1399,83 @@ print("ok  B9: the 3-dot menu no longer repeats Contacts, Calls and New Group")
 print("ok  B3: XtelSettingsActivity + Settings row + side menu")
 
 print("ok  B3: XtelSettingsActivity + Settings row + side menu")
+# 19. Xtel item 6: Plus Messenger's "Message details" in the message menu. Telegram only has
+# OPTION_VIEW_STATISTICS, which loads the admin-only statistics sheet, so a normal reader can never
+# see the views/forwards/comments of a channel post. The item is added in fillMessageMenu (any channel
+# message that already has a counter), handled in processSelectedOption, and drawn by a small helper that
+# reads only the counters the list downloaded - no extra request, no new permission.
+replace_exact("TMessagesProj/src/main/res/values/strings.xml",
+              '    <string name="Views_other">%1$s views</string>\n',
+              '    <string name="Views_other">%1$s views</string>\n'
+              '    <string name="XtelMessageDetails">Message details</string>\n'
+              '    <string name="XtelMessageDetailsViews">Views: %1$s</string>\n'
+              '    <string name="XtelMessageDetailsForwards">Forwards: %1$s</string>\n'
+              '    <string name="XtelMessageDetailsComments">Comments: %1$s</string>\n'
+              '    <string name="XtelMessageDetailsEmpty">No views or forwards yet.</string>\n')
+replace_exact(CHAT,
+              "    public final static int OPTION_GIFT_ONCHAIN_OFFER_DECLINE = 119;\n",
+              "    public final static int OPTION_GIFT_ONCHAIN_OFFER_DECLINE = 119;\n"
+              "    /** Xtel item 6: Plus Messenger's message details (Telegram only has the admin-only\n"
+              "     *  statistics sheet, OPTION_VIEW_STATISTICS) */\n"
+              "    public final static int OPTION_XTEL_MESSAGE_DETAILS = 120;\n")
+replace_exact(CHAT,
+              "        final @DrawableRes int deleteIconRes;\n",
+              "        // Xtel item 6: Plus Messenger's \"Message details\": views, forwards and comments of a channel\n"
+              "        // post, readable without admin rights. The counters come from the message the list already has,\n"
+              "        // so opening it sends no request.\n"
+              "        if (!isEphemeral && chatMode == MODE_DEFAULT && currentChat != null && ChatObject.isChannel(currentChat) &&\n"
+              "                selectedObject != null && !selectedObject.isSponsored() && !selectedObject.isSending() && selectedObject.getId() > 0 &&\n"
+              "                (message.messageOwner.views != 0 || message.messageOwner.forwards != 0 || selectedObject.getRepliesCount() > 0)) {\n"
+              "            items.add(LocaleController.getString(R.string.XtelMessageDetails));\n"
+              "            options.add(OPTION_XTEL_MESSAGE_DETAILS);\n"
+              "            icons.add(R.drawable.msg_info);\n"
+              "        }\n\n"
+              "        final @DrawableRes int deleteIconRes;\n")
+replace_exact(CHAT,
+              "            case OPTION_REPORT_CHAT: {\n",
+              "            case OPTION_XTEL_MESSAGE_DETAILS: {\n"
+              "                if (selectedObject != null && selectedObject.messageOwner != null) {\n"
+              "                    showXtelMessageDetails(selectedObject);\n"
+              "                }\n"
+              "                break;\n"
+              "            }\n"
+              "            case OPTION_REPORT_CHAT: {\n")
+replace_exact(CHAT,
+              "    public void fillMessageMenu(\n",
+              "    /** Xtel item 6: Plus Messenger's \"Message details\": the counters of a channel post, taken\n"
+              "     *  from the message already in the list. Telegram's own view statistics need admin rights, so\n"
+              "     *  a reader could never see them.\n"
+              "     */\n"
+              "    private void showXtelMessageDetails(MessageObject messageObject) {\n"
+              "        if (getParentActivity() == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        final int views = Math.max(0, messageObject.messageOwner.views);\n"
+              "        final int forwards = Math.max(0, messageObject.messageOwner.forwards);\n"
+              "        final int comments = Math.max(0, messageObject.getRepliesCount());\n"
+              "        final String details;\n"
+              "        if (views == 0 && forwards == 0 && comments == 0) {\n"
+              "            details = LocaleController.getString(R.string.XtelMessageDetailsEmpty);\n"
+              "        } else {\n"
+              "            final StringBuilder builder = new StringBuilder();\n"
+              "            builder.append(LocaleController.formatString(R.string.XtelMessageDetailsViews, Integer.toString(views)));\n"
+              "            if (forwards != 0) {\n"
+              "                builder.append('\\n').append(LocaleController.formatString(R.string.XtelMessageDetailsForwards, Integer.toString(forwards)));\n"
+              "            }\n"
+              "            if (comments != 0) {\n"
+              "                builder.append('\\n').append(LocaleController.formatString(R.string.XtelMessageDetailsComments, Integer.toString(comments)));\n"
+              "            }\n"
+              "            details = builder.toString();\n"
+              "        }\n"
+              "        final AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);\n"
+              "        builder.setTitle(LocaleController.getString(R.string.XtelMessageDetails));\n"
+              "        builder.setMessage(details);\n"
+              "        builder.setPositiveButton(LocaleController.getString(R.string.OK), null);\n"
+              "        showDialog(builder.create());\n"
+              "    }\n\n"
+              "    public void fillMessageMenu(\n")
+print("ok  B10: Plus Messenger's Message details in the message menu")
+
 print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")
 print("ok  B5: full-width messages with an Xtel Settings switch")

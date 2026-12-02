@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 24 - fix the build of stage 23 (ConnectionsManager moved to org.telegram.tgnet)
+# build marker: stage 25 - Plus Messenger's Message details in the message menu
 
 on:
   workflow_dispatch:
