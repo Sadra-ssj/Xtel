@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 39 - B6 buffered-playback cancellation
+# build marker: stage 40 - B6 cancel/read race guard
 
 on:
   workflow_dispatch:
