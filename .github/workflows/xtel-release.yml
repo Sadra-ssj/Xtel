@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 41 - B6 patcher escaping correction
+# build marker: stage 42 - B6 all requeue paths guarded
 
 on:
   workflow_dispatch:

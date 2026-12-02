@@ -1725,6 +1725,7 @@ print("ok  B13: avatar Share / Copy / Direct Share menu")
 
 
 
+
 # 31. B6: cancel network streaming at the user's request, but let ExoPlayer
 # consume only the contiguous bytes that were already downloaded at that instant.
 STREAM = "TMessagesProj/src/main/java/org/telegram/messenger/FileStreamLoadOperation.java"
@@ -1744,17 +1745,40 @@ replace_exact(STREAM,
               "    private volatile boolean downloadCancelled;\n"
               "    private volatile long cancelledEndOffset = -1;\n")
 replace_exact(STREAM,
-              "        currentOffset = dataSpec.position;\n",
+              "        allStreams.put(document.id, this);\n"
+              "        currentOffset = dataSpec.position;\n"
+              "        requestedLength = dataSpec.length;\n"
+              "        loadOperation = FileLoader.getInstance(currentAccount).loadStreamFile(this, document, null, parentObject, currentOffset, false, getCurrentPriority());\n"
+              "        bytesTransferred = 0;\n"
+              "        bytesRemaining = document.size - dataSpec.position;\n"
+              "        if (requestedLength != C.LENGTH_UNSET) {\n"
+              "            bytesRemaining = Math.min(bytesRemaining, requestedLength - bytesTransferred);\n"
+              "        }\n"
+              "        opened = true;\n",
+              "        currentOffset = dataSpec.position;\n"
+              "        requestedLength = dataSpec.length;\n"
               "        downloadCancelled = false;\n"
               "        cancelledEndOffset = -1;\n"
-              "        currentOffset = dataSpec.position;\n")
+              "        bytesTransferred = 0;\n"
+              "        bytesRemaining = document.size - dataSpec.position;\n"
+              "        if (requestedLength != C.LENGTH_UNSET) {\n"
+              "            bytesRemaining = Math.min(bytesRemaining, requestedLength - bytesTransferred);\n"
+              "        }\n"
+              "        opened = true;\n"
+              "        synchronized (cancelLock) {\n"
+              "            allStreams.put(document.id, this);\n"
+              "            loadOperation = FileLoader.getInstance(currentAccount).loadStreamFile(this, document, null, parentObject, currentOffset, false, getCurrentPriority());\n"
+              "        }\n")
+replace_exact(STREAM,
+              "        allStreams.remove(document.id);\n",
+              "        allStreams.remove(document.id, this);\n")
 replace_exact(STREAM,
               "    @Override\n"
               "    public int read(byte[] buffer, int offset, int readLength) throws IOException {\n",
               "    /** Stops further network requests while preserving the already downloaded contiguous buffer. */\n"
-              "    public static void cancelStreamDownload(long documentId) {\n"
+              "    public static void cancelStreamDownload(int account, long documentId) {\n"
               "        FileStreamLoadOperation stream = allStreams.get(documentId);\n"
-              "        if (stream != null) {\n"
+              "        if (stream != null && stream.currentAccount == account) {\n"
               "            stream.cancelDownload();\n"
               "        }\n"
               "    }\n\n"
@@ -1858,7 +1882,35 @@ replace_exact(STREAM,
               "                                countDownLatch = null;\n"
               "                            }\n"
               "                        }\n"
+              "                        if (downloadCancelled) {\n"
+              "                            continue;\n"
+              "                        }\n"
               "                    }\n")
+replace_exact(STREAM,
+              "                            } catch (Throwable e) {\n"
+              "                                if (loadOperation.isFinished() && !currentFile.exists()) {\n"
+              "                                    FileLoader.getInstance(currentAccount).cancelLoadFile(loadOperation.getFileName());\n"
+              "                                    FileLoadOperation newLoadOperation = FileLoader.getInstance(currentAccount).loadStreamFile(this, document, null, parentObject, currentOffset, false, getCurrentPriority());\n"
+              "                                    if (this.loadOperation != newLoadOperation) {\n"
+              "//                            FileLog.e(\"FileStreamLoadOperation \" + document.id + \" read: changed operation!\");\n"
+              "                                        this.loadOperation.removeStreamListener(this);\n"
+              "                                        this.loadOperation = newLoadOperation;\n"
+              "                                    }\n"
+              "                                }\n"
+              "                            }\n",
+              "                            } catch (Throwable e) {\n"
+              "                                synchronized (cancelLock) {\n"
+              "                                    if (!downloadCancelled && loadOperation.isFinished() && !currentFile.exists()) {\n"
+              "                                        FileLoader.getInstance(currentAccount).cancelLoadFile(loadOperation.getFileName());\n"
+              "                                        FileLoadOperation newLoadOperation = FileLoader.getInstance(currentAccount).loadStreamFile(this, document, null, parentObject, currentOffset, false, getCurrentPriority());\n"
+              "                                        if (this.loadOperation != newLoadOperation) {\n"
+              "//                                        FileLog.e(\"FileStreamLoadOperation \" + document.id + \" read: changed operation!\");\n"
+              "                                            this.loadOperation.removeStreamListener(this);\n"
+              "                                            this.loadOperation = newLoadOperation;\n"
+              "                                        }\n"
+              "                                    }\n"
+              "                                }\n"
+              "                            }\n")
 replace_exact(STREAM,
               "                if (!opened) {\n"
               "//                    FileLog.e(\"FileStreamLoadOperation \" + document.id + \" read return, not opened\");\n"
@@ -1881,10 +1933,11 @@ replace_exact("TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell
               "                        FileLoader.getInstance(currentAccount).cancelLoadFile(documentAttach);\n"
               "                    } else if (\n"
               "                        currentMessageObject.type == MessageObject.TYPE_TEXT ||",
-              "                        org.telegram.messenger.FileStreamLoadOperation.cancelStreamDownload(documentAttach.id);\n"
+              "                        org.telegram.messenger.FileStreamLoadOperation.cancelStreamDownload(currentAccount, documentAttach.id);\n"
               "                        FileLoader.getInstance(currentAccount).cancelLoadFile(documentAttach);\n"
               "                    } else if (\n"
               "                        currentMessageObject.type == MessageObject.TYPE_TEXT ||")
+print("ok  B6: buffered boundary, all stream requeue paths guarded, account-scoped cancel")
 print("ok  B6: buffered playback boundary, synchronized cancel, and no stream requeue after explicit cancel")
 print("ok  B6: buffered playback boundary, synchronized cancel, and no stream requeue after explicit cancel")
 print("ok  B6: buffered playback boundary and no stream requeue after explicit cancel")
