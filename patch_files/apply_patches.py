@@ -1232,6 +1232,9 @@ shutil.copy(os.path.join(FILES, "XtelGridView.java"),
 shutil.copy(os.path.join(FILES, "XtelGhostPreview.java"),
             path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "XtelGhostPreview.java"))
 print("ok  B9: XtelGridView.java + XtelGhostPreview.java added")
+shutil.copy(os.path.join(FILES, "xtel_preview.xml"),
+            path("TMessagesProj", "src", "main", "res", "drawable", "xtel_preview.xml"))
+print("ok  PDF-04: separate preview icon added to the grid")
 
 replace_exact(STRINGS,
               '    <string name="XtelMute2Days">Mute for 2 days</string>\n',
@@ -1243,7 +1246,8 @@ replace_exact(STRINGS,
               '    <string name="XtelGhostPreviewInfo">Not marked as seen - open the chat to mark it as read.</string>\n'
               '    <string name="XtelGhostPreviewEmpty">No messages to preview</string>\n'
               '    <string name="XtelGhostPreviewMedia">Media</string>\n'
-              '    <string name="XtelGhostOpenChat">Open chat</string>\n')
+              '    <string name="XtelGhostOpenChat">Open chat</string>\n'
+              '    <string name="XtelPreviewMessages">Preview messages</string>\n')
 print("ok  B9: strings for the grid, Ghost Mode and the preview")
 
 # the tap area of the unread counter, so a tap there can open the preview instead of the chat
@@ -1342,6 +1346,10 @@ replace_exact(DIALOGS,
               "                        @Override\n"
               "                        public void xtelOpenDialog(long dialogId) {\n"
               "                            openXtelDialog(dialogId);\n"
+              "                        }\n\n"
+              "                        @Override\n"
+              "                        public void xtelPreviewDialog(long dialogId) {\n"
+              "                            XtelGhostPreview.show(DialogsActivity.this, dialogId);\n"
               "                        }\n"
               "                    });\n"
               "                    page.addView(page.xtelGridView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));\n"

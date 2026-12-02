@@ -32,3 +32,9 @@
 
 ## مرحلهٔ ۵ — حرکت به مورد بعدی
 پس از سبزشدن CI، PDF-03 بسته می‌شود. نوبت بعدی PDF-04 است: بازطراحی List/Grid و Ghost Preview با رفتار بدون Seen و رفع clipping.
+
+
+## نتیجهٔ پس از commit
+- Patch validation run `46988457001` (run 17) سبز شد: مولد آیکون، `py_compile`، clone upstream، اعمال exact-match تمام پچ‌ها و اعتبارسنجی منابع/manifest موفق شدند.
+- Release build run `46988457115` (run 40) در زمان ثبت این یادداشت هنوز در مرحلهٔ clone/build بود؛ موفقیت APK هنوز اعلام نمی‌شود.
+- خطای قبلی B12 با حفظ anchor اصلی upstream و تغییر فقط replacement حل شد.

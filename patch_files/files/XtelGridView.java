@@ -1,12 +1,14 @@
 package org.telegram.ui;
 
 import android.content.Context;
+import android.graphics.PorterDuff;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,6 +18,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.TLRPC;
@@ -49,6 +53,8 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
         TLRPC.Dialog xtelDialogAt(int row);
 
         void xtelOpenDialog(long dialogId);
+
+        void xtelPreviewDialog(long dialogId);
     }
 
     private final int currentAccount;
@@ -65,8 +71,8 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
         avatarDrawable.setRoundRadius(AndroidUtilities.dp(14));
         ThemeBind.backgroundColor(this, Theme.key_windowBackgroundWhite);
 
-        // two columns on a narrow screen, up to four on a tablet; 112dp is the narrowest tile that still fits a name
-        final int columns = Math.max(2, Math.min(4, AndroidUtilities.displaySize.x / AndroidUtilities.dp(112)));
+        // Four columns on phones, five on wider screens; the 80dp target keeps names readable.
+        final int columns = columnsForWidth(AndroidUtilities.displaySize.x);
 
         adapter = new GridAdapter();
         listView = new RecyclerListView(context);
@@ -81,6 +87,22 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
         refresh();
     }
 
+    private int columnsForWidth(int widthPx) {
+        return Math.max(4, Math.min(5, widthPx / Math.max(1, AndroidUtilities.dp(80))));
+    }
+
+    @Override
+    protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
+        super.onSizeChanged(width, height, oldWidth, oldHeight);
+        if (width > 0 && listView != null && listView.getLayoutManager() instanceof GridLayoutManager) {
+            GridLayoutManager manager = (GridLayoutManager) listView.getLayoutManager();
+            int columns = columnsForWidth(width);
+            if (manager.getSpanCount() != columns) {
+                manager.setSpanCount(columns);
+            }
+        }
+    }
+
     /** re-reads the folder's rows; cheap - the list already holds them in its own order */
     public void refresh() {
         adapter.refresh();
@@ -90,6 +112,7 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         NotificationCenter.getInstance(currentAccount).addObserver(this, NotificationCenter.dialogsNeedReload);
+        NotificationCenter.getInstance(currentAccount).addObserver(this, NotificationCenter.didSetNewTheme);
         refresh();
     }
 
@@ -97,11 +120,15 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.dialogsNeedReload);
+        NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.didSetNewTheme);
     }
 
     @Override
     public void didReceivedNotification(int id, int account, Object... args) {
-        if (id == NotificationCenter.dialogsNeedReload && account == currentAccount) {
+        if (account != currentAccount) {
+            return;
+        }
+        if (id == NotificationCenter.dialogsNeedReload || id == NotificationCenter.didSetNewTheme) {
             refresh();
         }
     }
@@ -168,6 +195,7 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
         private final BackupImageView avatar;
         private final TextView name;
         private final TextView badge;
+        private final ImageView previewIcon;
         private final AvatarDrawable drawable = new AvatarDrawable();
 
         GridCell(Context context) {
@@ -188,6 +216,18 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
             badge.setVisibility(View.GONE);
             holder.addView(badge, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, AndroidUtilities.dp(19),
                     Gravity.TOP | Gravity.END, 0, AndroidUtilities.dp(2), AndroidUtilities.dp(2), 0));
+
+            previewIcon = new ImageView(context);
+            previewIcon.setImageResource(R.drawable.xtel_preview);
+            previewIcon.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            previewIcon.setPadding(AndroidUtilities.dp(5), AndroidUtilities.dp(5), AndroidUtilities.dp(5), AndroidUtilities.dp(5));
+            previewIcon.setBackground(Theme.createRoundRectDrawable(AndroidUtilities.dp(14), Theme.getColor(Theme.key_dialogBackground)));
+            previewIcon.setContentDescription(LocaleController.getString(R.string.XtelPreviewMessages));
+            previewIcon.setFocusable(true);
+            ThemeBind.colorFilter(previewIcon, Theme.key_chats_actionIcon, PorterDuff.Mode.SRC_IN);
+            holder.addView(previewIcon, LayoutHelper.createFrame(AndroidUtilities.dp(28), AndroidUtilities.dp(28),
+                    Gravity.BOTTOM | Gravity.END, 0, 0, AndroidUtilities.dp(2), AndroidUtilities.dp(2)));
+
             addView(holder, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
 
             name = new TextView(context);
@@ -242,6 +282,15 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
             } else {
                 badge.setVisibility(View.GONE);
             }
+
+            previewIcon.setBackground(Theme.createRoundRectDrawable(AndroidUtilities.dp(14), Theme.getColor(Theme.key_dialogBackground)));
+            previewIcon.setOnClickListener(v -> {
+                try {
+                    source.xtelPreviewDialog(dialog.id);
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            });
 
             setContentDescription(title + (count > 0 ? ", " + count : "")
                     + (dialog.pinned ? ", pinned" : ""));

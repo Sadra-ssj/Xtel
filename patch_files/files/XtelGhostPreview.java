@@ -46,6 +46,11 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
     private final long dialogId;
     private final int classGuid = ConnectionsManager.generateClassGuid();
     private boolean loading;
+    private final Runnable timeoutRunnable = () -> {
+        if (loading) {
+            finish();
+        }
+    };
 
     private XtelGhostPreview(BaseFragment fragment, int currentAccount, long dialogId) {
         this.fragment = fragment;
@@ -54,10 +59,10 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
     }
 
     public static void show(BaseFragment fragment, long dialogId) {
-        if (fragment == null || dialogId == 0) {
+        if (fragment == null || fragment.getParentActivity() == null || dialogId == 0) {
             return;
         }
-        new XtelGhostPreview(fragment, UserConfig.selectedAccount, dialogId).load();
+        new XtelGhostPreview(fragment, fragment.getCurrentAccount(), dialogId).load();
     }
 
     private void load() {
@@ -66,11 +71,7 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
         notificationCenter.addObserver(this, NotificationCenter.loadingMessagesFailed);
 
         loading = true;
-        AndroidUtilities.runOnUIThread(() -> {
-            if (loading) {
-                finish();
-            }
-        }, 4000);
+        AndroidUtilities.runOnUIThread(timeoutRunnable, 4000);
 
         try {
             MessagesController.getInstance(currentAccount).loadMessages(dialogId, 0, false, MAX_MESSAGES,
@@ -82,7 +83,12 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
     }
 
     private void finish() {
+        if (!loading) {
+            return;
+        }
         loading = false;
+        AndroidUtilities.cancelRunOnUIThread(timeoutRunnable);
+        ConnectionsManager.getInstance(currentAccount).cancelRequestsForGuid(classGuid);
         final NotificationCenter notificationCenter = NotificationCenter.getInstance(currentAccount);
         notificationCenter.removeObserver(this, NotificationCenter.messagesDidLoad);
         notificationCenter.removeObserver(this, NotificationCenter.loadingMessagesFailed);
