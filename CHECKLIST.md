@@ -3,7 +3,7 @@
 این فایل **تنها مرجع وضعیت** است و مستقیم از فایل `Xtel_Requirements.pdf` نوشته شده.
 قاعدهٔ طلایی: هیچ موردی ✅ نمی‌شود مگر کدش در `patch_files/` باشد، پچ روی کلون تازه اعمال شود و در `reports/` گزارش آن مرحله ثبت شده باشد.
 
-- شاخه: `main` — آخرین کامیت مستندات: stage-17 (هش را از `git log` بگیرید؛ هر کامیت هش خودش را عوض می‌کند)
+- شاخهٔ کاری: `feature/b8-chat-folders-sort` — آخرین گزارش: [stage-35](reports/stage-35-b12-b13-release-and-tag-integrity.md). وضعیت بیلد و مستندات در `reports/PROGRESS.md` ثبت می‌شود.
 - گزارش مراحل: [reports/PROGRESS.md](reports/PROGRESS.md)
 - لیست کار باقی‌مانده با جزئیات و ترتیب قفل‌شده: [reports/BACKLOG.md](reports/BACKLOG.md)
 - متن دائمی درخواست کاربر (ترجمهٔ خوانای PDF): [docs/Xtel_Requirements.txt](docs/Xtel_Requirements.txt)
@@ -42,8 +42,8 @@
 | ۲۰ | (PDF ۲) آبی‌های باقی‌مانده در نصب/ورود: لینک `Didn't get the code?`، لیبل `Enter password`، لینک `Not now / Settings`، متن نوار پایین، دکمه‌های `Continue/Allow` پاپ‌آپ مجوز، صفحهٔ قفل، تأیید کد، هشدار ورود تازه، مجوز اعلان و تک‌تک مجوزهای مخاطبین/لاگ تماس/عکس/ویدئو | 🟡 | stage-17 | **ریشه پیدا شد (D8):** `Xtel-patch.zip` که ورکفلو بیلد می‌کند از ۲۹-۱۱ به‌روز نشده بود و پچ `xtelPinkifyBlueAccents` (R2) را نداشت؛ زیپ بازسازی شد و `--check` سبز است. تأیید بصری با APK تازه مانده |
 | ۲۱ | (PDF ۲) اسپلش‌اسکرین لوگوی رسمی تلگرام را نشان می‌دهد؛ باید لوگوی اختصاصی Xtel باشد | ✅ | stage-17 | `drawable/xtel_splash_320.xml` (دایرهٔ صورتی + هواپیمای سفید) و هر دو استایل اسپلش (روشن/شب) به آن وصل شد؛ بند ۳۰ پچ. تأیید بصری با APK تازه مانده |
 | ۲۲ | (PDF ۳) ساخت فولدرهای آماده در Chat Folders: User، Group، S'group، Channel، Bot، Favorite، Owner (الان فقط All Chats) | 🟡 | stage-20 | هفت ردیف در صفحهٔ Folders با یک تپ فولدر واقعی می‌سازند؛ Supergroups/Favourites/Owner روی دستگاه باریک می‌شوند. تأیید بصری و بج نخوانده مانده |
-| ۲۳ | (PDF ۴) آیکون‌های اپ طلایی، برنزی و بنفش (الان فقط Default/Vintage/Aqua) | 🟡 | stage-29 | Gold/Bronze/Purple در enum، Manifest و منابع آیکون اضافه شدند؛ foreground همان Xtel حفظ شده و fallback نسخه‌های قدیمی هم ساخته می‌شود. اعمال پچ و parse XML در CI سبز شد (stage-31). **مانده:** کامپایل Gradle و تست تغییر آیکون روی گوشی |
-| ۲۴ | (PDF ۵) منوی سه‌گزینه‌ای روی آواتار (Share / Copy / Direct Share) برای همهٔ انواع آیدی | 🟡 | stage-30 | تپ روی محدودهٔ آواتار در DialogCell، منوی سه‌گزینه‌ای، کپی لینک/شماره/deep-link و Share Sheet؛ منوی long-press دست‌نخورده است. اعمال پچ دقیق در CI سبز شد (stage-31). **مانده:** کامپایل Gradle و تست ردیف/Story/Direct Share روی گوشی |
+| ۲۳ | (PDF ۴) آیکون‌های اپ طلایی، برنزی و بنفش (الان فقط Default/Vintage/Aqua) | 🟡 | stage-29/31/35 | Gold/Bronze/Purple در enum، Manifest و منابع adaptive/legacy اضافه شدند؛ foreground همان Xtel حفظ شده است. اعمال پچ، parse منابع و کامپایل هر دو ABI در بیلد امضاشده `xtel-30` موفق شد. **مانده:** تغییر واقعی آیکون و بازگشت به Default روی گوشی |
+| ۲۴ | (PDF ۵) منوی سه‌گزینه‌ای روی آواتار (Share / Copy / Direct Share) برای همهٔ انواع آیدی | 🟡 | stage-30/31/35 | تپ روی محدودهٔ آواتار در DialogCell، منوی سه‌گزینه‌ای، کپی لینک/شماره/deep-link و Share Sheet؛ منوی long-press دست‌نخورده است. اعمال پچ و کامپایل هر دو ABI در بیلد امضاشده `xtel-30` موفق شد. **مانده:** تست تپ آواتار، بازشدن ردیف، Story، Copy و Share targets روی گوشی |
 
 خلاصه: **۸ مورد ✅، ۱ مورد ⛔، ۱۳ مورد 🟡، ۲ مورد ❌** (۲۴ سطر).
 
@@ -186,12 +186,12 @@
 ### ۲۳ — آیکون‌های طلایی/برنزی/بنفش 🟡 (stage-29، B12)
 - `LauncherIconController.LauncherIcon` اکنون Gold/Bronze/Purple را به‌صورت گزینه‌های عادی و غیرپرمیوم دارد؛ سه `activity-alias`، سه رشته و منابع adaptive + fallback قدیمی اضافه شده‌اند.
 - foreground موجود Xtel بدون تغییر استفاده می‌شود و فقط گرادیان پس‌زمینه تغییر می‌کند.
-- مانده: تأیید اجرای پچ در CI، ادغام منابع و تغییر آیکون روی گوشی.
+- تأیید CI و ادغام منابع در هر دو ABI انجام شد (stage-35). مانده: تغییر آیکون روی گوشی واقعی و بازگشت به Default.
 
 ### ۲۴ — منوی سه‌گزینه‌ای روی آواتار 🟡 (stage-30، B13)
 - کاربر می‌خواهد کلیک روی آواتار در لیست چت، منوی Share / Copy / Direct Share را باز کند (مثل Plus Messenger) برای شخص، گروه، کانال و ربات.
 - پیاده‌سازی اولیه: تپ روی خود تصویر آواتار در `DialogCell`، callback به `DialogsActivity` و منوی Share/Copy/Direct Share. Share از Android Sharesheet، Copy لینک/شماره/deep-link، Direct Share از intent ضمنی با fallback به chooser. منوی long-press فعلی دست‌نخورده است.
-- مانده: بیلد و تست روی گوشی، به‌ویژه عدم تداخل با بازکردن ردیف، استوری و انتخاب چندگانه.
+- بیلد و امضای هر دو ABI موفق شد (stage-35). مانده: تست گوشی، به‌ویژه عدم تداخل با بازکردن ردیف، استوری و انتخاب چندگانه.
 
 ## قاعدهٔ نگهداری این فایل
 
