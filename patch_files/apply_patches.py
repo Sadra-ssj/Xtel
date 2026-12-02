@@ -1584,7 +1584,6 @@ for theme, (start, end) in icon_themes.items():
     <item><bitmap android:src="@mipmap/icon_foreground_sa" android:gravity="center" /></item>
 </layer-list>
 '''
-    write(os.path.join(ICON_RES, "mipmap", f"xtel_{theme}_launcher.xml"), fallback)
     adaptive = f'''<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/xtel_{theme}_icon_bg" />
@@ -1593,6 +1592,7 @@ for theme, (start, end) in icon_themes.items():
 </adaptive-icon>
 '''
     for suffix in ("", "_round"):
+        write(os.path.join(ICON_RES, "mipmap", f"xtel_{theme}_launcher{suffix}.xml"), fallback)
         write(os.path.join(ICON_RES, "mipmap-anydpi-v26", f"xtel_{theme}_launcher{suffix}.xml"), adaptive)
 print("ok  B12: Gold, Bronze and Purple launcher icons added with the existing Xtel foreground")
 
