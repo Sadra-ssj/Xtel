@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 44 - B6 duplicate exact-match count
+# build marker: stage 45 - PDF20 item 1 icon family refinement
 
 on:
   workflow_dispatch:
@@ -34,9 +34,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Rebuild and verify patch zip from the tracked patch sources
+      - name: Regenerate the Xtel icon family and verify the patch archive
         run: |
           set -e
+          python3 -m venv .venv-icons
+          .venv-icons/bin/pip install --disable-pip-version-check Pillow
+          .venv-icons/bin/python patch_files/generate_icons.py
           python3 patch_files/make_zip.py
           python3 patch_files/make_zip.py --check
 

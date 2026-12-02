@@ -1481,14 +1481,14 @@ print("ok  B7: default icon alias made explicit")
 print("ok  B5: full-width messages with an Xtel Settings switch")
 print("ok  B8: ready-made chat folders")
 
-# 29. B12: three Xtel launcher icon themes (gold, bronze, purple). Keep the Xtel foreground unchanged.
+# 29. B12: three Xtel launcher icon themes (gold, bronze, purple), using the generated Xtel foreground.
 ICON_CONTROLLER = "TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java"
 replace_exact(ICON_CONTROLLER,
-              '        AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconAqua),\n',
-              '        AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconAqua),\n'
-              '        GOLD("GoldIcon", R.drawable.xtel_gold_icon_bg, R.mipmap.icon_foreground_sa, R.string.AppIconGold),\n'
-              '        BRONZE("BronzeIcon", R.drawable.xtel_bronze_icon_bg, R.mipmap.icon_foreground_sa, R.string.AppIconBronze),\n'
-              '        PURPLE("PurpleIcon", R.drawable.xtel_purple_icon_bg, R.mipmap.icon_foreground_sa, R.string.AppIconPurple),\n')
+              '        AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground, R.string.AppIconAqua),\n',
+              '        AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground, R.string.AppIconAqua),\n'
+              '        GOLD("GoldIcon", R.drawable.xtel_gold_icon_bg, R.mipmap.icon_foreground, R.string.AppIconGold),\n'
+              '        BRONZE("BronzeIcon", R.drawable.xtel_bronze_icon_bg, R.mipmap.icon_foreground, R.string.AppIconBronze),\n'
+              '        PURPLE("PurpleIcon", R.drawable.xtel_purple_icon_bg, R.mipmap.icon_foreground, R.string.AppIconPurple),\n')
 replace_exact(STRINGS,
               '    <string name="AppIconAqua">Aqua</string>\n',
               '    <string name="AppIconAqua">Aqua</string>\n'
@@ -1581,20 +1581,20 @@ for theme, (start, end) in icon_themes.items():
     fallback = f'''<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@drawable/xtel_{theme}_icon_bg" />
-    <item><bitmap android:src="@mipmap/icon_foreground_sa" android:gravity="center" /></item>
+    <item><bitmap android:src="@mipmap/icon_foreground" android:gravity="center" /></item>
 </layer-list>
 '''
     adaptive = f'''<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/xtel_{theme}_icon_bg" />
-    <foreground android:drawable="@mipmap/icon_foreground_sa" />
+    <foreground android:drawable="@mipmap/icon_foreground" />
     <monochrome android:drawable="@drawable/icon_plane" />
 </adaptive-icon>
 '''
     for suffix in ("", "_round"):
         write(os.path.join(ICON_RES, "mipmap", f"xtel_{theme}_launcher{suffix}.xml"), fallback)
         write(os.path.join(ICON_RES, "mipmap-anydpi-v26", f"xtel_{theme}_launcher{suffix}.xml"), adaptive)
-print("ok  B12: Gold, Bronze and Purple launcher icons added with the existing Xtel foreground")
+print("ok  B12: Gold, Bronze and Purple launcher icons use the generated Xtel foreground")
 
 
 # 30. B13: tapping the avatar in the chat list opens Share / Copy / Direct Share.

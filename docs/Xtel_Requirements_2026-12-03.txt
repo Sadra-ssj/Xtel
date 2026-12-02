@@ -1,0 +1,29 @@
+# Xtel — PDF 20-item phase (2026-12-03)
+
+Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages, 20 numbered requirements). The original PDF is retained in the conversation; this text index records the ordered scope and page references without replacing the PDF.
+
+1. **Icon family refinement** (PDF pp. 1–2): enlarge the paper plane and move it inward toward the icon center across all icon variants; make Gold/Bronze/Purple variants follow the primary Xtel icon composition and their own colors.
+2. **Splash and login theme** (p. 1): brand-colored animated splash, pink login flow, proxy QR scanning, and consistent pink accents across login dialogs and controls.
+3. **Per-folder sort** (p. 1): default to visit frequency + last visited; a newly visited chat rises to the top, then frequently visited chats follow; retain newest-message sort as an option.
+4. **List/Grid and Ghost Mode** (pp. 1–3): square avatars in Grid, labels and unread count; preview up to 20 messages without read receipts; mark seen only when opening the chat.
+5. **Plus-style message context menu** (p. 3): add only useful actions absent from official Telegram; screenshot includes Reply, Copy, Copy selected text, Copy Link, Forward, Forward without quoting, Pin and Translate.
+6. **Xtel Settings** (p. 3): centralize all Xtel-specific settings in a coherent, persistent settings page.
+7. **Full-width message redesign** (p. 3): consistent full-row width for text/media/link messages, correct RTL/LTR alignment, sizing and media aspect ratios.
+8. **Overall UI/UX refinement** (p. 3): minimalist, polished, fast, consistent; preserve every official Telegram capability and avoid duplicate controls.
+9. **Play Protect install flow** (p. 4): request direct APK installation without Play Protect scanning. This is controlled by Android/Play Protect and cannot be disabled by app code; document as platform limitation.
+10. **Top bar, Ghost Mode and Proxy controls** (p. 5): keep Xtel title visible and align menu/search/overflow; show Ghost indicator when active; add Proxy and Ghost toggles to overflow.
+11. **Search overlay geometry** (p. 5): prevent expanded search from covering the left menu control; correct layout and insets.
+12. **Forward destination sheet** (p. 6): bottom sheet for destination selection with folder filters, matching the reference.
+13. **Compact folder tabs** (p. 9): compact icon tabs and show active folder name beside Xtel when names are hidden.
+14. **Deleted chat + draft regression** (p. 10): deleting a dialog must permanently clear local/server draft state so deleted accounts/chats do not reappear.
+15. **Side menu completeness** (p. 10): finish useful menu entries and polished open/close motion.
+16. **Select-mode action bar** (p. 11): add the useful actions shown in the Plus reference, without duplicating official actions.
+17. **Grid/List redesign and bug fixes** (pp. 13–15): fix Grid clipping under the top bar; target 4–5 columns; show unread badge and a separate preview affordance; List keeps avatar on the left, centers the chat title, removes last-message text, and previews the latest five messages without marking seen.
+18. **Identify and add the referenced chat interaction mode** (pp. 16–17): reproduce the mode shown in the Plus Messenger screenshot; determine its activation path from the UI context before implementing.
+19. **Chat overflow menu** (p. 18): include the actions shown in the chat's top-right three-dot menu; use the screenshot on p. 17 as the visible reference (Recent Actions, Add Members, Add to Favorites, Add to Folder, Go to first message, Unmute, Boost Channel, Clear History).
+20. **Comprehensive parity and regression audit** (p. 18): compare every Xtel customization with official Telegram; fix regressions, missing features and duplicates while preserving upstream behavior.
+
+## Initial repository reconciliation (before implementation)
+- Canonical files are `CHECKLIST.md` (not the misspelled `Cheklist.md`) and `reports/BACKLOG.md` (not root-level `BACKLOG.md`).
+- Existing tracking is a legacy 24-row checklist and a locked backlog for an earlier PDF. This new 20-item PDF is a distinct, newer phase and must not be silently renumbered into the old rows.
+- The current implementation is partial for most items. In particular, existing “More & Last Seen” is documented as unread-first sorting, which does **not** satisfy the new PDF's visit-frequency/last-visited requirement.
