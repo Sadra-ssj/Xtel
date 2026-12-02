@@ -54,12 +54,14 @@
 | [stage-28](stage-28-ci-patch-archive-source-of-truth.md) | 2026-12-02 | `a20de41` / `b4b43c9` | ورک‌فلو پیش از بیلد، زیپ پچ را از `patch_files/` بازسازی و با `--check` تأیید می‌کند تا پچ کهنه وارد APK نشود | — |
 | [stage-29](stage-29-launcher-icon-themes.md) | 2026-12-02 | `ceedc35` / `4f85a26` / `f414550` | B12: سه آیکون Gold/Bronze/Purple با foreground ثابت Xtel، گرادیان‌های جدا، aliasهای لانچر و fallback نسخه‌های قدیمی؛ تأیید CI و گوشی مانده | ۲۳ |
 | [stage-30](stage-30-avatar-share-menu.md) | 2026-12-02 | `ee9985e` / `2610781` / `b8ad11c` | B13: تپ روی آواتار → منوی Share/Copy/Direct Share؛ منوی long-press حفظ شد؛ تست CI و دستگاه مانده | ۲۴ |
+| [stage-31](stage-31-patch-validation-pass.md) | 2026-12-02 | `50a0fc8` / `0ca28e1` | CI validation سبز: syntax پایتون، بازسازی ZIP، اعمال کامل پچ با exact-match و parse منابع XML آیکون‌های جدید | ۲۳، ۲۴ |
 | [stage-19](stage-19-unified-bubble-width.md) | 2026-12-01 | `eee4f34` | تعمیر B5: یک منبع واحد عرض در `XtelFullWidth`، رفع بیرون‌زدگی متن/ریپلای، مدیا با نسبت واقعی و سقف ارتفاع، رفع شکست پچ روی master ۱۳.۴.۰، حذف کف ۱۶۰dp حباب (صفحهٔ تقسیم‌شده) + اسکریپت `tools/check_full_width.py` و رفع شکست بیلد روی AGP 9 (D10) | ۹ |
 
-## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-02, stage-30)
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-02, stage-31)
 
 - **بیلد `#28` سبز شد:** ران `46847338671` روی `bc2c4b2` هر سه job را **success** برد و
   ریلیز **`xtel-28`** منتشر شد (arm64: ۴۴٬۹۷۶٬۰۰۳ بایت، armv7: ۴۴٬۳۷۳٬۸۹۹ بایت).
+- **stage-31 — اعتبارسنجی پچ B12/B13 سبز شد:** ران `46874346529` همهٔ مراحل را موفق گذراند: syntax پایتون، بازسازی و تطبیق ZIP، اعمال همهٔ پچ‌ها روی سورس واقعی تلگرام و parse تمام XMLهای Manifest/strings/آیکون‌ها. کامپایل Gradle و تست گوشی هنوز مانده.
 - **stage-30 — B13 (مورد ۲۴) پیاده‌سازی اولیه شد:** تپ روی محدودهٔ آواتار در `DialogCell`، callback به `DialogsActivity` و منوی Share/Copy/Direct Share؛ منوی long-press دست‌نخورده است. تست CI و رفتار واقعی روی گوشی مانده.
 - **stage-29 — B12 (مورد ۲۳) پیاده‌سازی اولیه شد:** سه آیکون Gold/Bronze/Purple در enum، رشته‌ها، aliasهای Manifest و منابع adaptive/legacy اضافه شدند؛ foreground اصلی Xtel ثابت است. CI و تست روی گوشی هنوز مانده.
 - **stage-28 — ایمنی بستهٔ پچ:** ورک‌فلو اکنون قبل از هر بیلد، `Xtel-patch.zip` را از `patch_files/` بازسازی و صحت تطابق را بررسی می‌کند. ران جاری `46866735796` از کامیت قبلی شروع شده و این گام را اجرا نکرده است.
