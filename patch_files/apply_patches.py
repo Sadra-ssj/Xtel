@@ -1219,6 +1219,185 @@ replace_exact(STRINGS,
               '    <string name="XtelMute2Days">Mute for 2 days</string>\n')
 print("ok  B8: strings for the folder menu and the icon tabs")
 
+# 27. B9: the chat folders get a second layout (square-profile grid) and Ghost Mode - a preview of up to
+# 20 messages that never marks the chat as seen. The folder title of the top bar is also refreshed
+# when another tab is picked, so an icon-only strip always shows the name of the folder it opens.
+
+shutil.copy(os.path.join(FILES, "XtelGridView.java"),
+            path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "XtelGridView.java"))
+shutil.copy(os.path.join(FILES, "XtelGhostPreview.java"),
+            path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "XtelGhostPreview.java"))
+print("ok  B9: XtelGridView.java + XtelGhostPreview.java added")
+
+replace_exact(STRINGS,
+              '    <string name="XtelMute2Days">Mute for 2 days</string>\n',
+              '    <string name="XtelMute2Days">Mute for 2 days</string>\n'
+              '    <string name="XtelChatsSection">Chats</string>\n'
+              '    <string name="XtelLayoutGrid">Layout: grid</string>\n'
+              '    <string name="XtelLayoutList">Layout: list</string>\n'
+              '    <string name="XtelGhostModeInfo">Tapping the unread counter of a chat shows up to 20 messages without sending a read receipt. The chat is marked as seen only when it is opened.</string>\n'
+              '    <string name="XtelGhostPreviewInfo">Not marked as seen - open the chat to mark it as read.</string>\n'
+              '    <string name="XtelGhostPreviewEmpty">No messages to preview</string>\n'
+              '    <string name="XtelGhostPreviewMedia">Media</string>\n'
+              '    <string name="XtelGhostOpenChat">Open chat</string>\n')
+print("ok  B9: strings for the grid, Ghost Mode and the preview")
+
+# the tap area of the unread counter, so a tap there can open the preview instead of the chat
+DIALOG_CELL = "TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java"
+replace_exact(DIALOG_CELL,
+              "    private boolean drawCount;\n",
+              "    private boolean drawCount;\n"
+              "    /** Xtel item 5: where the unread counter was drawn, so a tap on it opens the Ghost Mode preview */\n"
+              "    public final RectF xtelUnreadBadgeRect = new RectF();\n")
+replace_exact(DIALOG_CELL,
+              "                rect.set(x, countTop, x + countWidth + dp(BADGE_TEXT_PADDING * 2), countTop + dp(BADGE_SIZE));\n",
+              "                rect.set(x, countTop, x + countWidth + dp(BADGE_TEXT_PADDING * 2), countTop + dp(BADGE_SIZE));\n"
+              "                xtelUnreadBadgeRect.set(rect);\n")
+replace_exact(DIALOG_CELL,
+              "    public boolean isUnread() {\n",
+              "    /** Xtel item 5: true when the touch of the row landed on the unread counter */\n"
+              "    public boolean xtelHitUnreadBadge(float x, float y) {\n"
+              "        return (drawCount || drawMention) && !xtelUnreadBadgeRect.isEmpty() && xtelUnreadBadgeRect.contains(x, y);\n"
+              "    }\n\n"
+              "    public boolean isUnread() {\n")
+print("ok  B9: the chat row remembers where its unread counter is")
+
+replace_exact(DIALOGS,
+              "        private int selectedType;\n",
+              "        private int selectedType;\n"
+              "        /** Xtel item 5: the square-profile grid of this folder, built the first time it is picked */\n"
+              "        private XtelGridView xtelGridView;\n")
+replace_exact(DIALOGS,
+              "            viewPage.listView.setOnItemClickListener((view, position, x, y) -> {\n"
+              "                if (view instanceof GraySectionCell)\n",
+              "            viewPage.listView.setOnItemClickListener((view, position, x, y) -> {\n"
+              "                if (view instanceof DialogCell && XtelChatFolders.ghostMode(currentAccount) && ((DialogCell) view).xtelHitUnreadBadge(x, y)) {\n"
+              "                    XtelGhostPreview.show(DialogsActivity.this, ((DialogCell) view).getDialogId());\n"
+              "                    return;\n"
+              "                }\n"
+              "                if (view instanceof GraySectionCell)\n")
+replace_exact(DIALOGS,
+              "                        updateCounters(false);\n"
+              "                        updateUnreadOnlyBanner(true);\n",
+              "                        updateCounters(false);\n"
+              "                        updateUnreadOnlyBanner(true);\n"
+              "                        // Xtel items 4 and 5: the strip and the grid belong to the page that was just opened\n"
+              "                        updateXtelFolderTitle();\n"
+              "                        applyXtelLayoutMode();\n")
+replace_exact(DIALOGS,
+              "                filterTabsView.finishAddingTabs(animatedUpdateItems);\n"
+              "                updateXtelFolderTitle();\n",
+              "                filterTabsView.finishAddingTabs(animatedUpdateItems);\n"
+              "                updateXtelFolderTitle();\n"
+              "                applyXtelLayoutMode();\n")
+replace_exact(DIALOGS,
+              "        viewPages[a].dialogsAdapter.setDialogsType(viewPages[a].dialogsType);\n"
+              "        updateXtelFolderTitle();\n",
+              "        viewPages[a].dialogsAdapter.setDialogsType(viewPages[a].dialogsType);\n"
+              "        updateXtelFolderTitle();\n"
+              "        applyXtelLayoutMode();\n")
+replace_exact(DIALOGS,
+              "    private void updateXtelFolderTitle() {\n",
+              "    /**\n"
+              "     * Xtel item 5: shows the square-profile grid of the open folder, or the Telegram list when the\n"
+              "     * folder is on the list layout. The grid reads the rows of the list, so the order, the filters\n"
+              "     * and the pinning stay in one place and the two layouts can never disagree. The list is hidden\n"
+              "     * rather than removed, so pulling to refresh and the archive gesture keep working.\n"
+              "     */\n"
+              "    private void applyXtelLayoutMode() {\n"
+              "        if (viewPages == null || initialDialogsType != DIALOGS_TYPE_DEFAULT || folderId != 0 || communityId != 0) {\n"
+              "            return;\n"
+              "        }\n"
+              "        for (int a = 0; a < viewPages.length; a++) {\n"
+              "            final ViewPage page = viewPages[a];\n"
+              "            if (page == null || page.dialogsAdapter == null) {\n"
+              "                continue;\n"
+              "            }\n"
+              "            final boolean grid = page.selectedType >= 0\n"
+              "                    && XtelChatFolders.layoutMode(currentAccount, page.selectedType) == XtelChatFolders.LAYOUT_GRID;\n"
+              "            if (grid) {\n"
+              "                if (page.xtelGridView == null) {\n"
+              "                    page.xtelGridView = new XtelGridView(getContext(), currentAccount, getResourceProvider(), new XtelGridView.Source() {\n"
+              "                        @Override\n"
+              "                        public int xtelDialogRowCount() {\n"
+              "                            return page.dialogsAdapter == null ? 0 : page.dialogsAdapter.getItemCount();\n"
+              "                        }\n\n"
+              "                        @Override\n"
+              "                        public boolean xtelIsDialogRow(int row) {\n"
+              "                            try {\n"
+              "                                return page.dialogsAdapter != null && page.dialogsAdapter.getItemViewType(row) == DialogsAdapter.VIEW_TYPE_DIALOG;\n"
+              "                            } catch (Exception e) {\n"
+              "                                return false;\n"
+              "                            }\n"
+              "                        }\n\n"
+              "                        @Override\n"
+              "                        public TLRPC.Dialog xtelDialogAt(int row) {\n"
+              "                            Object item = page.dialogsAdapter == null ? null : page.dialogsAdapter.getItem(row);\n"
+              "                            return item instanceof TLRPC.Dialog ? (TLRPC.Dialog) item : null;\n"
+              "                        }\n\n"
+              "                        @Override\n"
+              "                        public void xtelOpenDialog(long dialogId) {\n"
+              "                            openXtelDialog(dialogId);\n"
+              "                        }\n"
+              "                    });\n"
+              "                    page.addView(page.xtelGridView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));\n"
+              "                }\n"
+              "                page.xtelGridView.refresh();\n"
+              "                page.xtelGridView.setVisibility(View.VISIBLE);\n"
+              "                page.listView.setVisibility(View.INVISIBLE);\n"
+              "            } else {\n"
+              "                if (page.xtelGridView != null) {\n"
+              "                    page.xtelGridView.setVisibility(View.GONE);\n"
+              "                }\n"
+              "                page.listView.setVisibility(View.VISIBLE);\n"
+              "            }\n"
+              "        }\n"
+              "    }\n\n"
+              "    /** opens a chat from the grid through Telegram's own chat screen, so Seen works as usual */\n"
+              "    private void openXtelDialog(long dialogId) {\n"
+              "        Bundle args = new Bundle();\n"
+              "        args.putLong(\"dialog_id\", dialogId);\n"
+              "        presentFragment(new ChatActivity(args));\n"
+              "    }\n\n"
+              "    private void updateXtelFolderTitle() {\n")
+replace_exact(DIALOGS,
+              "                            .add(R.drawable.xtel_folder_all, LocaleController.getString(XtelChatFolders.iconTabs(currentAccount) ? R.string.XtelShowFolderNames : R.string.XtelShowOnlyIcons), () -> {\n"
+              "                                XtelChatFolders.setIconTabs(currentAccount, !XtelChatFolders.iconTabs(currentAccount));\n"
+              "                                updateFilterTabs(true, false);\n"
+              "                            })\n",
+              "                            .add(R.drawable.xtel_folder_all, LocaleController.getString(XtelChatFolders.iconTabs(currentAccount) ? R.string.XtelShowFolderNames : R.string.XtelShowOnlyIcons), () -> {\n"
+              "                                XtelChatFolders.setIconTabs(currentAccount, !XtelChatFolders.iconTabs(currentAccount));\n"
+              "                                updateFilterTabs(true, false);\n"
+              "                            })\n"
+              "                            .add(R.drawable.xtel_folder_all, LocaleController.getString(viewPages[0].selectedType >= 0 && XtelChatFolders.layoutMode(currentAccount, viewPages[0].selectedType) == XtelChatFolders.LAYOUT_GRID ? R.string.XtelLayoutList : R.string.XtelLayoutGrid), () -> {\n"
+              "                                final int xtelLayout = viewPages[0].selectedType >= 0 && XtelChatFolders.layoutMode(currentAccount, viewPages[0].selectedType) == XtelChatFolders.LAYOUT_GRID ? XtelChatFolders.LAYOUT_LIST : XtelChatFolders.LAYOUT_GRID;\n"
+              "                                XtelChatFolders.setLayoutMode(currentAccount, viewPages[0].selectedType, xtelLayout);\n"
+              "                                applyXtelLayoutMode();\n"
+              "                            })\n")
+print("ok  B9: the folder menu switches the layout and the grid follows the open folder")
+
+# the 3-dot menu of the chats screen keeps Night Mode and Saved Messages; Contacts, Calls and New
+# Group are reached from the side menu and the compose button, so they no longer repeat here
+replace_exact(DIALOGS,
+              "        io.addGap();\n"
+              "        io.add(R.drawable.msg_contacts, getString(R.string.Contacts), () -> {\n"
+              "            presentFragment(new ContactsActivity(null));\n"
+              "        });\n"
+              "        io.add(R.drawable.msg_calls, getString(R.string.Calls), () -> {\n"
+              "            presentFragment(new CallLogActivity());\n"
+              "        });\n"
+              "        io.addGap();\n"
+              "        io.add(R.drawable.outline_groups_24, getString(R.string.NewGroup), () -> {\n"
+              "            Bundle args = new Bundle();\n"
+              "            presentFragment(new GroupCreateActivity(args));\n"
+              "        });\n"
+              "        io.add(R.drawable.outline_saved_24, getString(R.string.SavedMessages), () -> {\n",
+              "        io.addGap();\n"
+              "        io.add(R.drawable.outline_saved_24, getString(R.string.SavedMessages), () -> {\n")
+print("ok  B9: the 3-dot menu no longer repeats Contacts, Calls and New Group")
+
+print("ok  B3: XtelSettingsActivity + Settings row + side menu")
+
 print("ok  B3: XtelSettingsActivity + Settings row + side menu")
 print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")

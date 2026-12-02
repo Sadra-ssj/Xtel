@@ -221,6 +221,71 @@ public class XtelChatFolders {
         MessagesController.getMainSettings(account).edit().putBoolean(KEY_ICON_TABS, value).apply();
     }
 
+    /* ------------------------------------------------------------------ *
+     * B9 part 1: a layout of its own for every folder - the Telegram list or
+     * the square-profile grid - and B9 part 2: Ghost Mode.
+     *
+     * The layout is remembered per folder id in the account's main settings
+     * ("0:1:0" lines: id, mode, version), so a restart or a server refresh of
+     * the folder never loses it and Telegram's own list stays the default. The
+     * same file holds the one global Ghost Mode switch: a preview of up to 20
+     * messages that never marks the chat as seen.
+     * ------------------------------------------------------------------ */
+
+    public static final int LAYOUT_LIST = 0;
+    public static final int LAYOUT_GRID = 1;
+
+    private static final String KEY_LAYOUT = "xtel_folder_layout";
+    private static final String KEY_GHOST = "xtel_ghost_mode";
+
+    /** account -> filter id -> layout */
+    private static final SparseArray<HashMap<Integer, Integer>> layoutCache = new SparseArray<>();
+
+    public static boolean ghostMode(int account) {
+        return MessagesController.getMainSettings(account).getBoolean(KEY_GHOST, false);
+    }
+
+    public static void setGhostMode(int account, boolean value) {
+        MessagesController.getMainSettings(account).edit().putBoolean(KEY_GHOST, value).apply();
+    }
+
+    public static int layoutMode(int account, int filterId) {
+        HashMap<Integer, Integer> map = layoutCache.get(account);
+        if (map == null) {
+            map = new HashMap<>();
+            String stored = MessagesController.getMainSettings(account).getString(KEY_LAYOUT, "");
+            for (String line : stored.split("\n")) {
+                String[] parts = line.split(":", 3);
+                if (parts.length < 2) {
+                    continue;
+                }
+                try {
+                    map.put(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
+                } catch (NumberFormatException ignore) {
+                }
+            }
+            layoutCache.put(account, map);
+        }
+        Integer mode = map.get(filterId);
+        return mode == null ? LAYOUT_LIST : mode;
+    }
+
+    public static void setLayoutMode(int account, int filterId, int mode) {
+        StringBuilder builder = new StringBuilder();
+        String stored = MessagesController.getMainSettings(account).getString(KEY_LAYOUT, "");
+        if (!stored.isEmpty()) {
+            for (String line : stored.split("\n")) {
+                if (line.isEmpty() || line.startsWith(filterId + ":")) {
+                    continue;
+                }
+                builder.append(line).append('\n');
+            }
+        }
+        builder.append(filterId).append(':').append(mode).append(":0\n");
+        MessagesController.getMainSettings(account).edit().putString(KEY_LAYOUT, builder.toString()).apply();
+        layoutCache.remove(account);
+    }
+
     public static int sortModeFor(int account, MessagesController.DialogFilter filter) {
         if (filter == null || filter.isDefault()) {
             return SORT_NEWEST;

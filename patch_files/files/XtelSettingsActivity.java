@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
+import org.telegram.messenger.XtelChatFolders;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -32,7 +33,10 @@ public class XtelSettingsActivity extends BaseFragment {
     private static final int ROW_GENERAL_HEADER = 0;
     private static final int ROW_FULL_WIDTH = 1;
     private static final int ROW_FULL_WIDTH_INFO = 2;
-    private static final int ROW_COUNT = 3;
+    private static final int ROW_CHATS_HEADER = 3;
+    private static final int ROW_GHOST_MODE = 4;
+    private static final int ROW_GHOST_MODE_INFO = 5;
+    private static final int ROW_COUNT = 6;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -76,6 +80,9 @@ public class XtelSettingsActivity extends BaseFragment {
     private void onRowClicked(int position) {
         if (position == ROW_FULL_WIDTH) {
             XtelFullWidth.setEnabled(!XtelFullWidth.isEnabled());
+            adapter.notifyDataSetChanged();
+        } else if (position == ROW_GHOST_MODE) {
+            XtelChatFolders.setGhostMode(currentAccount, !XtelChatFolders.ghostMode(currentAccount));
             adapter.notifyDataSetChanged();
         }
     }
@@ -123,18 +130,30 @@ public class XtelSettingsActivity extends BaseFragment {
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             if (holder.getItemViewType() == TYPE_HEADER) {
                 ((HeaderCell) holder.itemView).setText(
-                        LocaleController.getString(R.string.XtelSettings)
+                        position == ROW_CHATS_HEADER
+                                ? LocaleController.getString(R.string.XtelChatsSection)
+                                : LocaleController.getString(R.string.XtelSettings)
                 );
             } else if (holder.getItemViewType() == TYPE_CHECK) {
-                ((TextCheckCell) holder.itemView).setTextAndCheck(
-                        LocaleController.getString(R.string.XtelFullWidthMessages),
-                        XtelFullWidth.isEnabled(),
-                        false
-                );
+                if (position == ROW_FULL_WIDTH) {
+                    ((TextCheckCell) holder.itemView).setTextAndCheck(
+                            LocaleController.getString(R.string.XtelFullWidthMessages),
+                            XtelFullWidth.isEnabled(),
+                            false
+                    );
+                } else {
+                    ((TextCheckCell) holder.itemView).setTextAndCheck(
+                            LocaleController.getString(R.string.XtelGhostMode),
+                            XtelChatFolders.ghostMode(currentAccount),
+                            false
+                    );
+                }
             } else {
                 ((TextInfoPrivacyCell) holder.itemView).setText(
                         position == ROW_FULL_WIDTH_INFO
                                 ? LocaleController.getString(R.string.XtelFullWidthMessagesInfo)
+                                : position == ROW_GHOST_MODE_INFO
+                                ? LocaleController.getString(R.string.XtelGhostModeInfo)
                                 : LocaleController.getString(R.string.XtelSettingsInfo)
                 );
             }
@@ -142,10 +161,10 @@ public class XtelSettingsActivity extends BaseFragment {
 
         @Override
         public int getItemViewType(int position) {
-            if (position == ROW_GENERAL_HEADER) {
+            if (position == ROW_GENERAL_HEADER || position == ROW_CHATS_HEADER) {
                 return TYPE_HEADER;
             }
-            if (position == ROW_FULL_WIDTH) {
+            if (position == ROW_FULL_WIDTH || position == ROW_GHOST_MODE) {
                 return TYPE_CHECK;
             }
             return TYPE_INFO;
