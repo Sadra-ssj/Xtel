@@ -34,6 +34,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Rebuild and verify patch zip from the tracked patch sources
+        run: |
+          set -e
+          python3 patch_files/make_zip.py
+          python3 patch_files/make_zip.py --check
+
       - name: Check secrets and patch zip
         run: |
           test -n "$TG_API_ID" || (echo "Add TG_API_ID secret" && exit 1)
