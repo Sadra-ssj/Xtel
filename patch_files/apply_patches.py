@@ -1596,4 +1596,121 @@ for theme, (start, end) in icon_themes.items():
         write(os.path.join(ICON_RES, "mipmap-anydpi-v26", f"xtel_{theme}_launcher{suffix}.xml"), adaptive)
 print("ok  B12: Gold, Bronze and Purple launcher icons added with the existing Xtel foreground")
 
+
+# 30. B13: tapping the avatar in the chat list opens Share / Copy / Direct Share.
+DIALOG_CELL = "TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java"
+replace_exact(DIALOG_CELL,
+              "    private long currentDialogId;\n",
+              "    private long currentDialogId;\n    private boolean xtelAvatarPressed;\n")
+replace_exact(DIALOG_CELL,
+              "    public boolean onInterceptTouchEvent(MotionEvent ev) {\n"
+              "        if (rightFragmentOpenedProgress == 0 && !isTopic && !isShareToStoryCell && storyParams.checkOnTouchEvent(ev, this)) {\n",
+              "    public boolean onInterceptTouchEvent(MotionEvent ev) {\n"
+              "        if (ev.getAction() == MotionEvent.ACTION_DOWN && rightFragmentOpenedProgress == 0 && !isTopic && !isShareToStoryCell && delegate != null && delegate.canClickButtonInside() && avatarImage.isInsideImage(ev.getX(), ev.getY())) {\n"
+              "            xtelAvatarPressed = true;\n"
+              "            return true;\n"
+              "        }\n"
+              "        if (xtelAvatarPressed) {\n"
+              "            return true;\n"
+              "        }\n"
+              "        if (rightFragmentOpenedProgress == 0 && !isTopic && !isShareToStoryCell && storyParams.checkOnTouchEvent(ev, this)) {\n")
+replace_exact(DIALOG_CELL,
+              "    public boolean onTouchEvent(MotionEvent event) {\n"
+              "        if (rightFragmentOpenedProgress == 0 && !isTopic && !isShareToStoryCell && storyParams.checkOnTouchEvent(event, this)) {\n",
+              "    public boolean onTouchEvent(MotionEvent event) {\n"
+              "        if (xtelAvatarPressed) {\n"
+              "            if (event.getAction() == MotionEvent.ACTION_UP) {\n"
+              "                boolean hitAvatar = avatarImage.isInsideImage(event.getX(), event.getY());\n"
+              "                xtelAvatarPressed = false;\n"
+              "                if (hitAvatar && delegate != null) {\n"
+              "                    delegate.onAvatarClicked(this);\n"
+              "                }\n"
+              "                return true;\n"
+              "            } else if (event.getAction() == MotionEvent.ACTION_CANCEL) {\n"
+              "                xtelAvatarPressed = false;\n"
+              "                return true;\n"
+              "            }\n"
+              "            return true;\n"
+              "        }\n"
+              "        if (rightFragmentOpenedProgress == 0 && !isTopic && !isShareToStoryCell && storyParams.checkOnTouchEvent(event, this)) {\n")
+replace_exact(DIALOG_CELL,
+              "        void onButtonClicked(DialogCell dialogCell);\n"
+              "        void onButtonLongPress(DialogCell dialogCell);\n",
+              "        void onButtonClicked(DialogCell dialogCell);\n"
+              "        void onButtonLongPress(DialogCell dialogCell);\n"
+              "        default void onAvatarClicked(DialogCell dialogCell) { }\n")
+ADAPTER = "TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java"
+replace_exact(ADAPTER,
+              "    @Override\n"
+              "    public void onButtonClicked(DialogCell dialogCell) {\n\n"
+              "    }\n",
+              "    @Override\n"
+              "    public void onButtonClicked(DialogCell dialogCell) {\n\n"
+              "    }\n\n"
+              "    @Override\n"
+              "    public void onAvatarClicked(DialogCell dialogCell) {\n"
+              "        if (parentFragment != null) {\n"
+              "            parentFragment.showXtelAvatarMenu(dialogCell);\n"
+              "        }\n"
+              "    }\n")
+replace_exact(STRINGS,
+              '    <string name="XtelGhostMode">Ghost Mode</string>\n',
+              '    <string name="XtelGhostMode">Ghost Mode</string>\n'
+              '    <string name="XtelAvatarShare">Share</string>\n'
+              '    <string name="XtelAvatarCopy">Copy</string>\n'
+              '    <string name="XtelAvatarDirectShare">Direct Share</string>\n')
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java",
+              "    public void showSelectStatusDialog() {\n",
+              "    public void showXtelAvatarMenu(DialogCell cell) {\n"
+              "        if (cell == null || getParentActivity() == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        final long dialogId = cell.getDialogId();\n"
+              "        final TLRPC.User user = DialogObject.isUserDialog(dialogId) ? getMessagesController().getUser(dialogId) : null;\n"
+              "        final TLRPC.Chat chat = user == null ? getMessagesController().getChat(-dialogId) : null;\n"
+              "        final String title = user != null ? UserObject.getUserName(user) : chat != null ? chat.title : getString(R.string.AppName);\n"
+              "        String link = null;\n"
+              "        if (user != null && !TextUtils.isEmpty(user.username)) {\n"
+              "            link = \"https://t.me/\" + user.username;\n"
+              "        } else if (chat != null && !TextUtils.isEmpty(chat.username)) {\n"
+              "            link = \"https://t.me/\" + chat.username;\n"
+              "        } else if (user != null && !TextUtils.isEmpty(user.phone)) {\n"
+              "            link = \"+\" + user.phone;\n"
+              "        } else if (user != null) {\n"
+              "            link = \"tg://openmessage?user_id=\" + user.id;\n"
+              "        } else if (chat != null) {\n"
+              "            link = \"tg://openmessage?chat_id=\" + chat.id;\n"
+              "        }\n"
+              "        final String shareText = TextUtils.isEmpty(link) || title.equals(link) ? title : title + \"\\n\" + link;\n"
+              "        final String copyText = TextUtils.isEmpty(link) ? title : link;\n"
+              "        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());\n"
+              "        builder.setItems(new CharSequence[] {\n"
+              "                getString(R.string.XtelAvatarShare),\n"
+              "                getString(R.string.XtelAvatarCopy),\n"
+              "                getString(R.string.XtelAvatarDirectShare)\n"
+              "        }, (dialog, which) -> {\n"
+              "            if (which == 1) {\n"
+              "                AndroidUtilities.addToClipboard(copyText);\n"
+              "                Toast.makeText(getParentActivity(), R.string.LinkCopied, Toast.LENGTH_SHORT).show();\n"
+              "            } else if (which == 0 || which == 2) {\n"
+              "                Intent sendIntent = new Intent(Intent.ACTION_SEND);\n"
+              "                sendIntent.setType(\"text/plain\");\n"
+              "                sendIntent.putExtra(Intent.EXTRA_TEXT, shareText);\n"
+              "                sendIntent.putExtra(Intent.EXTRA_TITLE, title);\n"
+              "                sendIntent.setClipData(android.content.ClipData.newPlainText(title, shareText));\n"
+              "                try {\n"
+              "                    if (which == 0) {\n"
+              "                        getParentActivity().startActivity(Intent.createChooser(sendIntent, getString(R.string.XtelAvatarShare)));\n"
+              "                    } else {\n"
+              "                        getParentActivity().startActivity(sendIntent);\n"
+              "                    }\n"
+              "                } catch (Exception e) {\n"
+              "                    FileLog.e(e);\n"
+              "                }\n"
+              "            }\n"
+              "        });\n"
+              "        showDialog(builder.create());\n"
+              "    }\n\n"
+              "    public void showSelectStatusDialog() {\n")
+print("ok  B13: avatar Share / Copy / Direct Share menu")
 print("ALL PATCHES APPLIED")
