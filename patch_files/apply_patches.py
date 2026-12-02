@@ -138,6 +138,9 @@ print(f"ok  icon: {n_icons} images, backgrounds, monochrome")
 # 9. welcome splash over the intro: wordmark + "Welcome to Xtel", fade/rise in, then reveal the pages
 shutil.copy(os.path.join(FILES, "XtelWelcomeView.java"),
             path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelWelcomeView.java"))
+shutil.copy(os.path.join(FILES, "XtelProxyQr.java"),
+            path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelProxyQr.java"))
+print("ok  XtelProxyQr.java added")
 replace_exact("TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java",
               "        fragmentView = scrollView;",
               "        android.widget.FrameLayout xwelRoot = new android.widget.FrameLayout(context);\n"
@@ -204,18 +207,7 @@ replace_exact(PROXY_LIST,
               "        CameraScanActivity.showAsSheet(this, false, CameraScanActivity.TYPE_QR, new CameraScanActivity.CameraScanActivityDelegate() {\n"
               "            @Override\n"
               "            public void didFindQr(String text) {\n"
-              "                if (getParentActivity() == null || TextUtils.isEmpty(text)) {\n"
-              "                    return;\n"
-              "                }\n"
-              "                String link = text.trim();\n"
-              "                int q = link.indexOf('?');\n"
-              "                if (q < 0) {\n"
-              "                    return;\n"
-              "                }\n"
-              "                String lower = link.toLowerCase();\n"
-              "                String kind = lower.contains(\"socks\") ? \"socks\" : (lower.contains(\"webproxy\") ? \"webproxy\" : \"proxy\");\n"
-              "                android.net.Uri uri = android.net.Uri.parse(\"tg://\" + kind + \"?\" + link.substring(q + 1));\n"
-              "                AndroidUtilities.handleProxyIntent(getParentActivity(), new Intent(Intent.ACTION_VIEW, uri), true);\n"
+              "                org.telegram.ui.Components.XtelProxyQr.handle(getParentActivity(), text);\n"
               "            }\n"
               "        });\n"
               "    }\n\n"
@@ -742,7 +734,7 @@ replace_exact("TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java"
               "        }\n"
               "        final float[] hsv = getTempHsv(5);\n"
               "        Color.colorToHSV(color, hsv);\n"
-              "        if (hsv[1] < 0.25f || hsv[2] < 0.18f || hsv[0] < 175f || hsv[0] > 275f) {\n"
+              "        if (hsv[1] < 0.08f || hsv[2] < 0.12f || hsv[0] < 175f || hsv[0] > 275f) {\n"
               "            return color;\n"
               "        }\n"
               "        hsv[0] = 338f;\n"

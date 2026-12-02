@@ -21,10 +21,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check patcher syntax and archive consistency
+      - name: Regenerate launcher icons, check Python syntax and archive consistency
         run: |
           set -e
-          python3 -m py_compile patch_files/apply_patches.py
+          python3 -m venv .venv-icons
+          .venv-icons/bin/pip install --disable-pip-version-check Pillow
+          .venv-icons/bin/python patch_files/generate_icons.py
+          python3 -m py_compile patch_files/apply_patches.py patch_files/generate_icons.py
           python3 patch_files/make_zip.py
           cp Xtel-patch.zip "$RUNNER_TEMP/xtel-patch-first.zip"
           python3 patch_files/make_zip.py
