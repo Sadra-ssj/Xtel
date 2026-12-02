@@ -113,6 +113,9 @@
 - **ریسک:** متوسط؛ manifest حساس است.
 
 ## B12 — مورد ۲۳: آیکون‌های طلایی، برنزی و بنفش (تازه، stage-17)
+
+- **پیاده‌سازی اولیه (stage-29):** سه عضو عادی Gold/Bronze/Purple به `LauncherIconController`، رشته‌ها، aliasهای Manifest و منابع adaptive/legacy اضافه شدند؛ foreground اصلی Xtel حفظ شده است.
+- **مانده:** CI باید پچ و ادغام منابع را تأیید کند؛ سپس تغییر هر سه آیکون روی گوشی واقعی تست شود. تا آن زمان مورد ۲۳ جزئی است، نه کامل.
 - **درخواست:** در `Chat Settings → App Icon` علاوه بر Default/Vintage/Aqua، سه آیکون طلایی، برنزی و بنفش هم باشد (گزارش PDF ۲، بند ۴).
 - **محل:** `LauncherIconController.LauncherIcon` (شش عضو فعلی)، `AndroidManifest.xml` (سه `activity-alias` تازه)، `strings.xml` (`AppIconGold`/`AppIconBronze`/`AppIconPurple`)، و سه دراوابل پس‌زمینهٔ گرادیان + سه `mipmap-anydpi-v26` تازه.
 - **نکته:** foreground همان آیکون Xtel (مورد ۱) می‌ماند؛ فقط پس‌زمینه عوض می‌شود، تا سه رنگ با هویت اپ یکی باشند.
