@@ -122,6 +122,9 @@
 - **ریسک:** کم تا متوسط؛ فقط منابع و یک enum، ولی manifest حساس است (کنار B7).
 
 ## B13 — مورد ۲۴: منوی Share / Copy / Direct Share روی آواتار (تازه، stage-17)
+
+- **پیاده‌سازی اولیه (stage-30):** تپ روی خود آواتار از `DialogCell` به `DialogsActivity` می‌رود؛ سه گزینه Share/Copy/Direct Share اضافه شد. long-press تلگرام دست‌نخورده است.
+- **مانده:** تأیید CI و تست واقعی روی گوشی برای row tap، story tap، selection mode و resolver/direct-share.
 - **درخواست:** کلیک روی آواتار در لیست چت‌ها، یک منوی سه‌گزینه‌ای باز کند: Share، Copy، Direct Share — برای شخص، گروه، کانال و ربات (گزارش PDF ۲، بند ۵).
 - **محل:** `DialogCell` (کلیک روی `imageView`) → پاپ‌آپ سبک در `DialogsActivity`؛ Share = `Intent.ACTION_SEND` با لینک `t.me/...` یا متن، Copy = `ClipboardManager`، Direct Share = `Intent.ACTION_SEND` + `createChooser` با `ClipData`.
 - **محدودیت:** منوی long-press فعلی تلگرام دست نمی‌خورد (مورد ۱۰: بدون حذف قابلیت و بدون تکرار).
