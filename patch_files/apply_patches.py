@@ -1956,7 +1956,7 @@ replace_exact(STREAM,
               "                        if (downloadCancelled) {\n"
               "                            continue;\n",
               "                        if (downloadCancelled || !opened) {\n"
-              "                            continue;\n")
+              "                            continue;\n", 2)
 replace_exact(STREAM,
               "                                    if (!downloadCancelled && loadOperation.isFinished() && !currentFile.exists()) {\n",
               "                                    if (opened && !downloadCancelled && loadOperation.isFinished() && !currentFile.exists()) {\n")
