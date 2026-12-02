@@ -3,7 +3,7 @@
 این فایل **تنها مرجع وضعیت** است و مستقیم از فایل `Xtel_Requirements.pdf` نوشته شده.
 قاعدهٔ طلایی: هیچ موردی ✅ نمی‌شود مگر کدش در `patch_files/` باشد، پچ روی کلون تازه اعمال شود و در `reports/` گزارش آن مرحله ثبت شده باشد.
 
-- شاخهٔ کاری: `feature/b8-chat-folders-sort` — آخرین گزارش: [stage-37](reports/stage-37-xtel-31-corrective-release.md). وضعیت بیلد و مستندات در `reports/PROGRESS.md` ثبت می‌شود.
+- شاخهٔ کاری: `feature/b8-chat-folders-sort` — آخرین گزارش: [stage-38](reports/stage-38-b6-cancellation-integration-map.md). وضعیت بیلد و مستندات در `reports/PROGRESS.md` ثبت می‌شود.
 - گزارش مراحل: [reports/PROGRESS.md](reports/PROGRESS.md)
 - لیست کار باقی‌مانده با جزئیات و ترتیب قفل‌شده: [reports/BACKLOG.md](reports/BACKLOG.md)
 - متن دائمی درخواست کاربر (ترجمهٔ خوانای PDF): [docs/Xtel_Requirements.txt](docs/Xtel_Requirements.txt)
