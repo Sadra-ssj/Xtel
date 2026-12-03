@@ -87,3 +87,11 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - The folder tab strip is tightened by reducing outer tab padding from 24dp to 8dp and selector padding from 12.5dp to 6dp; icon-only glyph reservation is reduced from 19dp to 16dp and glyph drawing from 14dp to 12dp.
 - The active folder title now retains the Xtel brand mark and appends the folder name at 50% relative size. The original status drawable is preserved.
 - Exact-match validation and visual fit across narrow phones/tablets are pending.
+
+
+## Implementation audit — PDF-14 (2026-12-03)
+- Full chat deletion calls local cleanDraft and the Xtel server-side clearDraftOnServer path.
+- The server-side call is unconditional within the full-delete branch; it does not depend on a local cached DraftMessage being present. This covers the case where the server draft exists but local draft cache is empty.
+- clearDraftOnServer builds TL_messages_saveDraft with an empty message and a valid InputPeer; encrypted dialogs are skipped because they do not use server drafts.
+- XtelChatFolders.removeVisit also removes the deleted dialog's visit-frequency metadata.
+- Patch application passed in Run 28. Runtime relogin/network-failure behavior still requires an APK/device test; the item remains partially open until that verification.

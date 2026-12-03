@@ -193,8 +193,8 @@
 | ۱۰ | ۱۰ | تثبیت Xtel title، جای منو/سرچ، indicator Ghost و toggleهای Proxy/Ghost در overflow | نشانگر Ghost فقط هنگام فعال‌بودن در action bar ظاهر می‌شود؛ toggleهای Proxy/Ghost در overflow؛ validation سبز، APK compile مانده | 🟡 |
 | ۱۱ | ۱۱ | اصلاح search overlay و جلوگیری از پوشاندن hamburger/menu | حاشیهٔ ۵۶dp در دو طرف فیلد بازشده اعمال شد؛ patch validation سبز، بررسی بصری روی عرض‌های کوچک مانده | 🟡 |
 | ۱۲ | ۱۲ | شیت پایین‌صفحهٔ Forward با فیلتر Chat Folder | شیت موجود؛ جست‌وجو و glyphهای واقعی Xtel آماده؛ کنترل‌های QUOTE/TEXT/EDIT و اتصال رفتار هنوز مانده | 🟡 |
-| ۱۳ | ۱۳ | کوچک‌سازی tabها و نمایش نام فولدر فعال کنار Xtel در حالت icon-only | آیکون‌تب موجود؛ اندازه و title placement تکمیل شود | 🟡 |
-| ۱۴ | ۱۴ | پاک‌سازی قطعی local/server drafts پس از حذف کامل چت | patch موجود؛ مسیر sync/reload و restore بررسی شود | 🟡 |
+| ۱۳ | ۱۳ | کوچک‌سازی tabها و نمایش نام فولدر فعال کنار Xtel در حالت icon-only | فاصلهٔ tab به ۸dp، glyph رزرو ۱۶dp، نام فولدر با RelativeSizeSpan(0.5f) کنار Xtel؛ Run 28 سبز، بررسی بصری مانده | 🟡 |
+| ۱۴ | ۱۴ | پاک‌سازی قطعی local/server drafts پس از حذف کامل چت | cleanDraft محلی + saveDraft خالی روی سرور حتی وقتی cache محلی draft ندارد؛ Run 28 سبز، تست relogin/network مانده | 🟡 |
 | ۱۵ | ۱۵ | تکمیل آیتم‌های کاربردی Side Menu و انیمیشن ورود/خروج | side menu موجود؛ مقایسه با تصویر و حفظ قابلیت‌ها لازم است | 🟡 |
 | ۱۶ | ۱۶ | تکمیل اکشن‌بار Select با اکشن‌های غیرتکراری مرجع | Select All و ظاهر شناور موجود؛ بقیهٔ اکشن‌ها باید تطبیق شوند | 🟡 |
 | ۱۷ | ۱۷ | اصلاح Grid top inset، ۴/۵ ستون، badge و preview؛ List با title centered و preview پنج پیام | XtelGridView و GhostPreview موجود؛ الزام پنج پیام List و چیدمان جدید ناقص است | 🟡 |
