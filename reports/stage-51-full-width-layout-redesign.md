@@ -2,7 +2,7 @@
 
 - **تاریخ:** 2026-12-03
 - **شاخه:** `feature/b8-chat-folders-sort`
-- **وضعیت:** پچ آمادهٔ validation؛ build APK بعد از آن لازم است.
+- **وضعیت:** patch validation سبز؛ build APK و بازبینی بصری همچنان لازم است.
 
 ## مرحلهٔ ۱ — تحلیل عمیق
 - PDF-07 می‌خواهد متن کوتاه/بلند، عکس، ویدئو، فایل، لینک و سایر پیام‌ها یک عرض یکنواخت داشته باشند و در RTL/LTR از نظر جای‌گیری و ابعاد به‌هم نریزند.
@@ -22,7 +22,7 @@
 - عرض هدف از `XtelFullWidth` می‌آید و سقف آن parent width است؛ در split-screen یا topics column از عرض ردیف خارج نمی‌شود.
 - زمان/متادیتای پیام با `availableTimeWidth` محدود می‌شود تا متن از حباب بیرون نزند.
 - آلبوم‌ها، استیکرها، round video، story منقضی و compact-in بدون حباب از تغییر مستثنا هستند تا ساختار بومی Telegram نشکند.
-- exact-match، resource validation و Java compilation باید در CI پس از commit تأیید شوند.
+- Run 22 (`46991867899`) تمام مراحل patch validation را با موفقیت گذراند: syntax/archive، clone upstream، exact-match patch application و resource/manifest validation. این workflow کامپایل Java یا ساخت APK انجام نمی‌دهد؛ بنابراین آن دو همچنان باز هستند.
 
 ## مرحلهٔ ۴ — مستندسازی
 - فایل‌های مؤثر: `XtelFullWidth.java`، `MessageObject.java` و `ChatMessageCell.java` از طریق `apply_patches.py`.
@@ -36,4 +36,4 @@
 - Run 21 در مرحلهٔ اعمال پچ متوقف شد؛ پیام دقیق: برای anchor مربوط به `backgroundWidth = maxChildWidth + dp(31)` دو match وجود داشت، اما پچ اول `count=1` می‌خواست.
 - این خطا ناشی از دو early-return مشابه در سورس upstream بود، نه خطای کد جاوا.
 - پچ اصلاح شد تا همان دو مورد را با `count=2` جایگزین کند؛ هیچ تغییر مستقیمی در سورس clone انجام نشده است.
-- validation باید دوباره اجرا شود؛ تا آن زمان PDF-07 تکمیل‌شده محسوب نمی‌شود.
+- اصلاح با `count=2` در Run 22 روی clone تازه اعمال شد و کل patch validation سبز شد.

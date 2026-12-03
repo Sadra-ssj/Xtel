@@ -62,3 +62,10 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 ## PDF-07 validation correction
 - First patch-validation attempt stopped safely at an exact-match guard: the upstream `calcBackgroundWidth` contains two identical early-return branches, while the initial patch expected one.
 - The patch now declares the exact expected count as two. No cloned upstream source was modified directly; the patcher remains the only source of changes.
+
+
+## Implementation update — PDF-10 (2026-12-03)
+- A dedicated Ghost icon is added to the main chat-list action bar. Its selected/alpha state reflects the account-scoped Ghost preference and tapping it toggles the same setting used by Xtel Settings.
+- The main three-dot menu gains two non-duplicate checked controls: Ghost Mode and Proxy. Ghost uses the existing Xtel preference; Proxy reuses Telegram's current proxy selection, settings persistence, connection engine and notification.
+- If no proxy is configured, selecting Proxy opens Telegram's existing Proxy screen instead of pretending that the proxy was enabled.
+- Validation is pending. The existing search/menu geometry must be checked in the same build to ensure the extra action does not overlap the hamburger or search control.
