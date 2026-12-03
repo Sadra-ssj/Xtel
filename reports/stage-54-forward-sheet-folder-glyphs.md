@@ -18,7 +18,7 @@
 - folder id و callback انتخاب مقصد تغییری نکرده؛ فقط نمایش و دسترس‌پذیری چیپ‌ها عوض شده است.
 - آیکون‌ها از همان جدول glyph تب‌های اصلی استفاده می‌کنند، بنابراین نگاشت معنایی دو بخش diverge نمی‌شود.
 - کنترل‌های QUOTE/TEXT/EDIT در تصویر مرجع هنوز باید به منطق واقعی forwarding متصل شوند؛ کنترل غیرفعال/تزئینی اضافه نشده است.
-- exact-match، resource validation و Java compile در CI بعد از commit لازم است.
+- Run 26 (`47058922087`) تمام پچ‌ها را روی clone تازه اعمال کرد و resource/manifest validation را با موفقیت گذراند. Java compile هنوز انجام نشده است.
 
 ## مرحلهٔ ۴ — مستندسازی
 - فایل‌های تغییر: patch_files/files/XtelForwardSheet.java و patch_files/apply_patches.py.

@@ -369,7 +369,7 @@ replace_exact(FILTER_TABS,
 replace_exact(FILTER_TABS,
               "            tabWidth = currentTab.titleWidth + ((countWidth != 0 && !animateCounterRemove) ? countWidth + dp(-2 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
               "            float textX = (getMeasuredWidth() - tabWidth) / 2f;",
-              "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(19) : 0;\n"
+              "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(16) : 0;\n"
               "            tabWidth = currentTab.getXtelTitleWidth() + xtelIconSpace + ((countWidth != 0 && !animateCounterRemove) ? countWidth + dp(-2 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
               "            float textX = (getMeasuredWidth() - tabWidth) / 2f + xtelIconSpace;\n"
               "            if (currentTab.iconRes != 0) {\n"
@@ -382,8 +382,8 @@ replace_exact(FILTER_TABS,
               "                }\n"
               "                if (xtelIconDrawable != null) {\n"
               "                    xtelIconDrawable.setColorFilter(new PorterDuffColorFilter(textPaint.getColor(), PorterDuff.Mode.SRC_IN));\n"
-              "                    final int xtelIconSize = dp(14);\n"
-              "                    final int xtelIconX = (int) (textX - xtelIconSpace + dp(3));\n"
+              "                    final int xtelIconSize = dp(12);\n"
+              "                    final int xtelIconX = (int) (textX - xtelIconSpace + dp(2));\n"
               "                    final int xtelIconY = (getMeasuredHeight() - xtelIconSize) / 2;\n"
               "                    xtelIconDrawable.setBounds(xtelIconX, xtelIconY, xtelIconX + xtelIconSize, xtelIconY + xtelIconSize);\n"
               "                    xtelIconDrawable.draw(canvas);\n"
@@ -392,7 +392,7 @@ replace_exact(FILTER_TABS,
 replace_exact(FILTER_TABS,
               "            int tabWidth = currentTab.titleWidth + (countWidth != 0 ? countWidth + dp(6 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
               "            int textX = (getMeasuredWidth() - tabWidth) / 2;",
-              "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(19) : 0;\n"
+              "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(16) : 0;\n"
               "            int tabWidth = currentTab.getXtelTitleWidth() + xtelIconSpace + (countWidth != 0 ? countWidth + dp(6 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n"
               "            int textX = (getMeasuredWidth() - tabWidth) / 2 + xtelIconSpace;")
 replace_exact(FILTER_TABS,
@@ -1019,7 +1019,7 @@ replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessagesContro
 print("ok  PDF-03: stable per-folder visit-frequency sort after collection")
 
 replace_exact(DIALOGS,
-              "import org.telegram.messenger.XiaomiUtilities;\n",
+              "import org.telegram.messenger.XiaomiUtilities;\nimport android.text.style.RelativeSizeSpan;\n",
               "import org.telegram.messenger.XiaomiUtilities;\nimport org.telegram.messenger.XtelChatFolders;\n")
 replace_exact(DIALOGS,
               "    private FilterTabsView filterTabsView;\n",
@@ -1071,7 +1071,16 @@ replace_exact(DIALOGS,
               "        final int selected = viewPages[0].selectedType;\n"
               "        if (filters.size() > 1 && selected > 0 && selected < filters.size()) {\n"
               "            final MessagesController.DialogFilter filter = filters.get(selected);\n"
-              "            actionBar.setTitle(filter.name == null ? \"\" : filter.name);\n"
+              "            if (xtelBrandTitle != null) {\n"
+              "                SpannableStringBuilder folderTitle = new SpannableStringBuilder(xtelBrandTitle);\n"
+              "                folderTitle.append(\"  \");\n"
+              "                int folderNameStart = folderTitle.length();\n"
+              "                folderTitle.append(filter.name == null ? \"\" : filter.name);\n"
+              "                folderTitle.setSpan(new RelativeSizeSpan(0.5f), folderNameStart, folderTitle.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);\n"
+              "                actionBar.setTitle(folderTitle, statusDrawable);\n"
+              "            } else {\n"
+              "                actionBar.setTitle(filter.name == null ? \"\" : filter.name);\n"
+              "            }\n"
               "        } else if (xtelBrandTitle != null) {\n"
               "            actionBar.setTitle(xtelBrandTitle, statusDrawable);\n"
               "        }\n"
@@ -2328,5 +2337,12 @@ replace_exact(DIALOGS,
               "        if (fragmentSearchField != null) {\n            contentView.addView(fragmentSearchField, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.TOP, 7, -2, 7, 0));\n        }",
               "        if (fragmentSearchField != null) {\n            // Reserve both action-bar edges so the search field cannot cover hamburger or trailing controls in RTL/LTR.\n            contentView.addView(fragmentSearchField, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.TOP, 56, -2, 56, 0));\n        }")
 print("ok  PDF-11: expanded search field no longer covers hamburger or trailing actions")
+
+replace_exact(FILTER_TABS,
+              "    private static final float TAB_PADDING_WIDTH = 24;\n"
+              "    private static final float TAB_INTERNAL_PADDING = 12.5f;\n",
+              "    private static final float TAB_PADDING_WIDTH = 8;\n"
+              "    private static final float TAB_INTERNAL_PADDING = 6;\n")
+print("ok  PDF-13: compact folder strip and half-size folder title beside Xtel")
 
 print("ALL PATCHES APPLIED")

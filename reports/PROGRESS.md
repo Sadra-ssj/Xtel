@@ -25,7 +25,8 @@
 
 | مرحله | تاریخ | کامیت | کار انجام‌شده | موارد چک‌لیست |
 |-------|-------|-------|----------------|----------------|
-| [stage-54](stage-54-forward-sheet-folder-glyphs.md) | 2026-12-03 | pending | یکسان‌سازی آیکون‌های فولدر در Forward sheet با glyphهای واقعی Xtel و اصلاح نمایش نشانگر Ghost | PDF-10، PDF-12 (validation مانده) |
+| [stage-55](stage-55-compact-folder-tabs-title.md) | 2026-12-03 | pending | فشرده‌سازی تب‌های فولدر و نمایش نام فولدر فعال کنار Xtel با اندازهٔ ۵۰٪ | PDF-13 (در انتظار CI) |
+| [stage-54](stage-54-forward-sheet-folder-glyphs.md) | 2026-12-03 | `8293c2b` | یکسان‌سازی آیکون‌های فولدر در Forward sheet با glyphهای واقعی Xtel و اصلاح نمایش نشانگر Ghost | PDF-10، PDF-12 (patch validation run 26 سبز) |
 | [stage-53](stage-53-search-hamburger-overlap.md) | 2026-12-03 | `9a08ba0` | جلوگیری از پوشاندن hamburger و اکشن‌های نوار بالا توسط Search بازشده | PDF-11 (patch validation run 25 سبز) |
 | [stage-52](stage-52-topbar-ghost-proxy-controls.md) | 2026-12-03 | `3da0ed9` | نشانگر Ghost در نوار بالا و toggleهای Proxy/Ghost در منوی سه‌نقطه؛ ثبت محدودیت Play Protect | PDF-08 تا PDF-10 (patch validation run 25 سبز؛ APK compile مانده) |
 | [stage-51](stage-51-full-width-layout-redesign.md) | 2026-12-03 | `eed46c8` | اعمال عرض نهایی پیش از محاسبهٔ محتوا، یکسان‌سازی inset متن/حباب، وسط‌چین‌کردن مدیای حفظ‌کنندهٔ نسبت | PDF-07 (patch validation run 22 سبز؛ APK compile مانده) |

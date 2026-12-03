@@ -81,3 +81,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - The Forward sheet previously showed the same generic folder icon for every folder. It now uses XtelFolderIcons.iconFor(...) so Users, Groups, Supergroups, Channels, Bots, Owner, Favourites and All Chats use the same semantic glyph family as the main folder tabs.
 - Folder chips expose accessible content descriptions and keyboard focus.
 - The Plus reference also shows QUOTE, TEXT and EDIT controls. Those controls are not yet implemented because their exact send semantics must be connected to Telegram's native forwarding state rather than added as decorative/inert switches.
+
+
+## Implementation update — PDF-13 (2026-12-03)
+- The folder tab strip is tightened by reducing outer tab padding from 24dp to 8dp and selector padding from 12.5dp to 6dp; icon-only glyph reservation is reduced from 19dp to 16dp and glyph drawing from 14dp to 12dp.
+- The active folder title now retains the Xtel brand mark and appends the folder name at 50% relative size. The original status drawable is preserved.
+- Exact-match validation and visual fit across narrow phones/tablets are pending.
