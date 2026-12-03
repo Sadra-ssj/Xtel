@@ -6,7 +6,7 @@
 
 | اولویت | مورد PDF | کار | شرط عبور |
 |---:|---:|---|---|
-| ۱ | ۰۳ | تثبیت اصلاح brace مرحلهٔ ۶۵ در patch generator و اجرای Patch Validation + Release Build برای هر دو ABI | هر دو ABI کامپایل، امضا و verify شوند؛ هیچ خطای Java باقی نماند |
+| ۱ | ۱۰ | اصلاح escaping کوتیشن در پچ Proxy که Run 41 در DialogsActivity.java:13939 آشکار کرد؛ سپس Patch Validation و Release Build هر دو ABI | Java compile، جمع‌آوری APK، zipalign، امضا و apksigner verify برای هر دو ABI |
 | ۲ | ۰۱–۰۲ | تثبیت icon generator، تم‌های Gold/Bronze/Purple، splash، QR و رنگ‌های ورود | exact-match validation، build و بررسی بصری روی دستگاه |
 | ۳ | ۰۴ و ۱۷ | یکپارچه‌سازی List/Grid/Ghost: clipping، ۴/۵ ستون، List title center و preview پنج پیام، Grid preview تا ۲۰ پیام | تست عدم read receipt در preview و صحت بازشدن چت برای Seen نهایی |
 | ۴ | ۰۵ و ۱۶ | تکمیل منوی پیام و نوار Select با اکشن‌های غیرتکراری | تست تک‌پیام/چندپیام، forward، copy و Saved Messages |
@@ -29,4 +29,4 @@
 
 ## مانع فعلی
 
-Stage 47 / Release Run 40 در کامپایل Java هر دو ABI شکست خورده است. گزارش Stage 65 می‌گوید brace اضافی در درج PDF-03 حذف شده؛ اولویت اول، اثبات این اصلاح با یک Release Build تازه است. تا آن زمان هیچ APK جدیدی «نهایی» اعلام نمی‌شود.
+Release Run 41 هر دو ABI را در `DialogsActivity.java:13939` به‌علت درج `\\\"` به‌جای کوتیشن عادی Java متوقف کرد. خطای قبلی PDF-03 در `MessagesController.java` در این اجرا تکرار نشد؛ پس اصلاح brace مرحلهٔ ۶۵ از مانع قبلی عبور کرده، اما بیلد کامل هنوز تأیید نشده است. اولویت فعلی اصلاح مولد پچ Proxy و اجرای مجدد validation و release است. تا تولید و verify هر دو APK، هیچ نسخه‌ای نهایی محسوب نمی‌شود.
