@@ -17,7 +17,7 @@
 - Grid همچنان روی همان DialogsAdapter بنا شده؛ ترتیب، فیلتر و pinning تغییر نمی‌کند.
 - منطق ۴/۵ ستون، badge unread و آیکون preview مستقل حفظ شده است.
 - سقف Ghost Preview همچنان ۲۰ پیام است؛ PDF-04 همین مقدار را درخواست کرده بود و برای PDF-17 بدون شاهد تغییر داده نمی‌شود.
-- exact-match و Java compile در CI لازم است.
+- Run 32 (47061877975) exact-match تمام پچ‌ها و resource/manifest validation را با موفقیت گذراند؛ Java compile/APK build هنوز انجام نشده است.
 
 ## مرحلهٔ ۴ — مستندسازی
 - فایل‌ها: patch_files/files/XtelGridView.java و patch_files/apply_patches.py.

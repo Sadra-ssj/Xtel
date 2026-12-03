@@ -120,3 +120,10 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - The screenshot corresponds to Telegram's native Rich Article editor, implemented by ChatAttachAlertRichLayout/RichEditorListView. Its undo/redo history, add-block control and overflow menu match the pictured editing surface.
 - The native activation path is the chat attachment (+) panel → Article. The button is shown only when plainTextEnabled and MessagesController.richEditorAvailable() are true; this server capability gate is preserved.
 - Xtel relabels that entry to "Rich Text" so the activation path is discoverable. No duplicate editor or bypass of Telegram's feature gate is introduced.
+
+
+## CI result — PDF-16 to PDF-18 (2026-12-03)
+- Run 32 (47061877975) completed successfully: the full patch set applied to a fresh upstream clone, all exact-match guards passed, launcher/resource/manifest validation passed, and Xtel-patch.zip synchronized to the branch.
+- PDF-16 Save to Saved Messages and Forward without quoting patches applied.
+- PDF-17 dynamic Grid top inset source callback and view padding synchronization applied.
+- PDF-18 Rich Text attachment label applied; the native rich editor feature gate remains intact.

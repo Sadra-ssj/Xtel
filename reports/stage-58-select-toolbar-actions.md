@@ -40,3 +40,9 @@
 - anchor جدید، فلگ xtelForwardWithoutQuote را پیش از ساخت XtelForwardSheet قرار می‌دهد؛ مسیر انتخاب فولدر حفظ می‌شود.
 - Save to Saved Messages همچنان از didSelectDialogs استفاده می‌کند و در Saved Messages خودش مخفی می‌ماند.
 - اصلاح همراه PDF-17 و PDF-18 در Run بعدی اعتبارسنجی می‌شود.
+
+
+## نتیجهٔ نهایی CI
+- Run 32 (47061877975) موفق شد؛ پچ‌های PDF-16، PDF-17 و PDF-18 بدون خطای exact-match اعمال شدند.
+- resource/manifest validation موفق و Xtel-patch.zip با شاخه همگام شد.
+- Java compile/APK build هنوز انجام نشده است.

@@ -196,9 +196,9 @@
 | ۱۳ | ۱۳ | کوچک‌سازی tabها و نمایش نام فولدر فعال کنار Xtel در حالت icon-only | فاصلهٔ tab به ۸dp، glyph رزرو ۱۶dp، نام فولدر با RelativeSizeSpan(0.5f) کنار Xtel؛ Run 28 سبز، بررسی بصری مانده | 🟡 |
 | ۱۴ | ۱۴ | پاک‌سازی قطعی local/server drafts پس از حذف کامل چت | cleanDraft محلی + saveDraft خالی روی سرور حتی وقتی cache محلی draft ندارد؛ Run 28 سبز، تست relogin/network مانده | 🟡 |
 | ۱۵ | ۱۵ | تکمیل آیتم‌های کاربردی Side Menu و انیمیشن ورود/خروج | پنل از چپ باز می‌شود؛ Wallet شرطی و Chat Folders با عنوان دقیق اضافه شد؛ تطبیق کامل گزینه‌ها/انیمیشن و CI مانده | 🟡 |
-| ۱۶ | ۱۶ | تکمیل اکشن‌بار Select با اکشن‌های غیرتکراری مرجع | Select All حفظ شد؛ Save to Saved Messages با didSelectDialogs به Saved Messages و Forward without quoting با native drop_author اضافه شد؛ validation مانده | 🟡 |
+| ۱۶ | ۱۶ | تکمیل اکشن‌بار Select با اکشن‌های غیرتکراری مرجع | Select All حفظ شد؛ Save to Saved Messages با didSelectDialogs و Forward without quoting با native drop_author اضافه شد؛ Run 32 سبز، Java compile مانده | 🟡 |
 | ۱۷ | ۱۷ | اصلاح Grid top inset، ۴/۵ ستون، badge و preview؛ List با title centered و preview پنج پیام | XtelGridView و GhostPreview موجود؛ الزام پنج پیام List و چیدمان جدید ناقص است | 🟡 |
-| ۱۸ | ۱۸ | شناسایی و فعال‌سازی حالت Rich Text/Article از تصویر PDF | مسیر native: Attachment (+) → Rich Text (Article)، فقط در صورت richEditorAvailable؛ label اختصاصی Xtel اضافه شد | 🟡 |
+| ۱۸ | ۱۸ | شناسایی و فعال‌سازی حالت Rich Text/Article از تصویر PDF | مسیر native: Attachment (+) → Rich Text (Article)، فقط در صورت richEditorAvailable؛ label اختصاصی Xtel اضافه شد؛ Run 32 سبز | 🟡 |
 | ۱۹ | ۱۹ | بازطراحی منوی سه‌نقطهٔ Chat بر اساس فهرست تصویر صفحهٔ ۱۷ | منوی فعلی باید با Recent Actions/Add Members/Favorites/Folder/First message/Unmute/Boost/Clear History تطبیق شود | 🟡 |
 | ۲۰ | ۲۰ | ممیزی نهایی fork در برابر Telegram رسمی؛ حفظ تمام قابلیت‌ها و حذف duplicate/bugs | بعد از تکمیل موارد ۱–۱۹ اجرا شود | 🟡 |
 

@@ -2444,4 +2444,132 @@ replace_exact(STRINGS,
               '    <string name="XtelRichText">Rich Text</string>\n')
 print("ok  PDF-18: Rich Text editor entry labeled in the attachment menu")
 
+
+# PDF-19: extend the chat overflow with guarded native actions and an existing-folder picker.
+replace_exact(CHAT,
+              "    private final static int boost_group = 29;\n",
+              "    private final static int boost_group = 29;\n"
+              "    private final static int xtel_recent_actions = 34;\n"
+              "    private final static int xtel_add_members = 35;\n"
+              "    private final static int xtel_add_to_folder = 36;\n"
+              "    private final static int xtel_add_to_favorites = 37;\n"
+              "    private final static int xtel_first_message = 38;\n")
+
+replace_exact(CHAT,
+              "            if (!isTopic && !ChatObject.isMonoForum(currentChat)) {\n"
+              "                clearHistoryItem = headerItem.lazilyAddSubItem(clear_history, R.drawable.msg_clear,\n"
+              "                    LocaleController.getString(UserObject.isBotForum(currentUser) ? R.string.ClearAllHistory : R.string.ClearHistory));\n"
+              "            }\n"
+              "            boolean addedSettings = false;",
+              "            if (!isTopic && !ChatObject.isMonoForum(currentChat)) {\n"
+              "                clearHistoryItem = headerItem.lazilyAddSubItem(clear_history, R.drawable.msg_clear,\n"
+              "                    LocaleController.getString(UserObject.isBotForum(currentUser) ? R.string.ClearAllHistory : R.string.ClearHistory));\n"
+              "            }\n"
+              "            if (!isTopic && currentChat != null && (ChatObject.isChannel(currentChat) || currentChat.gigagroup) && (currentChat.creator || ChatObject.hasAdminRights(currentChat))) {\n"
+              "                headerItem.lazilyAddSubItem(xtel_recent_actions, R.drawable.msg_log, LocaleController.getString(R.string.XtelRecentActions));\n"
+              "            }\n"
+              "            if (!isTopic && currentChat != null && ChatObject.canAddUsers(currentChat)) {\n"
+              "                headerItem.lazilyAddSubItem(xtel_add_members, R.drawable.msg_addcontact, LocaleController.getString(R.string.XtelAddMembers));\n"
+              "            }\n"
+              "            if (!isTopic && currentEncryptedChat == null && dialog_id != 0) {\n"
+              "                headerItem.lazilyAddSubItem(xtel_add_to_folder, R.drawable.msg_folder, LocaleController.getString(R.string.XtelAddToFolder));\n"
+              "                headerItem.lazilyAddSubItem(xtel_add_to_favorites, R.drawable.msg_pin, LocaleController.getString(R.string.XtelAddToFavorites));\n"
+              "                headerItem.lazilyAddSubItem(xtel_first_message, R.drawable.msg_go, LocaleController.getString(R.string.XtelFirstMessage));\n"
+              "            }\n"
+              "            boolean addedSettings = false;")
+
+replace_exact(CHAT,
+              "                } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {\n",
+              "                } else if (id == xtel_recent_actions) {\n"
+              "                    if (currentChat != null && (ChatObject.isChannel(currentChat) || currentChat.gigagroup) && (currentChat.creator || ChatObject.hasAdminRights(currentChat))) {\n"
+              "                        presentFragment(new ChannelAdminLogActivity(currentChat));\n"
+              "                    }\n"
+              "                } else if (id == xtel_add_members) {\n"
+              "                    if (currentChat != null && ChatObject.canAddUsers(currentChat)) {\n"
+              "                        Bundle args = new Bundle();\n"
+              "                        args.putLong(\"chat_id\", currentChat.id);\n"
+              "                        args.putInt(\"type\", ChatUsersActivity.TYPE_USERS);\n"
+              "                        args.putInt(\"selectType\", ChatUsersActivity.SELECT_TYPE_MEMBERS);\n"
+              "                        presentFragment(new ChatUsersActivity(args));\n"
+              "                    }\n"
+              "                } else if (id == xtel_add_to_folder) {\n"
+              "                    xtelShowFolderPicker();\n"
+              "                } else if (id == xtel_add_to_favorites) {\n"
+              "                    xtelAddToFavorites();\n"
+              "                } else if (id == xtel_first_message) {\n"
+              "                    scrollToMessageId(1, 0, false, 0, true, 0);\n"
+              "                } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {\n")
+
+replace_exact(CHAT,
+              "    private void clearHistory(boolean overwrite, TLRPC.TL_updates_channelDifferenceTooLong differenceTooLong) {\n",
+              "    private void xtelAddDialogToFolder(MessagesController.DialogFilter filter) {\n"
+              "        if (filter == null || filter.isDefault() || filter.alwaysShow.contains(dialog_id)) {\n"
+              "            return;\n"
+              "        }\n"
+              "        filter.alwaysShow.add(dialog_id);\n"
+              "        filter.neverShow.remove(dialog_id);\n"
+              "        FilterCreateActivity.saveFilterToServer(filter, filter.flags, filter.name, filter.entities, filter.title_noanimate, filter.color, filter.alwaysShow, filter.neverShow, filter.pinnedDialogs, false, false, true, true, false, ChatActivity.this, null);\n"
+              "        getMessagesController().onFilterUpdate(filter);\n"
+              "        UndoView undo = getUndoView();\n"
+              "        if (undo != null) {\n"
+              "            undo.showWithAction(dialog_id, UndoView.ACTION_ADDED_TO_FOLDER, 1, filter, null, null);\n"
+              "        }\n"
+              "    }\n\n"
+              "    private void xtelShowFolderPicker() {\n"
+              "        if (getParentActivity() == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        ArrayList<MessagesController.DialogFilter> filters = getMessagesController().getDialogFilters();\n"
+              "        ArrayList<MessagesController.DialogFilter> available = new ArrayList<>();\n"
+              "        for (int i = 0; i < filters.size(); i++) {\n"
+              "            MessagesController.DialogFilter filter = filters.get(i);\n"
+              "            if (filter != null && !filter.isDefault()) {\n"
+              "                available.add(filter);\n"
+              "            }\n"
+              "        }\n"
+              "        if (available.isEmpty()) {\n"
+              "            presentFragment(new FiltersSetupActivity());\n"
+              "            return;\n"
+              "        }\n"
+              "        String[] names = new String[available.size()];\n"
+              "        for (int i = 0; i < available.size(); i++) {\n"
+              "            names[i] = available.get(i).name == null ? \"\" : available.get(i).name;\n"
+              "        }\n"
+              "        new AlertDialog.Builder(getParentActivity())\n"
+              "                .setTitle(R.string.XtelAddToFolder)\n"
+              "                .setItems(names, (dialog, which) -> {\n"
+              "                    if (which >= 0 && which < available.size()) {\n"
+              "                        xtelAddDialogToFolder(available.get(which));\n"
+              "                    }\n"
+              "                }).show();\n"
+              "    }\n\n"
+              "    private void xtelAddToFavorites() {\n"
+              "        ArrayList<MessagesController.DialogFilter> filters = getMessagesController().getDialogFilters();\n"
+              "        for (int i = 0; i < filters.size(); i++) {\n"
+              "            MessagesController.DialogFilter filter = filters.get(i);\n"
+              "            String name = filter.name == null ? \"\" : filter.name.toLowerCase();\n"
+              "            if (name.contains(\"fav\") || name.contains(\"star\") || name.contains(\"saved\") || name.contains(\"علاقه\") || name.contains(\"ستاره\")) {\n"
+              "                xtelAddDialogToFolder(filter);\n"
+              "                return;\n"
+              "            }\n"
+              "        }\n"
+              "        // No Favorites folder exists yet; pinning is the native, reversible fallback.\n"
+              "        getMessagesController().pinDialog(dialog_id, true, null, -1);\n"
+              "        UndoView undo = getUndoView();\n"
+              "        if (undo != null) {\n"
+              "            undo.showWithAction(dialog_id, UndoView.ACTION_PIN_DIALOGS, 1, 1600, null, null);\n"
+              "        }\n"
+              "    }\n\n"
+              "    private void clearHistory(boolean overwrite, TLRPC.TL_updates_channelDifferenceTooLong differenceTooLong) {\n")
+
+replace_exact(STRINGS,
+              '    <string name="XtelRichText">Rich Text</string>\n',
+              '    <string name="XtelRichText">Rich Text</string>\n'
+              '    <string name="XtelRecentActions">Recent Actions</string>\n'
+              '    <string name="XtelAddMembers">Add Members</string>\n'
+              '    <string name="XtelAddToFolder">Add to Folder</string>\n'
+              '    <string name="XtelAddToFavorites">Add to Favorites</string>\n'
+              '    <string name="XtelFirstMessage">Go to First Message</string>\n')
+print("ok  PDF-19: Recent Actions, Add Members, Folder/Favorites and First Message actions added")
+
 print("ALL PATCHES APPLIED")

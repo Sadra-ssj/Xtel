@@ -17,7 +17,7 @@
 ## مرحلهٔ ۳ — بازبینی خودکار
 - هیچ RichEditor دوم یا مسیر ارسال پیام موازی ساخته نمی‌شود.
 - RichEditor native همان مدیریت undo/redo، بلوک‌ها، ذخیرهٔ draft و ارسال rich message را حفظ می‌کند.
-- exact-match و resource validation در CI لازم است.
+- Run 32 (47061877975) exact-match پچ و resource/manifest validation را با موفقیت گذراند؛ Java compile/APK build هنوز انجام نشده است.
 
 ## مرحلهٔ ۴ — مستندسازی
 - فایل‌های تغییر: patch_files/apply_patches.py و ChatAttachAlert.java از طریق patch.
