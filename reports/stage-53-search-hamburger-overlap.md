@@ -2,7 +2,7 @@
 
 - **تاریخ:** 2026-12-03
 - **شاخه:** \`feature/b8-chat-folders-sort\`
-- **وضعیت:** پچ آمادهٔ validation.
+- **وضعیت:** patch validation سبز (Run 25).
 
 ## مرحلهٔ ۱ — تحلیل عمیق
 - در سورس upstream، \`FragmentSearchField\` داخل \`contentView\` با عرض \`MATCH_PARENT\` و حاشیهٔ فقط ۷dp از دو طرف اضافه می‌شود.
@@ -16,7 +16,7 @@
 ## مرحلهٔ ۳ — بازبینی خودکار
 - عرض قابل استفادهٔ Search برابر عرض والد منهای ۱۱۲dp می‌شود؛ روی گوشی ۳۶۰dp حدود ۲۴۸dp باقی می‌ماند.
 - ارتفاع، انیمیشن و رفتار watcher تغییر نمی‌کند؛ فقط محدودهٔ افقی View محدود می‌شود.
-- exact-match و resource validation در CI و بررسی عرض‌های کوچک در APK باقی است.
+- Run 25 (47058256009) exact-match تمام پچ‌ها، resource validation و manifest را با موفقیت گذراند. بررسی بصری روی عرض‌های کوچک و APK compile باقی است.
 
 ## مرحلهٔ ۴ — مستندسازی
 - فایل تغییر: \`patch_files/apply_patches.py\`.

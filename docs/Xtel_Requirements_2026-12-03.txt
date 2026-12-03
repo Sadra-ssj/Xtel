@@ -75,3 +75,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - The expanded FragmentSearchField previously used only 7dp side margins, allowing its full-width surface to overlap the hamburger and trailing action hit areas.
 - The patch reserves 56dp on both horizontal edges. Symmetric margins avoid assuming a fixed LTR/RTL side and retain a usable search width on common phone widths.
 - Exact-match validation and narrow-screen layout checks are pending.
+
+
+## Implementation update — PDF-12 (2026-12-03)
+- The Forward sheet previously showed the same generic folder icon for every folder. It now uses XtelFolderIcons.iconFor(...) so Users, Groups, Supergroups, Channels, Bots, Owner, Favourites and All Chats use the same semantic glyph family as the main folder tabs.
+- Folder chips expose accessible content descriptions and keyboard focus.
+- The Plus reference also shows QUOTE, TEXT and EDIT controls. Those controls are not yet implemented because their exact send semantics must be connected to Telegram's native forwarding state rather than added as decorative/inert switches.

@@ -97,7 +97,7 @@ public class XtelForwardSheet extends BottomSheet {
         }
         chipsLayout.removeAllViews();
         if (TextUtils.isEmpty(query)) {
-            addChip(LocaleController.getString(R.string.FilterAllChats), 0);
+            addChip(LocaleController.getString(R.string.FilterAllChats), 0, null);
         }
         ArrayList<MessagesController.DialogFilter> filters = MessagesController.getInstance(currentAccount).getDialogFilters();
         for (int a = 0; a < filters.size(); a++) {
@@ -109,11 +109,11 @@ public class XtelForwardSheet extends BottomSheet {
             if (!TextUtils.isEmpty(query) && !name.toLowerCase().contains(query)) {
                 continue;
             }
-            addChip(name, filter.id);
+            addChip(name, filter.id, filter);
         }
     }
 
-    private void addChip(String name, final int folderId) {
+    private void addChip(String name, final int folderId, MessagesController.DialogFilter filter) {
         final Context context = getContext();
         LinearLayout chip = new LinearLayout(context);
         chip.setOrientation(LinearLayout.VERTICAL);
@@ -123,8 +123,10 @@ public class XtelForwardSheet extends BottomSheet {
 
         ImageView icon = new ImageView(context);
         icon.setScaleType(ImageView.ScaleType.CENTER);
-        icon.setImageResource(R.drawable.settings_folders);
-        icon.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteBlueIcon), PorterDuff.Mode.SRC_IN));
+        // Use the same semantic glyph family as the main folder tabs, including All Chats.
+        icon.setImageResource(filter == null ? R.drawable.xtel_folder_all : XtelFolderIcons.iconFor(currentAccount, filter));
+        icon.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText2), PorterDuff.Mode.SRC_IN));
+        icon.setContentDescription(name);
         chip.addView(icon, LayoutHelper.createLinear(28, 28, Gravity.CENTER_HORIZONTAL));
 
         TextView textView = new TextView(context);
@@ -136,6 +138,8 @@ public class XtelForwardSheet extends BottomSheet {
         textView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText2));
         chip.addView(textView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 0, 2, 0, 0));
 
+        chip.setContentDescription(name);
+        chip.setFocusable(true);
         chip.setOnClickListener(v -> {
             if (callback != null) {
                 callback.onFolderSelected(folderId);

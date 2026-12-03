@@ -190,9 +190,9 @@
 | ۷ | ۷ | بازبینی Full-width برای تمام انواع پیام، RTL/LTR، مدیا و اندازه‌گیری | patch فعلی و تست ۲۵/۲۵ موجود؛ regression و layout جدید بررسی شود | 🟡 |
 | ۸ | ۸ | صیقل بصری/عملکردی کل اپ، بدون حذف یا تکرار گزینه‌های رسمی | وظیفهٔ پیوسته، خروجی در هر مرحله ثبت شود | 🟡 |
 | ۹ | ۹ | ارزیابی امکان نصب بدون Play Protect | خارج از کنترل اپ؛ محدودیت مستند شود، هیچ bypass ناامن اضافه نشود | ⛔ |
-| ۱۰ | ۱۰ | تثبیت Xtel title، جای منو/سرچ، indicator Ghost و toggleهای Proxy/Ghost در overflow | آیکون Ghost با حالت فعال/غیرفعال در action bar و toggleهای Proxy/Ghost در منوی سه‌نقطه اضافه شد؛ validation و بررسی هندسهٔ top bar مانده | 🟡 |
-| ۱۱ | ۱۱ | اصلاح search overlay و جلوگیری از پوشاندن hamburger/menu | حاشیهٔ ۵۶dp در دو طرف فیلد بازشده برای حفظ محدودهٔ لمس منوها اعمال شد؛ validation و اندازه‌گیری روی عرض‌های کوچک مانده | 🟡 |
-| ۱۲ | ۱۲ | شیت پایین‌صفحهٔ Forward با فیلتر Chat Folder | XtelForwardSheet موجود؛ طراحی و رفتار از تصویر دوباره بررسی شود | 🟡 |
+| ۱۰ | ۱۰ | تثبیت Xtel title، جای منو/سرچ، indicator Ghost و toggleهای Proxy/Ghost در overflow | نشانگر Ghost فقط هنگام فعال‌بودن در action bar ظاهر می‌شود؛ toggleهای Proxy/Ghost در overflow؛ validation سبز، APK compile مانده | 🟡 |
+| ۱۱ | ۱۱ | اصلاح search overlay و جلوگیری از پوشاندن hamburger/menu | حاشیهٔ ۵۶dp در دو طرف فیلد بازشده اعمال شد؛ patch validation سبز، بررسی بصری روی عرض‌های کوچک مانده | 🟡 |
+| ۱۲ | ۱۲ | شیت پایین‌صفحهٔ Forward با فیلتر Chat Folder | شیت موجود؛ آیکون‌های فولدر با glyphهای واقعی Xtel یکسان می‌شوند؛ کنترل‌های QUOTE/TEXT/EDIT و رفتار کامل هنوز مانده | 🟡 |
 | ۱۳ | ۱۳ | کوچک‌سازی tabها و نمایش نام فولدر فعال کنار Xtel در حالت icon-only | آیکون‌تب موجود؛ اندازه و title placement تکمیل شود | 🟡 |
 | ۱۴ | ۱۴ | پاک‌سازی قطعی local/server drafts پس از حذف کامل چت | patch موجود؛ مسیر sync/reload و restore بررسی شود | 🟡 |
 | ۱۵ | ۱۵ | تکمیل آیتم‌های کاربردی Side Menu و انیمیشن ورود/خروج | side menu موجود؛ مقایسه با تصویر و حفظ قابلیت‌ها لازم است | 🟡 |
