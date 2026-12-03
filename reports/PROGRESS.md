@@ -23,6 +23,8 @@
 
 ## فهرست مراحل
 
+| [stage-68](stage-68-release-pipeline-audit.md) | 2026-12-03 | ممیزی ثبت شد؛ اصلاح workflow مسدود | کشف امکان انتشار تک-ABI، fallback مبهم APK، نبود Preflight در Release و ریسک نگهداری کلید امضا در Git history | PDF-02، PDF-19، PDF-20 |
+
 | [stage-67](stage-67-release42-java-compile-fixes.md) | 2026-12-03 | Patch Validation #43 موفق | رفع drawableهای ناموجود، عنوان دیالوگ و import اسکنر QR؛ preflight روی upstream سبز شد | PDF-02، PDF-19؛ کامپایل Gradle و تولید APK دو ABI هنوز تأییدنشده |
 
 | مرحله | تاریخ | کامیت | کار انجام‌شده | موارد چک‌لیست |
