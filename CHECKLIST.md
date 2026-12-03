@@ -45,7 +45,7 @@
 | ۱۶ | بازطراحی منوی Select پیام (کانال/چت شخصی) + اکشن‌های کاربردی تازه | 🟡 | ۱۸ | نوار شناور + `Select All` (id 74) در بیلد؛ اکشن‌های تازهٔ بیشتر مانده |
 | ۱۷ | Folders: چیدمان List/Grid، پیش‌نمایش ۵ پیامی، جابه‌جایی/لنگر، کیفیت بصری | 🟡 | ۴ و ۵ | Layout هر فولدر + Grid + Ghost (۲۰ پیام) در بیلد؛ «۵ پیام» و اکشن‌های تازهٔ نخوانده مانده |
 | ۱۸ | نوار ابزار فرمت‌بندی متن موقع نوشتن پیام (تصویر Plus) | 🟡 | — | **از خود تلگرام ۱۳.۴.۳ هست** (انتخاب متن در کادر ارسال → دکمهٔ فرمت → Bold/Italic/Mono/Strike/Underline/Link/Date/Quote/Regular در `EditTextCaption` + `fillActionModeMenu`)؛ پچی لازم نیست، فقط تأیید بصری روی APK مانده |
-| ۱۹ | گزینه‌های سه‌نقطهٔ صفحهٔ چت: Recent Actions / Add Members / Add to Favorites / Add to Folder / Go to first message / Unmute / Boost Channel / Clear History | ❌ | — | Unmute، Boost Channel و Clear History در هدر چت هست؛ **پنج مورد دیگر در هدر چت نیست** (فقط در پروفایل)، پس اضافه‌کردنشان تکرار نیست |
+| ۱۹ | گزینه‌های سه‌نقطهٔ صفحهٔ چت: Recent Actions / Add Members / Add to Favorites / Add to Folder / Go to first message / Unmute / Boost Channel / Clear History | ❌ | — | Unmute، Boost Channel و Clear History از قبل در هدر چت هستند. **بقیه در هدر چت نیستند** و ممیزی ۱۳.۴.۳ نشان داد: Recent Actions فقط در `ChatUsersActivity`/`ChatEditActivity` (`new ChannelAdminLogActivity(currentChat)`) و Add Members فقط در `ProfileActivity` (`GroupCreateActivity` + `addUsersToChat`) هست؛ **Add to Favorites، Add to Folder و Go to first message برای چت اصلاً در تلگرام نیستند** و باید ساخته شوند (نه فقط وصل) |
 | ۲۰ | نگهداری فورک Xtel: آپدیت، اصلاح باگ، بازبینی، مقایسه با نسخهٔ اصلی، نگه‌داشتن آپشن‌ها | ❌ | — | کار پیوسته: هر مرحله باید با نسخهٔ اصلی تلگرام مقایسه شود و باگ‌ها در `reports/DEFECTS.md` ثبت/رفع شوند |
 
 ## شمارش

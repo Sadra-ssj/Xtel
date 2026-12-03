@@ -75,6 +75,21 @@
 
 - **تأیید بصری** رنگ‌ها، اسپلش، دکمهٔ سه‌خط، محو شدنش هنگام جست‌وجو و برگشتنش — فقط با نصب
   APK جدید ممکن است.
-- **مورد ۱۹** کد نوشته نشده؛ صف تازه با آن شروع می‌شود (پنج اکشن در هدر چت، بدون تکرار
-  Unmute/Boost/Clear History).
+- **مورد ۱۹** کد نوشته نشده؛ صف تازه با آن شروع می‌شود.
+
+## ۸) مورد ۱۹ — ممیزی پیش از پیاده‌سازی (تلگرام ۱۳.۴.۳)
+
+| گزینه | در تلگرام | تصمیم مرحلهٔ بعد |
+|--------|-----------|------------------|
+| Unmute | در هدر چت هست (`muteItem` با `msg_mute`/`msg_unmute`) | لازم نیست |
+| Boost Channel | در هدر چت هست (`boosts` + `BoostingBoostChannelMenu`) | لازم نیست |
+| Clear History | در هدر چت هست (`clear_history` / `ClearHistory`) | لازم نیست |
+| Recent Actions | فقط `ChannelAdminLogActivity` از `ChatUsersActivity`/`ChatEditActivity` | وصل‌کردن در هدر برای ادمین |
+| Add Members | فقط `ProfileActivity.openAddMember()` (`GroupCreateActivity` + `setDelegate2` → `addUsersToChat`) | همان بلوک در `ChatActivity` (`chatInfo`/`currentChat` موجودند) |
+| Add to Favorites | **برای چت وجود ندارد** | باید روی فولدرهای آمادهٔ Xtel ساخته شود |
+| Add to Folder | **برای چت وجود ندارد** (فقط داخل صفحهٔ فیلترها) | باید ساخته شود |
+| Go to first message | **نه رشته دارد نه اکشن** | باید ساخته شود |
+
+پس مورد ۱۹ «وصل‌کردن» نیست، ساختن چهار اکشن تازه است؛ در نوبت ۱ صف می‌ماند و
+اول Recent Actions + Add Members (بی‌ریسک، فقط وصل) و بعد بقیه.
 - کامپایل اندروید در این محیط ممکن نیست (SDK/NDK نیست)؛ فقط اعمال پچ + پارس + هم‌گامی زیپ سنجیده شد.
