@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 65 - fix PDF03 sort insertion brace and run full release build
+# build marker: stage 66 - fix Proxy Java quote escaping exposed by release run 41
 
 on:
   workflow_dispatch:
