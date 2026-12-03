@@ -23,7 +23,7 @@
 
 ## فهرست مراحل
 
-| [stage-67](stage-67-release42-java-compile-fixes.md) | 2026-12-03 | اصلاح‌شده؛ CI در انتظار | رفع drawableهای ناموجود، عنوان دیالوگ و import اسکنر QR؛ افزودن preflight نمادهای Java | PDF-02، PDF-19؛ Release #42 علت‌ها را آشکار کرد، APK هنوز ساخته نشده |
+| [stage-67](stage-67-release42-java-compile-fixes.md) | 2026-12-03 | Patch Validation #43 موفق | رفع drawableهای ناموجود، عنوان دیالوگ و import اسکنر QR؛ preflight روی upstream سبز شد | PDF-02، PDF-19؛ کامپایل Gradle و تولید APK دو ABI هنوز تأییدنشده |
 
 | مرحله | تاریخ | کامیت | کار انجام‌شده | موارد چک‌لیست |
 |-------|-------|-------|----------------|----------------|
