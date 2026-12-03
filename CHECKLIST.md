@@ -45,14 +45,14 @@
 | ۱۶ | بازطراحی منوی Select پیام (کانال/چت شخصی) + اکشن‌های کاربردی تازه | 🟡 | ۱۸ | نوار شناور + `Select All` (id 74) در بیلد؛ اکشن‌های تازهٔ بیشتر مانده |
 | ۱۷ | Folders: چیدمان List/Grid، پیش‌نمایش ۵ پیامی، جابه‌جایی/لنگر، کیفیت بصری | 🟡 | ۴ و ۵ | Layout هر فولدر + Grid + Ghost (۲۰ پیام) در بیلد؛ «۵ پیام» و اکشن‌های تازهٔ نخوانده مانده |
 | ۱۸ | نوار ابزار فرمت‌بندی متن موقع نوشتن پیام (تصویر Plus) | 🟡 | — | **از خود تلگرام ۱۳.۴.۳ هست** (انتخاب متن در کادر ارسال → دکمهٔ فرمت → Bold/Italic/Mono/Strike/Underline/Link/Date/Quote/Regular در `EditTextCaption` + `fillActionModeMenu`)؛ پچی لازم نیست، فقط تأیید بصری روی APK مانده |
-| ۱۹ | گزینه‌های سه‌نقطهٔ صفحهٔ چت: Recent Actions / Add Members / Add to Favorites / Add to Folder / Go to first message / Unmute / Boost Channel / Clear History | ❌ | — | Unmute، Boost Channel و Clear History از قبل در هدر چت هستند. **بقیه در هدر چت نیستند** و ممیزی ۱۳.۴.۳ نشان داد: Recent Actions فقط در `ChatUsersActivity`/`ChatEditActivity` (`new ChannelAdminLogActivity(currentChat)`) و Add Members فقط در `ProfileActivity` (`GroupCreateActivity` + `addUsersToChat`) هست؛ **Add to Favorites، Add to Folder و Go to first message برای چت اصلاً در تلگرام نیستند** و باید ساخته شوند (نه فقط وصل) |
+| ۱۹ | گزینه‌های سه‌نقطهٔ صفحهٔ چت: Recent Actions / Add Members / Add to Favorites / Add to Folder / Go to first message / Unmute / Boost Channel / Clear History | 🟡 | — | Unmute، Boost Channel و Clear History از قبل در هدر بودند. **Recent Actions** (فقط کانال/گیگاگروپ با سازنده یا حق ادمین) و **Add Members** (`ChatObject.canAddUsers`) در stage-29 با بند ۳۳ به سه‌نقطهٔ هدر چت اضافه شدند، با همان مسیرهای موجود (`ChannelAdminLogActivity` و `GroupCreateActivity` + `addUsersToChat`). **Add to Favorites، Add to Folder و Go to first message در تلگرام ۱۳.۴.۳ وجود ندارند و باید ساخته شوند**؛ تأیید بصری هم مانده |
 | ۲۰ | نگهداری فورک Xtel: آپدیت، اصلاح باگ، بازبینی، مقایسه با نسخهٔ اصلی، نگه‌داشتن آپشن‌ها | ❌ | — | کار پیوسته: هر مرحله باید با نسخهٔ اصلی تلگرام مقایسه شود و باگ‌ها در `reports/DEFECTS.md` ثبت/رفع شوند |
 
 ## شمارش
 
 - ✅ در بیلد: ۱۰، ۱۱، ۱۲، ۱۴، ۱۵ (۵ مورد)
-- 🟡 ناقص یا تأیید بصری مانده: ۱، ۲، ۳، ۴، ۵، ۶، ۷، ۸، ۱۳، ۱۶، ۱۷، ۱۸ (۱۲ مورد)
-- ❌ شروع نشده: ۱۹، ۲۰ (۲ مورد)
+- 🟡 ناقص یا تأیید بصری مانده: ۱، ۲، ۳، ۴، ۵، ۶، ۷، ۸، ۱۳، ۱۶، ۱۷، ۱۸، ۱۹ (۱۳ مورد)
+- ❌ شروع نشده: ۲۰ (۱ مورد)
 - ⛔ شدنی نیست: ۹ (۱ مورد)
 
 ## قاعدهٔ نگهداری

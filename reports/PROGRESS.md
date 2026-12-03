@@ -53,8 +53,20 @@
 | [stage-19](stage-19-unified-bubble-width.md) | 2026-12-01 | `eee4f34` | تعمیر B5: یک منبع واحد عرض در `XtelFullWidth`، رفع بیرون‌زدگی متن/ریپلای، مدیا با نسبت واقعی و سقف ارتفاع، رفع شکست پچ روی master ۱۳.۴.۰، حذف کف ۱۶۰dp حباب (صفحهٔ تقسیم‌شده) + اسکریپت `tools/check_full_width.py` و رفع شکست بیلد روی AGP 9 (D10) | ۹ |
 | [stage-27](stage-27-pdf20-audit-and-replan.md) | 2026-12-03 | `c843fe6` | فاز صفر PDF تازه: استخراج و بازگردانی ۲۰ مورد (لایهٔ متنی برعکس)، ممیزی ۳۱ بند پچ و ریلیز `xtel-28`، بازنویسی کامل `CHECKLIST.md` و `reports/BACKLOG.md` به ۲۰ سطر، صف تازه | ۱–۲۰ |
 | [stage-28](stage-28-search-button-and-item-map.md) | 2026-12-03 | کامیت جاری | تطبیق ۲۰ سطر با متن خوانای کاربر (`docs/Xtel_new_patch_20_items.txt`)، اصلاح سطر ۱۸ (نوار فرمت‌بندی متن، نه منوی آواتار) و سطر ۱۹، رفع باگ مورد ۱۱ (کادر سرچ روی سه‌خط) با بند ۳۲ | ۸، ۱۱، ۱۸، ۱۹ |
+| [stage-29](stage-29-item-19-recent-actions-add-members.md) | 2026-12-03 | کامیت جاری | مورد ۱۹ (بخش ۱): «Recent Actions» (فقط سازنده/ادمین کانال یا گیگاگروپ) و «Add Members» (`canAddUsers`) در منوی سه‌نقطهٔ هدر چت با بند ۳۳، از همان مسیرهای `ChannelAdminLogActivity` و `GroupCreateActivity`+`addUsersToChat`؛ سه اکشن دیگر مانده | ۱۹ |
 
-## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-03, stage-28)
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-03, stage-29)
+
+- **stage-29 — مورد ۱۹ (بخش ۱):** دو گزینهٔ «Recent Actions» و «Add Members» به سه‌نقطهٔ هدر
+  صفحهٔ چت وصل شدند (بند ۳۳، فقط `ChatActivity.java`): Recent Actions برای کانال/گیگاگروپ
+  وقتی `currentChat.creator` یا `ChatObject.hasAdminRights` باشد و با همان
+  `ChannelAdminLogActivity`؛ Add Members با شرط خود تلگرام `ChatObject.canAddUsers` و همان بلوک
+  `GroupCreateActivity` + `addUsersToChat` که در `ProfileActivity.openAddMember` بود (چت بعد از
+  افزودن، `loadFullChat` می‌زند). سه گزینهٔ دیگر این مورد (Add to Favorites، Add to Folder،
+  Go to first message) در ۱۳.۴.۳ وجود ندارند و باید ساخته شوند؛ مرحلهٔ بعد همان است.
+  **کامپایل اندروید در این محیط ممکن نیست**؛ بررسی: `ALL PATCHES APPLIED` (۳۳ بند)، پارس
+  `javalang` سالم، زیپ `up to date` (۵۳ ورودی). مارکر ورک‌فلو به `stage 29` رسید، پس بیلد با پوش
+  همین کامیت شروع می‌شود و نتیجه‌اش در مرحلهٔ بعد ثبت می‌شود (بیلد ~۱ ساعت است).
 
 - **stage-28 — تطبیق سطرها با متن خوانا + رفع باگ سه‌خط:** متن خوانای ۲۰ مورد از پیام کاربر
   در `docs/Xtel_new_patch_20_items.txt` ذخیره شد (دیگر وابسته به لایهٔ برعکس PDF نیستیم) و هر

@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 28 - item 11: the search field no longer covers the Xtel three-line button
+# build marker: stage 29 - item 19: Recent Actions and Add Members in the chat three-dot menu
 
 on:
   workflow_dispatch:

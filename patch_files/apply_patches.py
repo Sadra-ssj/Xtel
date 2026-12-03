@@ -1504,6 +1504,69 @@ replace_exact(DIALOGS,
               "                super.onSearchFieldVisibilityChanged(visible);\n            }\n")
 print("ok  item 11: the search field never covers the Xtel three-line button")
 
+# 33. item 19, first half: "Recent Actions" and "Add Members" in the chat page's three-dot menu.
+# Both already exist in Telegram, only somewhere else: Recent Actions in ChatEditActivity (a channel or
+# gigagroup only) and Add Members in ProfileActivity.openAddMember(). Neither action is duplicated from
+# the chat header - Telegram's own header has neither - and both reuse the existing code paths, so no
+# request, permission or screen is invented here. Add to Favorites / Add to Folder / Go to first
+# message are a separate step (they do not exist in 13.4.3 at all).
+replace_exact(CHAT,
+              "    private final static int boost_group = 29;\n",
+              "    private final static int boost_group = 29;\n"
+              "    /** Xtel item 19: Recent Actions (admin only) and Add Members in the chat header menu. */\n"
+              "    private final static int xtel_recent_actions = 80;\n"
+              "    private final static int xtel_add_members = 81;\n")
+replace_exact(CHAT,
+              "            translateItem = headerItem.lazilyAddSubItem(translate, R.drawable.msg_translate, LocaleController.getString(R.string.TranslateMessage));\n",
+              "            if (currentChat != null && chatMode != MODE_SAVED && (ChatObject.isChannel(currentChat) || currentChat.gigagroup) &&\n"
+              "                    (currentChat.creator || ChatObject.hasAdminRights(currentChat))) {\n"
+              "                headerItem.lazilyAddSubItem(xtel_recent_actions, R.drawable.msg_log, LocaleController.getString(R.string.EventLog));\n"
+              "            }\n"
+              "            if (currentChat != null && chatMode != MODE_SAVED && ChatObject.canAddUsers(currentChat)) {\n"
+              "                headerItem.lazilyAddSubItem(xtel_add_members, R.drawable.msg_contact_add, LocaleController.getString(R.string.GroupAddMembers));\n"
+              "            }\n"
+              "            translateItem = headerItem.lazilyAddSubItem(translate, R.drawable.msg_translate, LocaleController.getString(R.string.TranslateMessage));\n")
+replace_exact(CHAT,
+              "                } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {\n",
+              "                } else if (id == xtel_recent_actions) {\n"
+              "                    if (currentChat != null) {\n"
+              "                        presentFragment(new ChannelAdminLogActivity(currentChat));\n"
+              "                    }\n"
+              "                } else if (id == xtel_add_members) {\n"
+              "                    xtelOpenAddMember();\n"
+              "                } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {\n")
+replace_exact(CHAT,
+              "    public void fillMessageMenu(\n",
+              "    /** Xtel item 19: Telegram's own \"Add Members\" screen (ProfileActivity.openAddMember) opened\n"
+              "     *  from the chat header. Same arguments, same delegate that calls addUsersToChat, so the\n"
+              "     *  permission checks stay where Telegram already does them.\n"
+              "     */\n"
+              "    private void xtelOpenAddMember() {\n"
+              "        if (currentChat == null || getParentActivity() == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        final Bundle args = new Bundle();\n"
+              "        args.putBoolean(\"addToGroup\", true);\n"
+              "        args.putLong(\"chatId\", currentChat.id);\n"
+              "        final GroupCreateActivity fragment = new GroupCreateActivity(args);\n"
+              "        fragment.setInfo(chatInfo);\n"
+              "        if (chatInfo != null && chatInfo.participants != null) {\n"
+              "            final LongSparseArray<TLObject> ignoreUsers = new LongSparseArray<>();\n"
+              "            for (int a = 0; a < chatInfo.participants.participants.size(); a++) {\n"
+              "                ignoreUsers.put(chatInfo.participants.participants.get(a).user_id, null);\n"
+              "            }\n"
+              "            fragment.setIgnoreUsers(ignoreUsers);\n"
+              "        }\n"
+              "        fragment.setDelegate2((users, fwdCount) -> getMessagesController().addUsersToChat(currentChat, ChatActivity.this, users, fwdCount, null, null, () -> {\n"
+              "            if (currentChat != null) {\n"
+              "                getMessagesController().loadFullChat(currentChat.id, 0, true);\n"
+              "            }\n"
+              "        }));\n"
+              "        presentFragment(fragment);\n"
+              "    }\n\n"
+              "    public void fillMessageMenu(\n")
+print("ok  item 19: Recent Actions and Add Members in the chat header menu")
+
 print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")
 print("ok  B5: full-width messages with an Xtel Settings switch")
