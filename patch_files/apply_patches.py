@@ -2329,7 +2329,7 @@ replace_exact(DIALOGS,
               "            boolean enabled = !org.telegram.messenger.SharedConfig.isProxyEnabled();\n"
               "            android.content.SharedPreferences.Editor proxyEditor = org.telegram.messenger.MessagesController.getGlobalMainSettings().edit();\n"
               "            org.telegram.messenger.SharedConfig.currentProxy.settings.toSharedPreferences(proxyEditor);\n"
-              "            proxyEditor.putBoolean(\\\"proxy_enabled\\\", enabled).commit();\n"
+              "            proxyEditor.putBoolean(\"proxy_enabled\", enabled).commit();\n"
               "            org.telegram.tgnet.ConnectionsManager.setProxySettings(enabled, org.telegram.messenger.SharedConfig.currentProxy.settings);\n"
               "            org.telegram.messenger.NotificationCenter.getGlobalInstance().postNotificationName(org.telegram.messenger.NotificationCenter.proxySettingsChanged);\n"
               "            if (proxyDrawable != null) updateProxyButton(true, true);\n"
