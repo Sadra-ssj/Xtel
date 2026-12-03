@@ -18,6 +18,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.ui.CameraScanActivity;
 
 /**
  * Xtel's branded welcome layer for the login flow.
