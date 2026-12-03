@@ -127,3 +127,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - PDF-16 Save to Saved Messages and Forward without quoting patches applied.
 - PDF-17 dynamic Grid top inset source callback and view padding synchronization applied.
 - PDF-18 Rich Text attachment label applied; the native rich editor feature gate remains intact.
+
+
+## Final static audit — PDF-20 (2026-12-03)
+- Cross-account stream registry collision identified: FileStreamLoadOperation.allStreams was globally keyed by document ID alone, while the same media can be opened from multiple accounts.
+- The pending patch changes the registry to a composite account/document key, exposes getStream(account, documentId), updates stream registration/removal/cancellation, and updates FileLoader to query the current account's stream.
+- This is a static concurrency correction; exact-match validation is pending.

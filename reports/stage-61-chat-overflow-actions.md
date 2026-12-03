@@ -21,7 +21,7 @@
 - Recent Actions و Add Members بر اساس مجوزها محدود شده‌اند.
 - Add to Folder از فهرست فولدرهای حساب جاری استفاده می‌کند و فیلتر default را حذف می‌کند.
 - Favorites fallback به pin واضح و برگشت‌پذیر است؛ فولدر Favorites در صورت وجود، مقصد اصلی است.
-- exact-match و resource/manifest validation در CI لازم است؛ Java compile هنوز انجام نشده است.
+- Run 33 (47062649943) تمام پچ‌ها را با exact-match اعمال کرد و resource/manifest validation سبز شد؛ Java compile/APK build هنوز انجام نشده است.
 
 ## مرحلهٔ ۴ — مستندسازی
 - فایل تغییر: patch_files/apply_patches.py.

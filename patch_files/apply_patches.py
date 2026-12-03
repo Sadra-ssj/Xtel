@@ -90,7 +90,7 @@ replace_exact("TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 # 7. fewer CPU architectures = much shorter native build (phones are arm64 / armv7)
 replace_exact("TMessagesProj_App/build.gradle",
               'abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"',
-              'abiFilters "armeabi-v7a", "arm64-v8a"', count=2)
+              'abiFilters "armeabi-v7a", "arm64-v8a"', count=1)
 
 # 8. own app icon (pink gradient + Xtel wordmark + rocket badge) - replaces Telegram's plane icon files in place
 RES = path("TMessagesProj", "src", "main", "res")
@@ -2544,16 +2544,7 @@ replace_exact(CHAT,
               "                }).show();\n"
               "    }\n\n"
               "    private void xtelAddToFavorites() {\n"
-              "        ArrayList<MessagesController.DialogFilter> filters = getMessagesController().getDialogFilters();\n"
-              "        for (int i = 0; i < filters.size(); i++) {\n"
-              "            MessagesController.DialogFilter filter = filters.get(i);\n"
-              "            String name = filter.name == null ? \"\" : filter.name.toLowerCase();\n"
-              "            if (name.contains(\"fav\") || name.contains(\"star\") || name.contains(\"saved\") || name.contains(\"علاقه\") || name.contains(\"ستاره\")) {\n"
-              "                xtelAddDialogToFolder(filter);\n"
-              "                return;\n"
-              "            }\n"
-              "        }\n"
-              "        // No Favorites folder exists yet; pinning is the native, reversible fallback.\n"
+              "        // The Xtel Favourites preset is defined as the account's pinned chats.\n"
               "        getMessagesController().pinDialog(dialog_id, true, null, -1);\n"
               "        UndoView undo = getUndoView();\n"
               "        if (undo != null) {\n"
@@ -2571,5 +2562,35 @@ replace_exact(STRINGS,
               '    <string name="XtelAddToFavorites">Add to Favorites</string>\n'
               '    <string name="XtelFirstMessage">Go to First Message</string>\n')
 print("ok  PDF-19: Recent Actions, Add Members, Folder/Favorites and First Message actions added")
+
+
+# PDF-20 audit: account-scope the global streaming registry.
+replace_exact(STREAM,
+              "    public static final ConcurrentHashMap<Long, FileStreamLoadOperation> allStreams = new ConcurrentHashMap<>();\n",
+              "    public static final ConcurrentHashMap<String, FileStreamLoadOperation> allStreams = new ConcurrentHashMap<>();\n"
+              "    private static String streamKey(int account, long documentId) {\n"
+              "        return account + \":\" + documentId;\n"
+              "    }\n\n"
+              "    public static FileStreamLoadOperation getStream(int account, long documentId) {\n"
+              "        return allStreams.get(streamKey(account, documentId));\n"
+              "    }\n")
+
+replace_exact(STREAM,
+              "            allStreams.put(document.id, this);\n",
+              "            allStreams.put(streamKey(currentAccount, document.id), this);\n")
+
+replace_exact(STREAM,
+              "        allStreams.remove(document.id, this);\n",
+              "        allStreams.remove(streamKey(currentAccount, document.id), this);\n",
+              count=2)
+
+replace_exact(STREAM,
+              "        FileStreamLoadOperation stream = allStreams.get(documentId);\n",
+              "        FileStreamLoadOperation stream = getStream(account, documentId);\n")
+
+replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java",
+              "            stream = FileStreamLoadOperation.allStreams.get(documentId);\n",
+              "            stream = FileStreamLoadOperation.getStream(currentAccount, documentId);\n")
+print("ok  PDF-20 audit: stream registry scoped to account + document ID")
 
 print("ALL PATCHES APPLIED")
