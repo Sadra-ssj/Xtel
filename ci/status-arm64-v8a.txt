@@ -1,7 +1,7 @@
-run_id=47138869161
+run_id=47148495069
 run_attempt=1
-commit=916a46dd9684cc0637fb52ac3e086bef9c12a076
+commit=d143288c195f2e488d5a9fe9d8b03ba17343f112
 abi=arm64-v8a
-job_status=cancelled
+job_status=failure
 --- signed apk
 --- produced apks
