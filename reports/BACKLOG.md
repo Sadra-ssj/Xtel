@@ -6,7 +6,7 @@
 
 | اولویت | مورد PDF | کار | شرط عبور |
 |---:|---:|---|---|
-| ۱ | ۰۲ و ۱۹ | رفع سه منشأ کامپایل Release #42: drawableهای ناموجود، عنوان دیالوگ با نوع اشتباه و import/API اسکنر QR؛ اجرای preflight و Patch Validation؛ سپس فقط پس از سبزشدن، کامپایل و Release هر دو ABI | preflight منابع/API، Java compile، جمع‌آوری APK، zipalign، امضا و apksigner verify برای هر دو ABI |
+| ۱ | ۰۲ و ۱۹ | پس از سبزشدن Patch Validation #43، تکمیل Release gate: اجرای preflight داخل workflow انتشار، انتشار فقط در صورت موفقیت هر دو job معماری و الزام وجود هر دو APK؛ سپس اجرای Release | Java compile برای هر دو ABI، وجود دقیق دو APK، package ID صحیح، zipalign، امضا و apksigner verify؛ سپس انتشار Release |
 | ۲ | ۰۱–۰۲ | تثبیت icon generator، تم‌های Gold/Bronze/Purple، splash، QR و رنگ‌های ورود | exact-match validation، build و بررسی بصری روی دستگاه |
 | ۳ | ۰۴ و ۱۷ | یکپارچه‌سازی List/Grid/Ghost: clipping، ۴/۵ ستون، List title center و preview پنج پیام، Grid preview تا ۲۰ پیام | تست عدم read receipt در preview و صحت بازشدن چت برای Seen نهایی |
 | ۴ | ۰۵ و ۱۶ | تکمیل منوی پیام و نوار Select با اکشن‌های غیرتکراری | تست تک‌پیام/چندپیام، forward، copy و Saved Messages |
