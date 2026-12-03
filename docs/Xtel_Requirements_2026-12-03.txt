@@ -23,10 +23,13 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 19. **Chat overflow menu** (p. 18): include the actions shown in the chat's top-right three-dot menu; use the screenshot on p. 17 as the visible reference (Recent Actions, Add Members, Add to Favorites, Add to Folder, Go to first message, Unmute, Boost Channel, Clear History).
 20. **Comprehensive parity and regression audit** (p. 18): compare every Xtel customization with official Telegram; fix regressions, missing features and duplicates while preserving upstream behavior.
 
-## Initial repository reconciliation (before implementation)
-- Canonical files are `CHECKLIST.md` (not the misspelled `Cheklist.md`) and `reports/BACKLOG.md` (not root-level `BACKLOG.md`).
-- Existing tracking is a legacy 24-row checklist and a locked backlog for an earlier PDF. This new 20-item PDF is a distinct, newer phase and must not be silently renumbered into the old rows.
-- The current implementation is partial for most items. In particular, existing “More & Last Seen” is documented as unread-first sorting, which does **not** satisfy the new PDF's visit-frequency/last-visited requirement.
+## Scope reconciliation — authoritative user clarification
+
+- The newly uploaded 20-item PDF is the single authoritative scope and numbering system.
+- The earlier 18-request PDF is already incorporated into these 20 requests; it is not a separate phase and must not be counted again.
+- The historical 24-row checklist is archival evidence only. Map its implementation history to PDF-01 through PDF-20; do not preserve the old 24-item numbering as active scope.
+- Canonical trackers are `CHECKLIST.md` and `reports/BACKLOG.md`; both are being aligned to this 20-item baseline.
+
 
 
 ## Implementation updates (2026-12-03)
