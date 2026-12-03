@@ -25,7 +25,8 @@
 
 | مرحله | تاریخ | کامیت | کار انجام‌شده | موارد چک‌لیست |
 |-------|-------|-------|----------------|----------------|
-| [stage-52](stage-52-topbar-ghost-proxy-controls.md) | 2026-12-03 | pending | نشانگر Ghost در نوار بالا و toggleهای Proxy/Ghost در منوی سه‌نقطه؛ ثبت محدودیت Play Protect | PDF-08 تا PDF-10 (در انتظار CI) |
+| [stage-53](stage-53-search-hamburger-overlap.md) | 2026-12-03 | pending | جلوگیری از پوشاندن hamburger و اکشن‌های نوار بالا توسط Search بازشده | PDF-11 (در انتظار CI) |
+| [stage-52](stage-52-topbar-ghost-proxy-controls.md) | 2026-12-03 | `3da0ed9` | نشانگر Ghost در نوار بالا و toggleهای Proxy/Ghost در منوی سه‌نقطه؛ ثبت محدودیت Play Protect | PDF-08 تا PDF-10 (validation مجدد در حال اجرا) |
 | [stage-51](stage-51-full-width-layout-redesign.md) | 2026-12-03 | `eed46c8` | اعمال عرض نهایی پیش از محاسبهٔ محتوا، یکسان‌سازی inset متن/حباب، وسط‌چین‌کردن مدیای حفظ‌کنندهٔ نسبت | PDF-07 (patch validation run 22 سبز؛ APK compile مانده) |
 | [stage-50](stage-50-central-xtel-settings.md) | 2026-12-03 | `7f2b88f` | تجمیع تنظیمات اختصاصی، تنظیم پیش‌فرض سراسری sort/layout، انتخاب آیکون و refresh هنگام بازگشت به چت‌ها | PDF-06 (patch validation سبز؛ APK compile مانده) |
 | [stage-49](stage-49-plus-forward-without-quote.md) | 2026-12-03 | `ff0ad01` | افزودن فقط اکشن Plus غایب: Forward without quoting با drop_author، در مسیر تک‌مقصد و چندمقصد | PDF-05 (patch validation سبز؛ APK compile مانده) |

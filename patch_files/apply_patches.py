@@ -2316,4 +2316,11 @@ replace_exact(DIALOGS,
 
 print("ok  PDF-10: Ghost top-bar indicator + Ghost/Proxy overflow toggles added")
 
+
+# PDF-11: reserve action-bar touch targets on both sides of the expanded search field.
+replace_exact(DIALOGS,
+              "        if (fragmentSearchField != null) {\n            contentView.addView(fragmentSearchField, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.TOP, 7, -2, 7, 0));\n        }",
+              "        if (fragmentSearchField != null) {\n            // Reserve both action-bar edges so the search field cannot cover hamburger or trailing controls in RTL/LTR.\n            contentView.addView(fragmentSearchField, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.TOP, 56, -2, 56, 0));\n        }")
+print("ok  PDF-11: expanded search field no longer covers hamburger or trailing actions")
+
 print("ALL PATCHES APPLIED")

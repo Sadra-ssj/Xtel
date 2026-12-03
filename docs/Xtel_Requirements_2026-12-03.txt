@@ -69,3 +69,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - The main three-dot menu gains two non-duplicate checked controls: Ghost Mode and Proxy. Ghost uses the existing Xtel preference; Proxy reuses Telegram's current proxy selection, settings persistence, connection engine and notification.
 - If no proxy is configured, selecting Proxy opens Telegram's existing Proxy screen instead of pretending that the proxy was enabled.
 - Validation is pending. The existing search/menu geometry must be checked in the same build to ensure the extra action does not overlap the hamburger or search control.
+
+
+## Implementation update — PDF-11 (2026-12-03)
+- The expanded FragmentSearchField previously used only 7dp side margins, allowing its full-width surface to overlap the hamburger and trailing action hit areas.
+- The patch reserves 56dp on both horizontal edges. Symmetric margins avoid assuming a fixed LTR/RTL side and retain a usable search width on common phone widths.
+- Exact-match validation and narrow-screen layout checks are pending.
