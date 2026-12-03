@@ -95,3 +95,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - clearDraftOnServer builds TL_messages_saveDraft with an empty message and a valid InputPeer; encrypted dialogs are skipped because they do not use server drafts.
 - XtelChatFolders.removeVisit also removes the deleted dialog's visit-frequency metadata.
 - Patch application passed in Run 28. Runtime relogin/network-failure behavior still requires an APK/device test; the item remains partially open until that verification.
+
+
+## Implementation update — PDF-15 (2026-12-03)
+- The custom Xtel side menu already slides from the left, uses a rounded panel and staged row animation, and contains profile, group, channel, contacts, folders, saved messages, calls and settings.
+- It now adds Wallet only when Telegram's walletAvailable configuration is true, using the native WalletActivity; the folders entry uses a dedicated "Chat Folders" string instead of the generic "Folders" label.
+- The remaining comparison covers exact row order, optional rows, animation timing and theme/RTL behavior.

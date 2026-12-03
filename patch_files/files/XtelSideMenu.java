@@ -17,6 +17,7 @@ import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MessagesController;
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
@@ -31,6 +32,7 @@ import org.telegram.ui.FiltersSetupActivity;
 import org.telegram.ui.GroupCreateActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SettingsActivity;
+import org.telegram.ui.Wallet.WalletActivity;
 import org.telegram.ui.XtelSettingsActivity;
 
 /**
@@ -100,12 +102,15 @@ public class XtelSideMenu extends FrameLayout {
         profileArgs.putLong("user_id", UserConfig.getInstance(account).getClientUserId());
 
         addProfileHeader(profileArgs);
+        if (MessagesController.getInstance(account).config.walletAvailable.get()) {
+            addRow(R.drawable.ic_gram, R.string.XtelWallet, () -> new WalletActivity());
+        }
         addDivider();
         addRow(R.drawable.xtel_folder_group, R.string.NewGroup, () -> new GroupCreateActivity(new Bundle()));
         addRow(R.drawable.xtel_folder_channel, R.string.NewChannel, () -> new ChannelCreateActivity(new Bundle()));
         addDivider();
         addRow(R.drawable.xtel_menu_contacts, R.string.Contacts, () -> new ContactsActivity(new Bundle()));
-        addRow(R.drawable.xtel_folder_plain, R.string.Filters, () -> new FiltersSetupActivity());
+        addRow(R.drawable.xtel_folder_plain, R.string.XtelChatFoldersMenu, () -> new FiltersSetupActivity());
         addRow(R.drawable.xtel_folder_star, R.string.SavedMessages, () -> ChatActivity.of(UserConfig.getInstance(account).getClientUserId()));
         addRow(R.drawable.xtel_menu_call, R.string.Calls, () -> new CallLogActivity());
         addRow(R.drawable.xtel_menu_settings, R.string.XtelSettings, () -> new XtelSettingsActivity());

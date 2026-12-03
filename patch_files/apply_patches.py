@@ -629,6 +629,8 @@ replace_exact(STRINGS,
               '    <string name="Settings">Settings</string>\n'
               '    <string name="XtelSettings">Xtel Settings</string>\n'
               '    <string name="XtelSettingsInfo">Xtel-specific options</string>\n'
+              '    <string name="XtelWallet">Wallet</string>\n'
+              '    <string name="XtelChatFoldersMenu">Chat Folders</string>\n'
               '    <string name="XtelFullWidthMessages">Full-width messages</string>\n'
               '    <string name="XtelFullWidthMessagesInfo">Every message - text, photo, video, file or link - takes the whole chat width. Turn it off to go back to Telegram bubble widths.</string>\n'
               '    <string name="XtelGhostMode">Ghost Mode</string>\n')
