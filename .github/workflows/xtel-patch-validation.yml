@@ -62,7 +62,7 @@ jobs:
               found = any(p.stem == name for p in (base / "res").rglob("*"))
               assert found, f"Missing Android drawable resource: {name}"
           assert "import org.telegram.ui.CameraScanActivity;" in welcome
-          assert re.search(r"public static BottomSheet showAsSheet\\(Activity\\s+\\w+,\\s*boolean\\s+\\w+,\\s*int\\s+\\w+,\\s*CameraScanActivityDelegate\\s+\\w+\\)", scanner), "CameraScanActivity.showAsSheet(Activity, boolean, int, Delegate) API mismatch"
+          assert re.search(r"public static BottomSheet showAsSheet\(Activity\s+\w+,\s*boolean\s+\w+,\s*int\s+\w+,\s*CameraScanActivityDelegate\s+\w+\)", scanner), "CameraScanActivity.showAsSheet(Activity, boolean, int, Delegate) API mismatch"
           assert "LocaleController.getString(R.string.XtelAddToFolder)" in proxy
           assert 'name="XtelAddToFolder"' in strings
           assert "R.drawable.msg_folder" not in proxy and "R.drawable.msg_go" not in proxy
