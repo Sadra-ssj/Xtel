@@ -196,7 +196,7 @@
 | ۱۳ | ۱۳ | کوچک‌سازی tabها و نمایش نام فولدر فعال کنار Xtel در حالت icon-only | فاصلهٔ tab به ۸dp، glyph رزرو ۱۶dp، نام فولدر با RelativeSizeSpan(0.5f) کنار Xtel؛ Run 28 سبز، بررسی بصری مانده | 🟡 |
 | ۱۴ | ۱۴ | پاک‌سازی قطعی local/server drafts پس از حذف کامل چت | cleanDraft محلی + saveDraft خالی روی سرور حتی وقتی cache محلی draft ندارد؛ Run 28 سبز، تست relogin/network مانده | 🟡 |
 | ۱۵ | ۱۵ | تکمیل آیتم‌های کاربردی Side Menu و انیمیشن ورود/خروج | پنل از چپ باز می‌شود؛ Wallet شرطی و Chat Folders با عنوان دقیق اضافه شد؛ تطبیق کامل گزینه‌ها/انیمیشن و CI مانده | 🟡 |
-| ۱۶ | ۱۶ | تکمیل اکشن‌بار Select با اکشن‌های غیرتکراری مرجع | Select All و ظاهر شناور موجود؛ بقیهٔ اکشن‌ها باید تطبیق شوند | 🟡 |
+| ۱۶ | ۱۶ | تکمیل اکشن‌بار Select با اکشن‌های غیرتکراری مرجع | Select All حفظ شد؛ Save to Saved Messages با didSelectDialogs به Saved Messages و Forward without quoting با native drop_author اضافه شد؛ validation مانده | 🟡 |
 | ۱۷ | ۱۷ | اصلاح Grid top inset، ۴/۵ ستون، badge و preview؛ List با title centered و preview پنج پیام | XtelGridView و GhostPreview موجود؛ الزام پنج پیام List و چیدمان جدید ناقص است | 🟡 |
 | ۱۸ | ۱۸ | تحلیل حالت ناشناختهٔ Plus از تصویر صفحات ۱۶–۱۷ و یافتن مسیر فعال‌سازی در سورس/رفتار | هنوز پیاده‌سازی نشده | ❌ |
 | ۱۹ | ۱۹ | بازطراحی منوی سه‌نقطهٔ Chat بر اساس فهرست تصویر صفحهٔ ۱۷ | منوی فعلی باید با Recent Actions/Add Members/Favorites/Folder/First message/Unmute/Boost/Clear History تطبیق شود | 🟡 |

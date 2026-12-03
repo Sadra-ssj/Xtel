@@ -1,0 +1,28 @@
+# stage-58 — اکشن‌های نوار Select (PDF-16)
+
+- تاریخ: 2026-12-03
+- شاخه: feature/b8-chat-folders-sort
+- وضعیت: پچ آمادهٔ validation.
+
+## مرحلهٔ ۱ — تحلیل عمیق
+- تصویر PDF-16 برای پیام‌های قابل فوروارد، اکشن‌های Share، Save to cloud، Copy، Forward without quote و Forward را نشان می‌دهد؛ برای پیام‌های مالک، Edit و Delete نیز دیده می‌شوند.
+- ChatActivity در upstream از ActionMode مشترک برای Select استفاده می‌کند؛ بنابراین اکشن‌های جدید باید به همان ActionMode وصل شوند تا permission، selection و cleanup رسمی حفظ شوند.
+
+## مرحلهٔ ۲ — کدنویسی پچ
+- دو شناسهٔ مستقل 77 و 78 اضافه شدند: xtel_forward_without_quote و xtel_save_to_cloud.
+- Save to Saved Messages از MessagesStorage.TopicKey.of(selfId, 0) و ChatActivity.didSelectDialogs استفاده می‌کند؛ همان مسیر native برای ارسال پیام‌های انتخاب‌شده اجرا می‌شود.
+- Forward without quoting از overload جدید openForward(fromActionBar, withoutQuote) استفاده می‌کند و فلگ xtelForwardWithoutQuote را در آرگومان DialogsActivity قرار می‌دهد؛ مقصد همچنان از drop_author موجود استفاده می‌کند.
+- Select All، Copy، Share، Edit، Delete و Forward رسمی حذف یا بازنویسی نشدند.
+
+## مرحلهٔ ۳ — بازبینی خودکار
+- اگر پیام‌ها قابل فوروارد نباشند، دو اکشن جدید به ActionMode اضافه نمی‌شوند.
+- Save to Saved Messages پیش از ارسال، noforwards restrictions را بررسی می‌کند؛ در صورت محدودیت فقط مسیر هشدار رسمی باز می‌شود.
+- ارسال از مسیر didSelectDialogs انجام می‌شود تا schedule/notify/paid-message handling و cleanup انتخاب Telegram حفظ شود.
+- exact-match و Java compile در CI بعد از commit لازم است.
+
+## مرحلهٔ ۴ — مستندسازی
+- فایل تغییر: patch_files/apply_patches.py.
+- Checklist، Backlog، Progress و Requirements به‌روز شدند.
+
+## مرحلهٔ ۵ — حرکت به مورد بعدی
+پس از validation، PDF-16 بسته می‌شود. مورد بعدی PDF-17 است: رفع Grid top inset، چیدمان ۴/۵ ستون و List title/preview مطابق تصویر.

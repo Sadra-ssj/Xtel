@@ -101,3 +101,10 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - The custom Xtel side menu already slides from the left, uses a rounded panel and staged row animation, and contains profile, group, channel, contacts, folders, saved messages, calls and settings.
 - It now adds Wallet only when Telegram's walletAvailable configuration is true, using the native WalletActivity; the folders entry uses a dedicated "Chat Folders" string instead of the generic "Folders" label.
 - The remaining comparison covers exact row order, optional rows, animation timing and theme/RTL behavior.
+
+
+## Implementation update — PDF-16 (2026-12-03)
+- The selection action bar keeps the existing Select All action.
+- A Save to Saved Messages action uses the native ChatActivity.didSelectDialogs flow with the current account's Saved Messages peer; it does not create a parallel message-send implementation.
+- Forward without quoting is exposed in the selection bar and passes the existing xtelForwardWithoutQuote argument through openForward to the existing drop_author send path.
+- Both new actions are only inserted when the selected set contains forwardable messages. Exact-match validation is pending.

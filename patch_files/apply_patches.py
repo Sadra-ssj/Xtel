@@ -2350,4 +2350,81 @@ replace_exact(FILTER_TABS,
               "    private static final float TAB_INTERNAL_PADDING = 6;\n")
 print("ok  PDF-13: compact folder strip and half-size folder title beside Xtel")
 
+
+# PDF-16: Plus-style selection actions; all forwarding goes through Telegram's native send path.
+replace_exact(CHAT,
+              "    private final static int xtel_select_all = 74;\n",
+              "    private final static int xtel_select_all = 74;\n    private final static int xtel_forward_without_quote = 77;\n    private final static int xtel_save_to_cloud = 78;\n")
+
+replace_exact(CHAT,
+              "            actionModeViews.add(actionMode.addItemWithWidth(copy, R.drawable.msg_copy, dp(48), LocaleController.getString(R.string.Copy)));\n"
+              "            if (!isSavedMessages && getDialogId() != UserObject.VERIFY) {\n",
+              "            actionModeViews.add(actionMode.addItemWithWidth(copy, R.drawable.msg_copy, dp(48), LocaleController.getString(R.string.Copy)));\n"
+              "            if (canForwardMessagesCount > 0) {\n"
+              "                actionModeViews.add(actionMode.addItemWithWidth(xtel_save_to_cloud, R.drawable.msg_saved, dp(48), LocaleController.getString(R.string.XtelSaveToCloud)));\n"
+              "            }\n"
+              "            if (!isSavedMessages && getDialogId() != UserObject.VERIFY) {\n")
+
+replace_exact(CHAT,
+              "                actionModeViews.add(actionMode.addItemWithWidth(forward, R.drawable.msg_forward, dp(48), LocaleController.getString(R.string.Forward)));\n"
+              "            }\n",
+              "                actionModeViews.add(actionMode.addItemWithWidth(forward, R.drawable.msg_forward, dp(48), LocaleController.getString(R.string.Forward)));\n"
+              "                if (canForwardMessagesCount > 0) {\n"
+              "                    actionModeViews.add(actionMode.addItemWithWidth(xtel_forward_without_quote, R.drawable.xtel_forward_no_quote, dp(48), LocaleController.getString(R.string.XtelForwardWithoutQuote)));\n"
+              "                }\n"
+              "            }\n")
+
+replace_exact(CHAT,
+              "                } else if (id == forward) {\n"
+              "                    openForward(true);\n",
+              "                } else if (id == xtel_forward_without_quote) {\n"
+              "                    openForward(true, true);\n"
+              "                } else if (id == xtel_save_to_cloud) {\n"
+              "                    xtelSaveSelectedToCloud();\n"
+              "                } else if (id == forward) {\n"
+              "                    openForward(true);\n")
+
+replace_exact(CHAT,
+              "    private void openForward(boolean fromActionBar) {\n",
+              "    private void openForward(boolean fromActionBar) {\n"
+              "        openForward(fromActionBar, false);\n"
+              "    }\n\n"
+              "    private void openForward(boolean fromActionBar, boolean withoutQuote) {\n")
+
+replace_exact(CHAT,
+              "        args.putBoolean(\"canSelectTopics\", true);\n"
+              "        DialogsActivity fragment = new DialogsActivity(args);\n",
+              "        args.putBoolean(\"canSelectTopics\", true);\n"
+              "        args.putBoolean(\"xtelForwardWithoutQuote\", withoutQuote);\n"
+              "        DialogsActivity fragment = new DialogsActivity(args);\n")
+
+replace_exact(CHAT,
+              "    private void openForward(boolean fromActionBar) {\n"
+              "        openForward(fromActionBar, false);\n"
+              "    }\n",
+              "    private void xtelSaveSelectedToCloud() {\n"
+              "        if (isPeerNoForwards() || hasSelectedNoforwardsMessage()) {\n"
+              "            openForward(true);\n"
+              "            return;\n"
+              "        }\n"
+              "        Bundle args = new Bundle();\n"
+              "        args.putBoolean(\"onlySelect\", true);\n"
+              "        args.putInt(\"dialogsType\", DialogsActivity.DIALOGS_TYPE_FORWARD);\n"
+              "        DialogsActivity fragment = new DialogsActivity(args);\n"
+              "        fragment.setDelegate(this);\n"
+              "        ArrayList<MessagesStorage.TopicKey> targets = new ArrayList<>();\n"
+              "        targets.add(MessagesStorage.TopicKey.of(getUserConfig().getClientUserId(), 0));\n"
+              "        didSelectDialogs(fragment, targets, null, false, true, 0, 0, null);\n"
+              "    }\n\n"
+              "    private void openForward(boolean fromActionBar) {\n"
+              "        openForward(fromActionBar, false);\n"
+              "    }\n")
+
+replace_exact(STRINGS,
+              '    <string name="XtelForwardWithoutQuote">Forward without quoting</string>\n',
+              '    <string name="XtelForwardWithoutQuote">Forward without quoting</string>\n'
+              '    <string name="XtelSaveToCloud">Save to Saved Messages</string>\n')
+print("ok  PDF-16: add Save to Saved Messages and Forward without quoting to selection bar")
+
+
 print("ALL PATCHES APPLIED")
