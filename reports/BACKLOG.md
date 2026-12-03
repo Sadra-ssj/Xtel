@@ -207,3 +207,8 @@
 2. هم‌پوشانی با آیتم‌های قدیمی به معنی انجام‌شدن خودکار نیست؛ معیار، متن و تصویر PDF جدید است.
 3. هر آیتم فقط پس از patch در `patch_files/`، اعمال موفق روی کلون تازه، اعتبارسنجی خودکار و گزارش stage به وضعیت ✅ می‌رود.
 4. مورد ۹ فقط با محدودیت پلتفرم بسته می‌شود؛ هیچ تلاش برای دور زدن کنترل امنیتی Android اضافه نمی‌شود.
+
+
+### Build blocker carried forward
+- Stage 46's stale icon enum anchor is no longer present in the current validated patch set (Run 37 green).
+- Stage 47's Java syntax error is traced to the extra closing brace after the PDF-03 sort insertion in apply_patches.py. Stage 65 removes it. Do not mark PDF-03 complete until a release build compiles both ABIs.

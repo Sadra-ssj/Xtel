@@ -1016,8 +1016,7 @@ replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessagesContro
               "                    }\n"
               "                }\n"
               "                // Xtel PDF-03: sort once, after this folder's full dialog set has been collected.\n"
-              "                XtelChatFolders.sortDialogs(currentAccount, sortingDialogFilter, dialogs);\n"
-              "            }\n")
+              "                XtelChatFolders.sortDialogs(currentAccount, sortingDialogFilter, dialogs);\n")
 print("ok  PDF-03: stable per-folder visit-frequency sort after collection")
 
 replace_exact(DIALOGS,

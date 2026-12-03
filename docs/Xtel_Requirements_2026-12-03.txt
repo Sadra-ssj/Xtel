@@ -149,3 +149,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 ## Validation result — PDF-20 audit updates (2026-12-03)
 - Run 36 (47064236459) completed successfully: the account-scoped stream registry, Chat overflow actions, RTL Side Menu layout and locale-stable folder matching all applied to a fresh upstream clone; XML/Manifest validation passed and Xtel-patch.zip synchronized.
 - Forward sheet search placeholder is being moved from a hard-coded English literal to a string resource for localization.
+
+
+## Release build triage — stages 46 and 47 (2026-12-03)
+- Stage 46 commit `a341c4ed11af50977a1bf12cdecba49ad755756f`: patch validation Run 16 failed because the AQUA enum exact-match anchor in LauncherIconController.java was absent; Release Build Run 39 stopped at the patch-application step, before Java compilation.
+- Stage 47 commit `29f20a9da63e0a9d9b1182b82d66ce630440a871`: patch validation Run 17 passed, but Release Build Run 40 failed both ABIs at `:TMessagesProj:compileReleaseJavaWithJavac`. The first syntax error is in MessagesController.java around line 20593. Inspection of the PDF-03 insertion shows an extra closing brace immediately after `XtelChatFolders.sortDialogs(...)`, prematurely closing the enclosing method before the subsequent `try` block.
+- Stage 65 removes that extra brace in the patch generator. A new full release build is required to prove the Java fix; patch validation alone is not enough.

@@ -25,7 +25,8 @@
 
 | مرحله | تاریخ | کامیت | کار انجام‌شده | موارد چک‌لیست |
 |-------|-------|-------|----------------|----------------|
-| [stage-64](stage-64-localized-forward-search.md) | 2026-12-03 | pending | بومی‌سازی placeholder جست‌وجوی Forward sheet | PDF-20 audit (در انتظار CI) |
+| [stage-65](stage-65-fix-pdf03-sort-brace-build-blocker.md) | 2026-12-03 | pending | حذف brace اضافه در تزریق sort مورد PDF-03 که کامپایل MessagesController را می‌شکست | PDF-03 / Release Build (validation و کامپایل در انتظار CI) |
+| [stage-64](stage-64-localized-forward-search.md) | 2026-12-03 | `9168404` | بومی‌سازی placeholder جست‌وجوی Forward sheet | PDF-20 audit (Patch Validation Run 37 سبز؛ APK compile مانده) |
 | [stage-63](stage-63-rtl-menu-alignment.md) | 2026-12-03 | 3ed9489 | اصلاح چیدمان داخلی Side Menu برای RTL و جست‌وجوی case-insensitive مستقل از locale | PDF-20 audit (patch validation Run 36 سبز) |
 | [stage-62](stage-62-stream-registry-account-scope.md) | 2026-12-03 | c18aaa0 | رفع collision استریم فایل بین اکانت‌ها با کلید ترکیبی account/document | PDF-20 audit (patch validation Run 36 سبز) |
 | [stage-61](stage-61-chat-overflow-actions.md) | 2026-12-03 | 74e8809 | افزودن Recent Actions، Add Members، Add to Folder، Favorites و First Message به منوی چت | PDF-19 (patch validation Run 33 سبز) |

@@ -231,3 +231,8 @@
 | ۲۰ | ممیزی جامع برابری قابلیت‌ها و رفع تمام رگرسیون‌ها | 🟡 مرحلهٔ نهایی فاز |
 
 قاعدهٔ وضعیت: 🟡 یعنی پیاده‌سازی قبلی/جزئی وجود دارد اما الزام PDF جدید هنوز کامل اثبات نشده؛ فقط پس از پچ، اعمال روی کلون تازه، اعتبارسنجی و گزارش مرحله می‌توان مورد را ✅ کرد.
+
+
+## Build triage — stages 46–47 (2026-12-03)
+- Stage 46: its patch-validation attempt failed on a stale LauncherIconController AQUA enum anchor; the later current patch-validation workflow (Run 37) passes on the regenerated patch set.
+- Stage 47: release compilation failed in MessagesController.java around line 20593 with an extra closing brace introduced by the PDF-03 sort insertion. Stage 65 removes that brace; release compilation must confirm the correction.
