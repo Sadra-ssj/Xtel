@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 30 - fix the build (EASE_OUT_QUAD) and ship the patch zip with every release
+# build marker: stage 31 - main chats screen (top bar, folder strip, most-visited order)
 
 on:
   workflow_dispatch:

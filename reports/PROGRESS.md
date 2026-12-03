@@ -54,9 +54,28 @@
 | [stage-27](stage-27-pdf20-audit-and-replan.md) | 2026-12-03 | `c843fe6` | فاز صفر PDF تازه: استخراج و بازگردانی ۲۰ مورد (لایهٔ متنی برعکس)، ممیزی ۳۱ بند پچ و ریلیز `xtel-28`، بازنویسی کامل `CHECKLIST.md` و `reports/BACKLOG.md` به ۲۰ سطر، صف تازه | ۱–۲۰ |
 | [stage-28](stage-28-search-button-and-item-map.md) | 2026-12-03 | کامیت جاری | تطبیق ۲۰ سطر با متن خوانای کاربر (`docs/Xtel_new_patch_20_items.txt`)، اصلاح سطر ۱۸ (نوار فرمت‌بندی متن، نه منوی آواتار) و سطر ۱۹، رفع باگ مورد ۱۱ (کادر سرچ روی سه‌خط) با بند ۳۲ | ۸، ۱۱، ۱۸، ۱۹ |
 | [stage-30](stage-30-build-fix-and-release-assets.md) | 2026-12-03 | کامیت جاری | رفع شکست بیلد `47148495069`: `CubicBezierInterpolator.EASE_OUT_QUAD` در ۱۳.۴.۳ وجود ندارد → `EASE_OUT_QUINT` (بند ۳۲ / D12)؛ و از این پس هر ریلیز `xtel-NN` علاوه بر دو APK، `Xtel-patch.zip` و `xtel-release.yml` را هم به‌عنوان asset دارد | — (بلوکه‌کنندهٔ بیلد؛ ردیف ۱ صف دست‌نخورده) |
+| [stage-31](stage-31-main-chats-topbar-strip-order.md) | 2026-12-03 | کامیت جاری | صفحهٔ اصلی چت‌ها، بخش ۱: نوار بالا (گلیف روح + دو ردیف سوییچ Proxy و Ghost Mode)، نوار فولدرها (۴۴dp، گلیف ۲۰dp، پدینگ ۱۰dp، فاصله ۶dp، نام ۱۳sp، خط ۳dp زیر فولدر انتخاب‌شده، فولدر فقط-آیکون ۴۴dp، نام فولدر باز کنار نام برنامه)، ترتیب «پربازدید و آخرین بازدید» با شمارش per-account که فقط با باز کردن چت بالا می‌رود و با حذف چت پاک می‌شود، و حذف sort قبلی از `XtelChatFolders` | ۳، ۱۰، ۱۳ |
 | [stage-29](stage-29-item-19-recent-actions-add-members.md) | 2026-12-03 | کامیت جاری | مورد ۱۹ (بخش ۱): «Recent Actions» (فقط سازنده/ادمین کانال یا گیگاگروپ) و «Add Members» (`canAddUsers`) در منوی سه‌نقطهٔ هدر چت با بند ۳۳، از همان مسیرهای `ChannelAdminLogActivity` و `GroupCreateActivity`+`addUsersToChat`؛ سه اکشن دیگر مانده | ۱۹ |
 
-## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-03, stage-30)
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-03, stage-31)
+
+- **بیلد `#45` سبز شد:** ران `47172340013` روی `92c8a52` **success** و ریلیز **`xtel-45`** با هر چهار
+  asset منتشر شد — `Xtel-arm64-v8a.apk`، `Xtel-armeabi-v7a.apk`، `Xtel-patch.zip` و
+  `xtel-release.yml`؛ ران بعدی `47216445552` روی کامیت خودکار CI (`80bb8fc`) **cancelled** شد و کد
+  تازه‌ای نداشت.
+
+- **stage-31 — صفحهٔ اصلی چت‌ها، بخش ۱ (موارد ۳، ۱۰، ۱۳):** عددهای نوار بالا و نوار فولدرها یک‌جا در
+  `XtelChatsScreen` هستند (نوار ۵۶dp، آیکون ۲۴dp با مرکز ۲۸dp، نام ۱۶dp بعد از سه‌خط و ۲۰sp، گلیف روح
+  ۲۰dp و ۲۰۰ms؛ نوار فولدر ۴۴dp، گلیف ۲۰dp، پدینگ ۱۰dp، فاصله ۶dp، نام ۱۳sp، خط انتخاب ۳dp، فولدر
+  فقط-آیکون ۴۴dp). گلیف روح با `XtelGhostGlyph` کنار ذره‌بین آمد و منوی سه‌نقطه دو ردیف سوییچ گرفت:
+  Proxy و Ghost Mode (بدون صفحهٔ تازه، یک مقدار مشترک با Xtel Settings). نام فولدر باز کنار نام Xtel در
+  نوار بالا نوشته می‌شود (۸dp، ۱۱sp، رنگ ثانویه، هم‌خط) نه جای آن. ترتیب «پربازدید و آخرین بازدید» از
+  شمارش per-account می‌آید که فقط با باز کردن چت بالا می‌رود و با حذف چت پاک می‌شود؛ sort قبلی از
+  `XtelChatFolders` حذف شد تا فقط یک پیاده‌سازی بماند. بررسی: `ALL PATCHES APPLIED` (۳۴ بند)،
+  `javalang` ok (MessagesController در خود تلگرام هم پارس نمی‌شود؛ محدودیت پارسر)، هیچ `XtelChatFolders.SORT_`
+  نمانده، `XtelGhostPreview` بدون read/readHistory، زیپ ۵۵ ورودی `up to date`، مارکر `stage 31`.
+  **بخش ۲ همین صفحه (موارد ۴ و ۱۷: لیست، گرید، پیش‌نمایش) در صف است و تأیید بصری روی APK تازه مانده.**
+
 
 - **stage-30 — رفع شکست بیلد + assetهای ریلیز:** لاگ `ci/gradle-arm64-v8a.tail.log` ریشه را نشان داد:
   `DialogsActivity.java:3102: cannot find symbol — CubicBezierInterpolator.EASE_OUT_QUAD`؛ آن ثابت در

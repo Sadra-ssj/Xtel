@@ -1567,6 +1567,251 @@ replace_exact(CHAT,
               "    public void fillMessageMenu(\n")
 print("ok  item 19: Recent Actions and Add Members in the chat header menu")
 
+# 34. stage 31: the main chats screen. The top bar keeps the Xtel name and shows the open folder's
+#     name next to it (item 13), adds the Ghost Mode glyph left of the magnifier (item 10) and two
+#     switch rows in the three-dot menu (item 10). The chat order becomes "most visited & last seen"
+#     per folder (item 3), decided only by the chats the user opened, and a deleted chat forgets its
+#     visits. The folder strip is 44dp high with 20dp glyphs, 10dp padding, a 6dp gap, 13sp names,
+#     a 3dp pink line under the selected folder, and 44dp-wide glyph-only folders (item 13).
+shutil.copy(os.path.join(FILES, "XtelChatsScreen.java"),
+            path("TMessagesProj", "src", "main", "java", "org", "telegram", "messenger", "XtelChatsScreen.java"))
+shutil.copy(os.path.join(FILES, "XtelGhostGlyph.java"),
+            path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelGhostGlyph.java"))
+print("ok  stage 31: XtelChatsScreen.java + XtelGhostGlyph.java added")
+
+# the old "More & Last Seen" sort lived in XtelChatFolders; it moved to XtelChatsScreen with the
+# visits of the user, so the old call is replaced (one order implementation, not two)
+replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java",
+              "                    // Xtel item 4: a folder that sorts by \"More & Last Seen\" is re-ordered here, once its\n"
+              "                    // chats are all collected. Everything else keeps Telegram's own newest-first order.\n"
+              "                    XtelChatFolders.sortDialogs(currentAccount, sortingDialogFilter, dialogs);",
+              "                    // Xtel item 3: a folder that sorts by \"most visited & last seen\" is re-ordered here,\n"
+              "                    // once its chats are all collected. Only opening a chat changes that order, so a\n"
+              "                    // message that arrives never moves a row; Telegram's own newest-first order is the\n"
+              "                    // second mode of every folder and is left exactly as it came.\n"
+              "                    XtelChatsScreen.order(currentAccount, sortingDialogFilter, dialogs);")
+print("ok  item 3: the folder order comes from the visits of the user")
+
+# a deleted chat forgets its visits too, so re-adding it starts at the bottom again
+replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java",
+              "    public void deleteDialog(final long did, int onlyHistory, boolean revoke) {\n"
+              "        deleteDialog(did, 1, onlyHistory, 0, revoke, null, 0);\n"
+              "    }",
+              "    public void deleteDialog(final long did, int onlyHistory, boolean revoke) {\n"
+              "        // Xtel item 3: a deleted chat starts at zero visits again\n"
+              "        XtelChatsScreen.forgetVisit(currentAccount, did);\n"
+              "        deleteDialog(did, 1, onlyHistory, 0, revoke, null, 0);\n"
+              "    }")
+print("ok  item 3: deleting a chat erases its visits")
+
+# a chat is counted when the user opens it from the chats screen (not when a message arrives)
+replace_exact(DIALOGS,
+              "                dialogId = dialog.id;\n"
+              "                if (actionBar.isActionModeShowed(null)) {",
+              "                dialogId = dialog.id;\n"
+              "                if (!actionBar.isActionModeShowed(null)) {\n"
+              "                    // Xtel item 3: the user opened this chat - the only thing that re-orders a folder\n"
+              "                    org.telegram.messenger.XtelChatsScreen.recordVisit(currentAccount, dialogId);\n"
+              "                }\n"
+              "                if (actionBar.isActionModeShowed(null)) {")
+print("ok  item 3: a chat is counted when it is opened")
+
+# the labels of the two order modes (the old "More & Last Seen" wording is gone)
+replace_exact(STRINGS,
+              '    <string name="XtelGhostMode">Ghost Mode</string>\n',
+              '    <string name="XtelGhostMode">Ghost Mode</string>\n'
+              '    <string name="XtelOrderMostVisited">Sort: most visited &amp; last seen</string>\n'
+              '    <string name="XtelOrderNewest">Sort: newest message</string>\n'
+              '    <string name="XtelOrderMostVisitedDone">Folder now sorts by most visited &amp; last seen</string>\n'
+              '    <string name="XtelOrderNewestDone">Folder now sorts by the newest message</string>\n'
+              '    <string name="XtelProxy">Proxy</string>\n')
+print("ok  item 3: strings for the two order modes")
+
+replace_exact(DIALOGS,
+              "                    final boolean xtelSortMoreAndLastSeen = dialogFilter != null && XtelChatFolders.sortModeFor(currentAccount, dialogFilter) == XtelChatFolders.SORT_MORE_AND_LAST_SEEN;",
+              "                    final boolean xtelOrderNewest = dialogFilter != null && XtelChatsScreen.orderModeFor(currentAccount, dialogFilter) == XtelChatsScreen.ORDER_NEWEST;")
+replace_exact(DIALOGS,
+              "                            .addIf(dialogFilter != null, xtelSortMoreAndLastSeen ? R.drawable.menu_sort_date : R.drawable.msg_markunread, LocaleController.getString(xtelSortMoreAndLastSeen ? R.string.XtelSortNewest : R.string.XtelSortMoreAndLastSeen), () -> {\n"
+              "                                final int xtelSort = xtelSortMoreAndLastSeen ? XtelChatFolders.SORT_NEWEST : XtelChatFolders.SORT_MORE_AND_LAST_SEEN;\n"
+              "                                XtelChatFolders.rememberSortMode(currentAccount, dialogFilter, xtelSort);",
+              "                            .addIf(dialogFilter != null, xtelOrderNewest ? R.drawable.menu_sort_date : R.drawable.msg_markunread, LocaleController.getString(xtelOrderNewest ? R.string.XtelOrderMostVisited : R.string.XtelOrderNewest), () -> {\n"
+              "                                final int xtelSort = xtelOrderNewest ? XtelChatsScreen.ORDER_MOST_VISITED : XtelChatsScreen.ORDER_NEWEST;\n"
+              "                                XtelChatsScreen.rememberOrderMode(currentAccount, dialogFilter, xtelSort);")
+replace_exact(DIALOGS,
+              "createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(xtelSort == XtelChatFolders.SORT_NEWEST ? R.string.XtelSortNewestDone : R.string.XtelSortUnreadDone)).show();",
+              "createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(xtelSort == XtelChatsScreen.ORDER_NEWEST ? R.string.XtelOrderNewestDone : R.string.XtelOrderMostVisitedDone)).show();")
+print("ok  item 3: the folder menu switches between the two order modes")
+
+# item 10: the Ghost Mode glyph in the top bar
+replace_exact(DIALOGS,
+              "    public ActionBarMenuItem searchItem;\n",
+              "    public ActionBarMenuItem searchItem;\n"
+              "    /** Xtel item 10: the Ghost Mode glyph left of the magnifier, only while the mode is on */\n"
+              "    private android.widget.ImageView xtelGhostButton;\n")
+replace_exact(DIALOGS,
+              "        searchItem = menu.addItem(0, R.drawable.outline_header_search).setIsSearchField(true, false);\n",
+              "        searchItem = menu.addItem(0, R.drawable.outline_header_search).setIsSearchField(true, false);\n"
+              "        // Xtel item 10: a 20dp ghost glyph, left of the magnifier, only while Ghost Mode is on. A tap\n"
+              "        // turns the mode off with a 200ms fade and scale, and it writes the same one value the menu\n"
+              "        // row and Xtel Settings write, so the three places always agree.\n"
+              "        xtelGhostButton = new android.widget.ImageView(context);\n"
+              "        xtelGhostButton.setImageDrawable(new org.telegram.ui.Components.XtelGhostGlyph(context));\n"
+              "        xtelGhostButton.setScaleType(android.widget.ImageView.ScaleType.CENTER);\n"
+              "        xtelGhostButton.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_actionBarDefaultSelector), 2));\n"
+              "        xtelGhostButton.setContentDescription(LocaleController.getString(R.string.XtelGhostMode));\n"
+              "        xtelGhostButton.setOnClickListener(v -> {\n"
+              "            org.telegram.messenger.XtelChatsScreen.setGhostOn(currentAccount, false);\n"
+              "            updateXtelGhostButton();\n"
+              "        });\n"
+              "        xtelGhostButton.setVisibility(View.GONE);\n"
+              "        actionBar.addView(xtelGhostButton, org.telegram.ui.Components.LayoutHelper.createFrame(44, 44, android.view.Gravity.RIGHT | android.view.Gravity.CENTER_VERTICAL, 0f, 0f, 48f, 0f));\n")
+replace_exact(DIALOGS,
+              "    private void updateXtelFolderTitle() {\n",
+              "    /** Xtel item 10: shows the ghost glyph only while Ghost Mode is on; fading and scaling in 200ms */\n"
+              "    private void updateXtelGhostButton() {\n"
+              "        if (xtelGhostButton == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        if (org.telegram.messenger.XtelChatsScreen.ghostOn(currentAccount)) {\n"
+              "            if (xtelGhostButton.getVisibility() != View.VISIBLE) {\n"
+              "                xtelGhostButton.setAlpha(0f);\n"
+              "                xtelGhostButton.setScaleX(0.86f);\n"
+              "                xtelGhostButton.setScaleY(0.86f);\n"
+              "                xtelGhostButton.setVisibility(View.VISIBLE);\n"
+              "            }\n"
+              "            xtelGhostButton.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(200)\n"
+              "                    .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).start();\n"
+              "        } else if (xtelGhostButton.getVisibility() == View.VISIBLE) {\n"
+              "            xtelGhostButton.animate().alpha(0f).scaleX(0.86f).scaleY(0.86f).setDuration(200)\n"
+              "                    .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)\n"
+              "                    .withEndAction(() -> xtelGhostButton.setVisibility(View.GONE)).start();\n"
+              "        }\n"
+              "    }\n\n"
+              "    /** Xtel item 10: one row of the menu with a switch in it - no second page opens */\n"
+              "    private void addXtelSwitchRow(org.telegram.ui.Components.ItemOptions io, CharSequence title, boolean checked,\n"
+              "                                  org.telegram.messenger.XtelChatsScreen.ToggleHandler handler) {\n"
+              "        final android.content.Context context = io.getContext();\n"
+              "        final android.widget.LinearLayout row = new android.widget.LinearLayout(context);\n"
+              "        row.setOrientation(android.widget.LinearLayout.HORIZONTAL);\n"
+              "        final android.widget.TextView label = new android.widget.TextView(context);\n"
+              "        label.setText(title);\n"
+              "        label.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 16);\n"
+              "        label.setGravity(android.view.Gravity.CENTER_VERTICAL);\n"
+              "        label.setPadding(AndroidUtilities.dp(18), 0, 0, 0);\n"
+              "        label.setTextColor(Theme.getColor(Theme.key_actionBarDefaultSubmenuItem));\n"
+              "        row.addView(label, org.telegram.ui.Components.LayoutHelper.createLinear(0, AndroidUtilities.dp(48), 1));\n"
+              "        final android.widget.Switch toggle = new android.widget.Switch(context);\n"
+              "        toggle.setChecked(checked);\n"
+              "        toggle.setPadding(0, 0, AndroidUtilities.dp(18), 0);\n"
+              "        toggle.setOnCheckedChangeListener((buttonView, isChecked) -> handler.onToggle(isChecked));\n"
+              "        row.addView(toggle, org.telegram.ui.Components.LayoutHelper.createLinear(AndroidUtilities.dp(56), AndroidUtilities.dp(48), android.view.Gravity.CENTER_VERTICAL));\n"
+              "        io.getLinearLayout().addView(row, org.telegram.ui.Components.LayoutHelper.createLinear(org.telegram.ui.Components.LayoutHelper.MATCH_PARENT, org.telegram.ui.Components.LayoutHelper.WRAP_CONTENT));\n"
+              "    }\n\n"
+              "    private void updateXtelFolderTitle() {\n"
+              "        updateXtelGhostButton();\n")
+print("ok  item 10: ghost glyph in the top bar and a switch row helper in the menu")
+
+replace_exact(DIALOGS,
+              "        if (filters.size() > 1 && selected > 0 && selected < filters.size()) {\n"
+              "            final MessagesController.DialogFilter filter = filters.get(selected);\n"
+              "            actionBar.setTitle(filter.name == null ? \"\" : filter.name);\n"
+              "        } else if (xtelBrandTitle != null) {\n"
+              "            actionBar.setTitle(xtelBrandTitle, statusDrawable);\n"
+              "        }\n"
+              "    }\n",
+              "        if (xtelBrandTitle == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        // Xtel item 13: the app name always stays in the top bar; in the glyph-only strip the open\n"
+              "        // folder's name is written next to it - 8dp gap, 11sp, the secondary colour, on the same\n"
+              "        // baseline - and the ActionBar cross-fades the title when another folder is picked\n"
+              "        if (filters.size() > 1 && selected > 0 && selected < filters.size()) {\n"
+              "            final MessagesController.DialogFilter filter = filters.get(selected);\n"
+              "            actionBar.setTitle(org.telegram.messenger.XtelChatsScreen.titleWithFolder(xtelBrandTitle, filter.name,\n"
+              "                    Theme.getColor(Theme.key_actionBarDefaultSubtitle)));\n"
+              "        } else {\n"
+              "            actionBar.setTitle(xtelBrandTitle, statusDrawable);\n"
+              "        }\n"
+              "    }\n")
+print("ok  item 13: the open folder's name sits next to the app name")
+
+# item 10: the two switches of the three-dot menu (proxy and Ghost Mode), each in the same row
+replace_exact(DIALOGS,
+              "        io.addGap();\n"
+              "        io.add(R.drawable.outline_saved_24, getString(R.string.SavedMessages), () -> {",
+              "        // Xtel item 10: Proxy and Ghost Mode as two-state rows of this menu - each switch lives in\n"
+              "        // its own row, so nothing opens a second page. Ghost Mode is the same value the top bar\n"
+              "        // glyph and Xtel Settings use.\n"
+              "        addXtelSwitchRow(io, getString(R.string.XtelProxy), org.telegram.messenger.XtelChatsScreen.proxyOn(), checked -> {\n"
+              "            if (!org.telegram.messenger.XtelChatsScreen.setProxyOn(checked) && getParentActivity() != null) {\n"
+              "                presentFragment(new ProxyListActivity());\n"
+              "            }\n"
+              "        });\n"
+              "        addXtelSwitchRow(io, getString(R.string.XtelGhostMode), org.telegram.messenger.XtelChatsScreen.ghostOn(currentAccount), checked -> {\n"
+              "            org.telegram.messenger.XtelChatsScreen.setGhostOn(currentAccount, checked);\n"
+              "            updateXtelGhostButton();\n"
+              "        });\n"
+              "        io.addGap();\n"
+              "        io.add(R.drawable.outline_saved_24, getString(R.string.SavedMessages), () -> {")
+print("ok  item 10: Proxy and Ghost Mode rows with switches in the chats menu")
+
+# item 13: the folder strip is 44dp high, its names are 13sp, the glyph is 20dp with 10dp of padding
+# and a 6dp gap, a glyph-only folder is 44dp wide, and the selected folder has a 3dp pink line under it
+FILTER_TABS = "TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java"
+replace_exact(FILTER_TABS,
+              "    public static final int TABS_HEIGHT_DP = 36;",
+              "    public static final int TABS_HEIGHT_DP = org.telegram.messenger.XtelChatsScreen.FOLDER_STRIP_DP;")
+replace_exact(FILTER_TABS,
+              "        textPaint.setTextSize(dpf2(14f));",
+              "        textPaint.setTextSize(dpf2(org.telegram.messenger.XtelChatsScreen.FOLDER_NAME_SP));")
+replace_exact(FILTER_TABS,
+              "            int width = titleWidth = xtelIconOnly ? 0 : (int) Math.ceil(HintView2.measureCorrectly(title, textPaint));\n"
+              "            if (iconRes != 0) {\n"
+              "                width += dp(19);\n"
+              "            }",
+              "            int width = titleWidth = xtelIconOnly ? 0 : (int) Math.ceil(HintView2.measureCorrectly(title, textPaint));\n"
+              "            if (xtelIconOnly) {\n"
+              "                // Xtel item 13: a glyph-only folder is 44dp wide, so eight fit a 6-inch phone\n"
+              "                width = dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_ONLY_DP);\n"
+              "            } else if (iconRes != 0) {\n"
+              "                // Xtel item 13: 10dp padding + 20dp glyph + 6dp gap + 10dp padding around the name\n"
+              "                width += dp(10) + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_DP)\n"
+              "                        + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_GAP_DP) + dp(10);\n"
+              "            }")
+replace_exact(FILTER_TABS,
+              "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(19) : 0;",
+              "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(10) + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_DP) + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_GAP_DP) : 0;",
+              count=2)
+replace_exact(FILTER_TABS,
+              "                    final int xtelIconSize = dp(14);\n"
+              "                    final int xtelIconX = (int) (textX - xtelIconSpace + dp(3));",
+              "                    final int xtelIconSize = dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_DP);\n"
+              "                    final int xtelIconX = (int) (textX - dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_DP) - dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_GAP_DP));")
+replace_exact(FILTER_TABS,
+              "    private static final float TAB_INTERNAL_PADDING = 12.5f;",
+              "    private static final float TAB_INTERNAL_PADDING = 12.5f;\n"
+              "    /** Xtel item 13: the 3dp rounded pink line drawn under the selected folder */\n"
+              "    private final android.graphics.Paint xtelSelectionPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);")
+replace_exact(FILTER_TABS,
+              "            selectorDrawable.setAlpha(31);\n"
+              "            selectorDrawable.draw(canvas);\n"
+              "            canvas.restore();\n"
+              "        }",
+              "            selectorDrawable.setAlpha(31);\n"
+              "            selectorDrawable.draw(canvas);\n"
+              "            canvas.restore();\n\n"
+              "            // Xtel item 13: the selected folder is marked by a 3dp rounded pink line under it that\n"
+              "            // follows the same indicator animation as the pill, so it moves smoothly between tabs\n"
+              "            xtelSelectionPaint.setColor(0xffe91e78);\n"
+              "            final float lineLeft = indicatorX;\n"
+              "            final float lineRight = indicatorX + Math.max(indicatorWidth, dp(16));\n"
+              "            final int lineBottom = getMeasuredHeight() - dp(1);\n"
+              "            canvas.drawRoundRect(lineLeft, lineBottom - dp(org.telegram.messenger.XtelChatsScreen.FOLDER_SELECTION_DP), lineRight, lineBottom,\n"
+              "                    dp(1.5f), dp(1.5f), xtelSelectionPaint);\n"
+              "        }")
+print("ok  item 13: the 44dp folder strip with a 3dp pink line under the selected folder")
+
+
 print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")
 print("ok  B5: full-width messages with an Xtel Settings switch")
