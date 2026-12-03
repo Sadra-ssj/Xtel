@@ -53,10 +53,22 @@
 | [stage-19](stage-19-unified-bubble-width.md) | 2026-12-01 | `eee4f34` | تعمیر B5: یک منبع واحد عرض در `XtelFullWidth`، رفع بیرون‌زدگی متن/ریپلای، مدیا با نسبت واقعی و سقف ارتفاع، رفع شکست پچ روی master ۱۳.۴.۰، حذف کف ۱۶۰dp حباب (صفحهٔ تقسیم‌شده) + اسکریپت `tools/check_full_width.py` و رفع شکست بیلد روی AGP 9 (D10) | ۹ |
 | [stage-27](stage-27-pdf20-audit-and-replan.md) | 2026-12-03 | `c843fe6` | فاز صفر PDF تازه: استخراج و بازگردانی ۲۰ مورد (لایهٔ متنی برعکس)، ممیزی ۳۱ بند پچ و ریلیز `xtel-28`، بازنویسی کامل `CHECKLIST.md` و `reports/BACKLOG.md` به ۲۰ سطر، صف تازه | ۱–۲۰ |
 | [stage-28](stage-28-search-button-and-item-map.md) | 2026-12-03 | کامیت جاری | تطبیق ۲۰ سطر با متن خوانای کاربر (`docs/Xtel_new_patch_20_items.txt`)، اصلاح سطر ۱۸ (نوار فرمت‌بندی متن، نه منوی آواتار) و سطر ۱۹، رفع باگ مورد ۱۱ (کادر سرچ روی سه‌خط) با بند ۳۲ | ۸، ۱۱، ۱۸، ۱۹ |
+| [stage-30](stage-30-build-fix-and-release-assets.md) | 2026-12-03 | کامیت جاری | رفع شکست بیلد `47148495069`: `CubicBezierInterpolator.EASE_OUT_QUAD` در ۱۳.۴.۳ وجود ندارد → `EASE_OUT_QUINT` (بند ۳۲ / D12)؛ و از این پس هر ریلیز `xtel-NN` علاوه بر دو APK، `Xtel-patch.zip` و `xtel-release.yml` را هم به‌عنوان asset دارد | — (بلوکه‌کنندهٔ بیلد؛ ردیف ۱ صف دست‌نخورده) |
 | [stage-29](stage-29-item-19-recent-actions-add-members.md) | 2026-12-03 | کامیت جاری | مورد ۱۹ (بخش ۱): «Recent Actions» (فقط سازنده/ادمین کانال یا گیگاگروپ) و «Add Members» (`canAddUsers`) در منوی سه‌نقطهٔ هدر چت با بند ۳۳، از همان مسیرهای `ChannelAdminLogActivity` و `GroupCreateActivity`+`addUsersToChat`؛ سه اکشن دیگر مانده | ۱۹ |
 
-## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-03, stage-29)
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-03, stage-30)
 
+- **stage-30 — رفع شکست بیلد + assetهای ریلیز:** لاگ `ci/gradle-arm64-v8a.tail.log` ریشه را نشان داد:
+  `DialogsActivity.java:3102: cannot find symbol — CubicBezierInterpolator.EASE_OUT_QUAD`؛ آن ثابت در
+  ۱۳.۴.۳ وجود ندارد و همان کد stage-28 (بند ۳۲، مورد ۱۱) بود که `javalang` نمی‌توانست ببیند (D12).
+  به `EASE_OUT_QUINT` تغییر کرد (همان ثابتی که خود `DialogsActivity` استفاده می‌کند). جدا از آن،
+  job `publish` ورک‌فلو حالا `actions/checkout` دارد و `gh release create` علاوه بر APKها،
+  `Xtel-patch.zip` و `.github/workflows/xtel-release.yml` را هم آپلود می‌کند؛ پس لینک دائمی
+  `releases/download/xtel-NN/...` برای پچ و ورک‌فلو هم وجود دارد. بررسی: `ALL PATCHES APPLIED`
+  (۳۳ بند روی کلون `ac44f6f`)، `javalang` سالم روی `DialogsActivity`/`ChatActivity`، نمادها و
+  ریسورس‌های تازه در سورس واقعی چک شدند، زیپ `up to date` (۵۳ ورودی)، مارکر `stage 30`.
+  **بیلد تازه پس از پوش همین کامیت خودکار شروع می‌شود؛ نتیجه و لینک ریلیز در مرحلهٔ بعد ثبت می‌شود.**
+ 
 - **stage-29 — مورد ۱۹ (بخش ۱):** دو گزینهٔ «Recent Actions» و «Add Members» به سه‌نقطهٔ هدر
   صفحهٔ چت وصل شدند (بند ۳۳، فقط `ChatActivity.java`): Recent Actions برای کانال/گیگاگروپ
   وقتی `currentChat.creator` یا `ChatObject.hasAdminRights` باشد و با همان

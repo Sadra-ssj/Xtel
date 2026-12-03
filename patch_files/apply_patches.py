@@ -1498,7 +1498,7 @@ replace_exact(DIALOGS,
               "                            .scaleX(visible ? 0.86f : 1f)\n"
               "                            .scaleY(visible ? 0.86f : 1f)\n"
               "                            .setDuration(180)\n"
-              "                            .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUAD)\n"
+              "                            .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)\n"
               "                            .start();\n"
               "                }\n"
               "                super.onSearchFieldVisibilityChanged(visible);\n            }\n")

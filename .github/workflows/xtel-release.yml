@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 29 - item 19: Recent Actions and Add Members in the chat three-dot menu
+# build marker: stage 30 - fix the build (EASE_OUT_QUAD) and ship the patch zip with every release
 
 on:
   workflow_dispatch:
@@ -281,6 +281,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -300,8 +302,10 @@ jobs:
 
           - Xtel-arm64-v8a.apk - for modern 64-bit phones (most devices)
           - Xtel-armeabi-v7a.apk - for older 32-bit phones
+          - Xtel-patch.zip - the patch pack this build was made from (patch_files/, ready for the workflow)
+          - xtel-release.yml - the release workflow of this build
           EOF
-          gh release create "$TAG" apks/*.apk --repo "$GITHUB_REPOSITORY" \
+          gh release create "$TAG" apks/*.apk Xtel-patch.zip .github/workflows/xtel-release.yml --repo "$GITHUB_REPOSITORY" \
             --title "Xtel $TAG" --notes-file notes.md
 
       - name: Publish the release step result to the ci-log branch and to main/ci
