@@ -1019,8 +1019,11 @@ replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/MessagesContro
 print("ok  PDF-03: stable per-folder visit-frequency sort after collection")
 
 replace_exact(DIALOGS,
-              "import org.telegram.messenger.XiaomiUtilities;\nimport android.text.style.RelativeSizeSpan;\n",
+              "import org.telegram.messenger.XiaomiUtilities;\n",
               "import org.telegram.messenger.XiaomiUtilities;\nimport org.telegram.messenger.XtelChatFolders;\n")
+replace_exact(DIALOGS,
+              "import org.telegram.messenger.XtelChatFolders;\n",
+              "import org.telegram.messenger.XtelChatFolders;\nimport android.text.style.RelativeSizeSpan;\n")
 replace_exact(DIALOGS,
               "    private FilterTabsView filterTabsView;\n",
               "    private FilterTabsView filterTabsView;\n    /** Xtel item 4: the brand title of the chats screen, put back when the All chats tab is open */\n    private CharSequence xtelBrandTitle;\n")
