@@ -46,3 +46,8 @@
 - Run 32 (47061877975) موفق شد؛ پچ‌های PDF-16، PDF-17 و PDF-18 بدون خطای exact-match اعمال شدند.
 - resource/manifest validation موفق و Xtel-patch.zip با شاخه همگام شد.
 - Java compile/APK build هنوز انجام نشده است.
+
+
+## اصلاح مسیر Save to Saved Messages
+- بازبینی didSelectDialogs نشان داد که آن مسیر در پایان fragment.finishFragment() را فراخوانی می‌کند؛ ساختن DialogsActivity بدون قرارگرفتن در fragment stack ایمن نبود.
+- helper به مسیر مستقیم و رسمی SendMessagesHelper تغییر کرد و قبل از ارسال، ensurePaidMessagesMultiConfirmationTopicKeys را اجرا می‌کند. انتخاب فقط داخل callback تأیید پاک می‌شود.

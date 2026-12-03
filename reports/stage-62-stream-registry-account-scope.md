@@ -26,3 +26,10 @@
 
 ## مرحلهٔ ۵ — حرکت به مورد بعدی
 پس از validation، ممیزی کامل PDF-20 ادامه می‌یابد: چرخهٔ عمر observerها، request cancellation، تداخل resourceها، permission gates و مسیرهای خطای شبکه.
+
+
+## نتیجهٔ اجرای اول CI و اصلاح
+- Run 34 (47063322384) پیش از اعمال پچ‌ها روی TMessagesProj_App/build.gradle متوقف شد؛ upstream اکنون دو خط ABI filter یکسان دارد، درحالی‌که guard فقط یک مورد انتظار داشت.
+- count guard به ۲ تغییر کرد تا هر دو variant به arm64/armeabi-v7a محدود شوند.
+- در ممیزی همین مرحله، Save to Saved Messages نیز از DialogsActivity بدون parent fragment به ensurePaidMessagesMultiConfirmationTopicKeys + SendMessagesHelper native تغییر کرد تا finishFragment روی fragment جداشده رخ ندهد.
+- Favorites اکنون به‌طور مستقیم به pin native متصل است؛ Xtel Favourites preset نیز از pinned dialogs تغذیه می‌شود.
