@@ -2499,9 +2499,9 @@ replace_exact(CHAT,
               "                headerItem.lazilyAddSubItem(xtel_add_members, R.drawable.msg_addcontact, LocaleController.getString(R.string.XtelAddMembers));\n"
               "            }\n"
               "            if (!isTopic && currentEncryptedChat == null && dialog_id != 0) {\n"
-              "                headerItem.lazilyAddSubItem(xtel_add_to_folder, R.drawable.msg_folder, LocaleController.getString(R.string.XtelAddToFolder));\n"
+              "                headerItem.lazilyAddSubItem(xtel_add_to_folder, R.drawable.msg_pin, LocaleController.getString(R.string.XtelAddToFolder));\n"
               "                headerItem.lazilyAddSubItem(xtel_add_to_favorites, R.drawable.msg_pin, LocaleController.getString(R.string.XtelAddToFavorites));\n"
-              "                headerItem.lazilyAddSubItem(xtel_first_message, R.drawable.msg_go, LocaleController.getString(R.string.XtelFirstMessage));\n"
+              "                headerItem.lazilyAddSubItem(xtel_first_message, R.drawable.msg_addcontact, LocaleController.getString(R.string.XtelFirstMessage));\n"
               "            }\n"
               "            boolean addedSettings = false;")
 
@@ -2563,7 +2563,7 @@ replace_exact(CHAT,
               "            names[i] = available.get(i).name == null ? \"\" : available.get(i).name;\n"
               "        }\n"
               "        new AlertDialog.Builder(getParentActivity())\n"
-              "                .setTitle(R.string.XtelAddToFolder)\n"
+              "                .setTitle(LocaleController.getString(R.string.XtelAddToFolder))\n"
               "                .setItems(names, (dialog, which) -> {\n"
               "                    if (which >= 0 && which < available.size()) {\n"
               "                        xtelAddDialogToFolder(available.get(which));\n"
