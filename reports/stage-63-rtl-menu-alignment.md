@@ -17,7 +17,7 @@
 ## مرحلهٔ ۳ — بازبینی خودکار
 - تغییرات فقط presentation هستند؛ factoryهای Fragment، permission و routeهای منو دست‌نخورده‌اند.
 - پنل طبق PDF از سمت چپ باقی می‌ماند و فقط محتوای داخلی با RTL تطبیق می‌یابد.
-- Java compile و screenshot review در CI/APK هنوز لازم است.
+- Run 36 (47064236459) exact-match و resource/manifest validation را سبز کرد؛ Java compile و screenshot review هنوز لازم است.
 
 ## مرحلهٔ ۴ — مستندسازی
 - فایل‌ها: patch_files/files/XtelSideMenu.java و patch_files/files/XtelForwardSheet.java.

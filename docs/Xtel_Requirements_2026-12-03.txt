@@ -144,3 +144,8 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - Run 35 confirmed the upstream FileStreamLoadOperation contains one conditional allStreams.remove(document.id, this) site after the B6 patch; the audit guard was corrected from count=2 to count=1.
 - Side menu content now mirrors internal text/avatar/icon alignment for RTL while preserving the PDF-mandated left-side panel; row entrance translation mirrors RTL.
 - Forward-sheet search now uses Locale.ROOT for deterministic case-insensitive matching regardless of device locale.
+
+
+## Validation result — PDF-20 audit updates (2026-12-03)
+- Run 36 (47064236459) completed successfully: the account-scoped stream registry, Chat overflow actions, RTL Side Menu layout and locale-stable folder matching all applied to a fresh upstream clone; XML/Manifest validation passed and Xtel-patch.zip synchronized.
+- Forward sheet search placeholder is being moved from a hard-coded English literal to a string resource for localization.

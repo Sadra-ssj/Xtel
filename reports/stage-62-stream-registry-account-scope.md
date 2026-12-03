@@ -18,7 +18,7 @@
 - کلید رشته‌ای برای تمام ترکیب‌های account/document یکتا است و از collision در دو حساب جلوگیری می‌کند.
 - remove همچنان conditional است و فقط همان instance حذف می‌شود.
 - تعداد حذف‌های upstream یک مورد است؛ exact-match guard با count=1 تنظیم شده است.
-- patch validation و Java compile در CI بعد از commit لازم است.
+- Run 36 (47064236459) تمام exact-matchها و resource/manifest validation را سبز کرد؛ Java compile/APK build هنوز انجام نشده است.
 
 ## مرحلهٔ ۴ — مستندسازی
 - فایل‌های هدف: FileStreamLoadOperation.java و FileLoader.java از طریق apply_patches.py.

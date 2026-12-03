@@ -25,7 +25,13 @@
 
 | مرحله | تاریخ | کامیت | کار انجام‌شده | موارد چک‌لیست |
 |-------|-------|-------|----------------|----------------|
-| [stage-58](stage-58-select-toolbar-actions.md) | 2026-12-03 | pending | افزودن Save to Saved Messages و Forward without quoting به نوار انتخاب پیام | PDF-16 (در انتظار CI) |
+| [stage-64](stage-64-localized-forward-search.md) | 2026-12-03 | pending | بومی‌سازی placeholder جست‌وجوی Forward sheet | PDF-20 audit (در انتظار CI) |
+| [stage-63](stage-63-rtl-menu-alignment.md) | 2026-12-03 | 3ed9489 | اصلاح چیدمان داخلی Side Menu برای RTL و جست‌وجوی case-insensitive مستقل از locale | PDF-20 audit (patch validation Run 36 سبز) |
+| [stage-62](stage-62-stream-registry-account-scope.md) | 2026-12-03 | c18aaa0 | رفع collision استریم فایل بین اکانت‌ها با کلید ترکیبی account/document | PDF-20 audit (patch validation Run 36 سبز) |
+| [stage-61](stage-61-chat-overflow-actions.md) | 2026-12-03 | 74e8809 | افزودن Recent Actions، Add Members، Add to Folder، Favorites و First Message به منوی چت | PDF-19 (patch validation Run 33 سبز) |
+| [stage-60](stage-60-rich-text-entry.md) | 2026-12-03 | 7af617b | آشکارسازی مسیر Rich Text/Article در attachment menu با نام واضح | PDF-18 (patch validation Run 32 سبز) |
+| [stage-59](stage-59-grid-top-inset.md) | 2026-12-03 | 109cd77 | همگام‌سازی padding بالای Grid با DialogsRecyclerView برای جلوگیری از پوشاندن action bar | PDF-17 (patch validation Run 32 سبز) |
+| [stage-58](stage-58-select-toolbar-actions.md) | 2026-12-03 | c11d6c8 | افزودن Save to Saved Messages و Forward without quoting به نوار انتخاب پیام | PDF-16 (patch validation Run 32 سبز) |
 | [stage-57](stage-57-side-menu-wallet-folders.md) | 2026-12-03 | 993e35c | افزودن Wallet شرطی و عنوان Chat Folders به منوی کناری سمت چپ | PDF-15 (patch validation run 29 سبز) |
 | [stage-56](stage-56-delete-chat-draft-audit.md) | 2026-12-03 | f513ce2 | بازبینی مسیر حذف چت و پاک‌سازی draft محلی/سرور و metadata مرتب‌سازی | PDF-14 (static audit؛ Run 28 سبز؛ runtime مانده) |
 | [stage-55](stage-55-compact-folder-tabs-title.md) | 2026-12-03 | 58edaca | فشرده‌سازی تب‌های فولدر و نمایش نام فولدر فعال کنار Xtel با اندازهٔ ۵۰٪ | PDF-13 (patch validation run 28 سبز) |

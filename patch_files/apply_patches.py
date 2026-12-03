@@ -2621,4 +2621,11 @@ replace_exact("TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.jav
               "            stream = FileStreamLoadOperation.getStream(currentAccount, documentId);\n")
 print("ok  PDF-20 audit: stream registry scoped to account + document ID")
 
+
+replace_exact(STRINGS,
+              '    <string name="XtelRichText">Rich Text</string>\n',
+              '    <string name="XtelRichText">Rich Text</string>\n'
+              '    <string name="XtelSendTo">Send to...</string>\n')
+print("ok  PDF-20 audit: Forward sheet search hint localized")
+
 print("ALL PATCHES APPLIED")

@@ -56,7 +56,7 @@ public class XtelForwardSheet extends BottomSheet {
         searchField.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, resourcesProvider));
         searchField.setHintColor(Theme.getColor(Theme.key_windowBackgroundWhiteHintText, resourcesProvider));
         searchField.setCursorColor(Theme.getColor(Theme.key_windowBackgroundWhiteInputFieldActivated, resourcesProvider));
-        searchField.setHint("Send to...");
+        searchField.setHint(LocaleController.getString(R.string.XtelSendTo));
         searchField.setSingleLine(true);
         searchField.setInputType(InputType.TYPE_CLASS_TEXT);
         searchField.setBackground(Theme.createRoundRectDrawable(AndroidUtilities.dp(22), Theme.getColor(Theme.key_windowBackgroundGray, resourcesProvider)));

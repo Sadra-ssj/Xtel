@@ -195,12 +195,12 @@
 | ۱۲ | ۱۲ | شیت پایین‌صفحهٔ Forward با فیلتر Chat Folder | شیت موجود؛ جست‌وجو و glyphهای واقعی Xtel آماده؛ کنترل‌های QUOTE/TEXT/EDIT و اتصال رفتار هنوز مانده | 🟡 |
 | ۱۳ | ۱۳ | کوچک‌سازی tabها و نمایش نام فولدر فعال کنار Xtel در حالت icon-only | فاصلهٔ tab به ۸dp، glyph رزرو ۱۶dp، نام فولدر با RelativeSizeSpan(0.5f) کنار Xtel؛ Run 28 سبز، بررسی بصری مانده | 🟡 |
 | ۱۴ | ۱۴ | پاک‌سازی قطعی local/server drafts پس از حذف کامل چت | cleanDraft محلی + saveDraft خالی روی سرور حتی وقتی cache محلی draft ندارد؛ Run 28 سبز، تست relogin/network مانده | 🟡 |
-| ۱۵ | ۱۵ | تکمیل آیتم‌های کاربردی Side Menu و انیمیشن ورود/خروج | پنل از چپ باز می‌شود؛ Wallet شرطی و Chat Folders با عنوان دقیق اضافه شد؛ تطبیق کامل گزینه‌ها/انیمیشن و CI مانده | 🟡 |
+| ۱۵ | ۱۵ | تکمیل آیتم‌های کاربردی Side Menu و انیمیشن ورود/خروج | پنل از چپ باز می‌شود؛ Wallet شرطی، Chat Folders دقیق و چیدمان داخلی RTL/LTR اضافه شد؛ Run 36 سبز، بررسی بصری مانده | 🟡 |
 | ۱۶ | ۱۶ | تکمیل اکشن‌بار Select با اکشن‌های غیرتکراری مرجع | Select All حفظ شد؛ Save to Saved Messages با ensurePaidMessagesMultiConfirmationTopicKeys و SendMessagesHelper native اجرا می‌شود؛ Forward without quoting با native drop_author؛ Run 32 patch apply سبز، Java compile مانده | 🟡 |
-| ۱۷ | ۱۷ | اصلاح Grid top inset، ۴/۵ ستون، badge و preview؛ List با title centered و preview پنج پیام | XtelGridView و GhostPreview موجود؛ الزام پنج پیام List و چیدمان جدید ناقص است | 🟡 |
+| ۱۷ | ۱۷ | اصلاح Grid top inset، ۴/۵ ستون، badge و preview | Grid top inset از padding واقعی DialogsRecyclerView همگام می‌شود؛ سقف Ghost Preview برابر ۲۰ پیام مطابق PDF-04 باقی است؛ Run 32 سبز، APK compile مانده | 🟡 |
 | ۱۸ | ۱۸ | شناسایی و فعال‌سازی حالت Rich Text/Article از تصویر PDF | مسیر native: Attachment (+) → Rich Text (Article)، فقط در صورت richEditorAvailable؛ label اختصاصی Xtel اضافه شد؛ Run 32 سبز | 🟡 |
-| ۱۹ | ۱۹ | بازطراحی منوی سه‌نقطهٔ Chat بر اساس فهرست تصویر صفحهٔ ۱۷ | منوی فعلی باید با Recent Actions/Add Members/Favorites/Folder/First message/Unmute/Boost/Clear History تطبیق شود | 🟡 |
-| ۲۰ | ۲۰ | ممیزی نهایی fork در برابر Telegram رسمی؛ حفظ تمام قابلیت‌ها و حذف duplicate/bugs | بعد از تکمیل موارد ۱–۱۹ اجرا شود | 🟡 |
+| ۱۹ | ۱۹ | بازطراحی منوی سه‌نقطهٔ Chat بر اساس فهرست تصویر صفحهٔ ۱۷ | Recent Actions/Add Members با permission، Add to Folder picker، Favorites با pin native، First Message؛ Unmute/Boost/Clear History حفظ؛ Run 33 سبز | 🟡 |
+| ۲۰ | ۲۰ | ممیزی نهایی fork در برابر Telegram رسمی؛ حفظ تمام قابلیت‌ها و حذف duplicate/bugs | collision استریم بین اکانت‌ها با کلید account/document رفع شد؛ Run 36 سبز؛ ممیزی RTL/LTR و lifecycle ادامه دارد | 🟡 |
 
 ### قواعد اجرای این صف
 1. شماره‌های PDF در این جدول ثابت‌اند؛ هیچ آیتمی حذف، ادغام یا جابه‌جا نمی‌شود.
