@@ -33,3 +33,9 @@
 - count guard به ۲ تغییر کرد تا هر دو variant به arm64/armeabi-v7a محدود شوند.
 - در ممیزی همین مرحله، Save to Saved Messages نیز از DialogsActivity بدون parent fragment به ensurePaidMessagesMultiConfirmationTopicKeys + SendMessagesHelper native تغییر کرد تا finishFragment روی fragment جداشده رخ ندهد.
 - Favorites اکنون به‌طور مستقیم به pin native متصل است؛ Xtel Favourites preset نیز از pinned dialogs تغذیه می‌شود.
+
+
+## نتیجهٔ Run 35 و اصلاح count
+- Run 35 (47063822537) پس از اصلاح ABI filter، تا پچ FileStreamLoadOperation پیش رفت و نشان داد upstream پس از B6 فقط یک محل allStreams.remove(document.id, this) دارد.
+- guard حذف به count=1 تغییر کرد؛ map declaration و put تا آن مرحله با موفقیت اعمال شده بودند.
+- این اصلاح همراه RTL Side Menu و locale-stable search در Run بعدی اعتبارسنجی می‌شود.

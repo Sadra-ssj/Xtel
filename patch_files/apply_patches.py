@@ -2610,7 +2610,7 @@ replace_exact(STREAM,
 replace_exact(STREAM,
               "        allStreams.remove(document.id, this);\n",
               "        allStreams.remove(streamKey(currentAccount, document.id), this);\n",
-              count=2)
+              count=1)
 
 replace_exact(STREAM,
               "        FileStreamLoadOperation stream = allStreams.get(documentId);\n",

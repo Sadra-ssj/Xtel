@@ -132,7 +132,9 @@ public class XtelSideMenu extends FrameLayout {
             avatarDrawable.setInfo(account, self);
             avatar.setForUserOrChat(self, avatarDrawable);
         }
-        header.addView(avatar, LayoutHelper.createFrame(56, 56, Gravity.LEFT | Gravity.CENTER_VERTICAL, 20, 0, 0, 0));
+        header.addView(avatar, LocaleController.isRTL
+                ? LayoutHelper.createFrame(56, 56, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 20, 0)
+                : LayoutHelper.createFrame(56, 56, Gravity.LEFT | Gravity.CENTER_VERTICAL, 20, 0, 0, 0));
 
         final TextView name = new TextView(context);
         name.setText(self != null ? UserObject.getUserName(self) : "Xtel");
@@ -140,8 +142,10 @@ public class XtelSideMenu extends FrameLayout {
         name.setTextColor(textColor);
         name.setTypeface(AndroidUtilities.bold());
         name.setSingleLine(true);
-        name.setGravity(Gravity.LEFT);
-        header.addView(name, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 88, 18, 20, 0));
+        name.setGravity(LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT);
+        header.addView(name, LocaleController.isRTL
+                ? LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.RIGHT | Gravity.TOP, 20, 18, 88, 0)
+                : LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 88, 18, 20, 0));
 
         String subtitle = "";
         if (self != null) {
@@ -156,12 +160,14 @@ public class XtelSideMenu extends FrameLayout {
         status.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
         status.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
         status.setSingleLine(true);
-        status.setGravity(Gravity.LEFT);
-        header.addView(status, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 88, 41, 20, 0));
+        status.setGravity(LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT);
+        header.addView(status, LocaleController.isRTL
+                ? LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.RIGHT | Gravity.TOP, 20, 41, 88, 0)
+                : LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 88, 41, 20, 0));
 
         header.setOnClickListener(v -> close(new ProfileActivity(profileArgs)));
         header.setAlpha(0f);
-        header.setTranslationX(-AndroidUtilities.dp(16));
+        header.setTranslationX(LocaleController.isRTL ? AndroidUtilities.dp(16) : -AndroidUtilities.dp(16));
         rows.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, AndroidUtilities.dp(84)));
     }
 
@@ -173,7 +179,9 @@ public class XtelSideMenu extends FrameLayout {
         final ImageView icon = new ImageView(context);
         icon.setImageResource(iconRes);
         icon.setColorFilter(new PorterDuffColorFilter(textColor, PorterDuff.Mode.SRC_IN));
-        row.addView(icon, LayoutHelper.createFrame(24, 24, Gravity.LEFT | Gravity.CENTER_VERTICAL, 22, 0, 0, 0));
+        row.addView(icon, LocaleController.isRTL
+                ? LayoutHelper.createFrame(24, 24, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 22, 0)
+                : LayoutHelper.createFrame(24, 24, Gravity.LEFT | Gravity.CENTER_VERTICAL, 22, 0, 0, 0));
 
         final TextView title = new TextView(context);
         title.setText(LocaleController.getString(textRes));
@@ -181,12 +189,14 @@ public class XtelSideMenu extends FrameLayout {
         title.setTextColor(textColor);
         title.setTypeface(AndroidUtilities.bold());
         title.setSingleLine(true);
-        title.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
-        row.addView(title, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT, Gravity.LEFT | Gravity.CENTER_VERTICAL, 62, 0, 22, 0));
+        title.setGravity((LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
+        row.addView(title, LocaleController.isRTL
+                ? LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 22, 0, 62, 0)
+                : LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT, Gravity.LEFT | Gravity.CENTER_VERTICAL, 62, 0, 22, 0));
 
         row.setOnClickListener(v -> close(factory.create()));
         row.setAlpha(0f);
-        row.setTranslationX(-AndroidUtilities.dp(16));
+        row.setTranslationX(LocaleController.isRTL ? AndroidUtilities.dp(16) : -AndroidUtilities.dp(16));
         rows.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, AndroidUtilities.dp(52)));
     }
 

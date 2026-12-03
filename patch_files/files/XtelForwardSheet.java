@@ -23,6 +23,7 @@ import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 /**
  * Forwarding sheet: pick the chat folder to forward into before the chat list opens,
@@ -69,7 +70,7 @@ public class XtelForwardSheet extends BottomSheet {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                query = s == null ? "" : s.toString().trim().toLowerCase();
+                query = s == null ? "" : s.toString().trim().toLowerCase(Locale.ROOT);
                 rebuildChips();
             }
 
@@ -106,7 +107,7 @@ public class XtelForwardSheet extends BottomSheet {
                 continue;
             }
             final String name = filter.name != null && filter.name.length() > 0 ? filter.name : LocaleController.getString(R.string.FilterAllChats);
-            if (!TextUtils.isEmpty(query) && !name.toLowerCase().contains(query)) {
+            if (!TextUtils.isEmpty(query) && !name.toLowerCase(Locale.ROOT).contains(query)) {
                 continue;
             }
             addChip(name, filter.id, filter);

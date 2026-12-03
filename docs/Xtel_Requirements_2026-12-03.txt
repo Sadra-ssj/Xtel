@@ -138,3 +138,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 ## Audit correction — PDF-16 and build patch compatibility (2026-12-03)
 - Save to Saved Messages no longer creates an unattached DialogsActivity instance. It builds the selected MessageObject list, runs Telegram's ensurePaidMessagesMultiConfirmationTopicKeys confirmation, then calls the native SendMessagesHelper forwarding method to the current account's Saved Messages peer. Selection state is cleared only inside the confirmed callback.
 - The first PDF-20 validation run exposed an upstream change: the ABI filter declaration now occurs twice in TMessagesProj_App/build.gradle. The exact-match guard was updated from one to two occurrences so both build variants retain only armeabi-v7a and arm64-v8a.
+
+
+## Audit follow-up — PDF-20 (2026-12-03)
+- Run 35 confirmed the upstream FileStreamLoadOperation contains one conditional allStreams.remove(document.id, this) site after the B6 patch; the audit guard was corrected from count=2 to count=1.
+- Side menu content now mirrors internal text/avatar/icon alignment for RTL while preserving the PDF-mandated left-side panel; row entrance translation mirrors RTL.
+- Forward-sheet search now uses Locale.ROOT for deterministic case-insensitive matching regardless of device locale.
