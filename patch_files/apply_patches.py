@@ -1365,6 +1365,10 @@ replace_exact(DIALOGS,
               "                            return page.dialogsAdapter == null ? 0 : page.dialogsAdapter.getItemCount();\n"
               "                        }\n\n"
               "                        @Override\n"
+              "                        public int xtelTopInset() {\n"
+              "                            return page.listView == null ? 0 : page.listView.getPaddingTop();\n"
+              "                        }\n\n"
+              "                        @Override\n"
               "                        public boolean xtelIsDialogRow(int row) {\n"
               "                            try {\n"
               "                                return page.dialogsAdapter != null && page.dialogsAdapter.getItemViewType(row) == DialogsAdapter.VIEW_TYPE_DIALOG;\n"
@@ -2358,9 +2362,11 @@ replace_exact(CHAT,
 
 replace_exact(CHAT,
               "            actionModeViews.add(actionMode.addItemWithWidth(copy, R.drawable.msg_copy, dp(48), LocaleController.getString(R.string.Copy)));\n"
+              "            actionModeViews.add(actionMode.addItemWithWidth(xtel_select_all, R.drawable.xtel_select_all, dp(48), LocaleController.getString(R.string.SelectAll)));\n"
               "            if (!isSavedMessages && getDialogId() != UserObject.VERIFY) {\n",
               "            actionModeViews.add(actionMode.addItemWithWidth(copy, R.drawable.msg_copy, dp(48), LocaleController.getString(R.string.Copy)));\n"
-              "            if (canForwardMessagesCount > 0) {\n"
+              "            actionModeViews.add(actionMode.addItemWithWidth(xtel_select_all, R.drawable.xtel_select_all, dp(48), LocaleController.getString(R.string.SelectAll)));\n"
+              "            if (!isSavedMessages && canForwardMessagesCount > 0) {\n"
               "                actionModeViews.add(actionMode.addItemWithWidth(xtel_save_to_cloud, R.drawable.msg_saved, dp(48), LocaleController.getString(R.string.XtelSaveToCloud)));\n"
               "            }\n"
               "            if (!isSavedMessages && getDialogId() != UserObject.VERIFY) {\n")

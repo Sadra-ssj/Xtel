@@ -26,3 +26,10 @@
 
 ## مرحلهٔ ۵ — حرکت به مورد بعدی
 پس از validation، PDF-16 بسته می‌شود. مورد بعدی PDF-17 است: رفع Grid top inset، چیدمان ۴/۵ ستون و List title/preview مطابق تصویر.
+
+
+## نتیجهٔ اجرای اول CI و اصلاح
+- Run 30 (47060962594) در exact-match متوقف شد؛ پچ B4 مربوط به Select All قبلاً یک ردیف بین Copy و Forward وارد کرده بود و anchor PDF-16 آن ردیف را لحاظ نکرده بود.
+- anchor اصلاح شد تا Select All حفظ شود و Save to Saved Messages بعد از آن اضافه شود.
+- Save to Saved Messages اکنون در خود Saved Messages مخفی می‌شود و فقط برای selection دارای پیام قابل فوروارد ساخته می‌شود.
+- اصلاح همراه PDF-17 در Run بعدی اعتبارسنجی می‌شود.

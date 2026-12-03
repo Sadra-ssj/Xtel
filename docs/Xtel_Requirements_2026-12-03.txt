@@ -108,3 +108,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - A Save to Saved Messages action uses the native ChatActivity.didSelectDialogs flow with the current account's Saved Messages peer; it does not create a parallel message-send implementation.
 - Forward without quoting is exposed in the selection bar and passes the existing xtelForwardWithoutQuote argument through openForward to the existing drop_author send path.
 - Both new actions are only inserted when the selected set contains forwardable messages. Exact-match validation is pending.
+
+
+## CI correction — PDF-16 (2026-12-03)
+- Run 30 found that the Select All patch had already inserted its own actionModeViews row between Copy and Forward. The PDF-16 patch anchor was updated to include that existing row instead of replacing around it.
+- Save to Saved Messages is hidden when the current chat is already Saved Messages; it appears only when there are forwardable selected messages.
+- The corrected PDF-16 patch is combined with the PDF-17 grid inset fix for the next validation run.

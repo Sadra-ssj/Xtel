@@ -1,6 +1,7 @@
 package org.telegram.ui;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.PorterDuff;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -48,6 +49,9 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
     public interface Source {
         int xtelDialogRowCount();
 
+        /** Top padding reserved by the Telegram list for action bar, stories and folder tabs. */
+        int xtelTopInset();
+
         boolean xtelIsDialogRow(int row);
 
         TLRPC.Dialog xtelDialogAt(int row);
@@ -91,9 +95,32 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
         return Math.max(4, Math.min(5, widthPx / Math.max(1, AndroidUtilities.dp(80))));
     }
 
+    private void refreshTopInset() {
+        if (listView == null || source == null) {
+            return;
+        }
+        int top = Math.max(0, source.xtelTopInset()) + AndroidUtilities.dp(4);
+        if (listView.getPaddingTop() != top) {
+            listView.setPadding(AndroidUtilities.dp(2), top, AndroidUtilities.dp(2), AndroidUtilities.dp(12));
+        }
+    }
+
+    @Override
+    protected void dispatchDraw(Canvas canvas) {
+        refreshTopInset();
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        refreshTopInset();
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    }
+
     @Override
     protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
         super.onSizeChanged(width, height, oldWidth, oldHeight);
+        refreshTopInset();
         if (width > 0 && listView != null && listView.getLayoutManager() instanceof GridLayoutManager) {
             GridLayoutManager manager = (GridLayoutManager) listView.getLayoutManager();
             int columns = columnsForWidth(width);
