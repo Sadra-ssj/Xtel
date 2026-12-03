@@ -8,7 +8,7 @@
 **قبل از شروع:**
 1. همین فایل را بخوان و آخرین مرحله را ببین.
 2. `reports/BACKLOG.md` را بخوان (کار باقی‌ماندهٔ مرتب).
-3. `CHECKLIST.md` را بخوان (۱۸ مورد اصلی + وضعیت).
+3. `CHECKLIST.md` را بخوان (۲۰ مورد PDF مرجع + وضعیت).
 
 **بعد از پایان هر مرحله، در همان کامیت:**
 1. فایل `reports/stage-NN-عنوان.md` بساز (شمارهٔ بعدی، سه‌رقمی: `stage-08`).
@@ -25,7 +25,8 @@
 
 | مرحله | تاریخ | کامیت | کار انجام‌شده | موارد چک‌لیست |
 |-------|-------|-------|----------------|----------------|
-| [stage-65](stage-65-fix-pdf03-sort-brace-build-blocker.md) | 2026-12-03 | pending | حذف brace اضافه در تزریق sort مورد PDF-03 که کامپایل MessagesController را می‌شکست | PDF-03 / Release Build (validation و کامپایل در انتظار CI) |
+| [stage-66](stage-66-fix-proxy-quote-escaping-build41.md) | 2026-12-03 | در حال اجرا | اصلاح تولید کوتیشن Java در پچ Proxy؛ Run 41 علت را در DialogsActivity آشکار کرد | PDF-10؛ Release Build مجدد در انتظار CI |
+| [stage-65](stage-65-fix-pdf03-sort-brace-build-blocker.md) | 2026-12-03 | `b0292cb` | حذف brace اضافه در تزریق sort مورد PDF-03؛ Run 41 دیگر خطای MessagesController را نشان نداد | PDF-03؛ تأیید نهایی پس از بیلد کامل |
 | [stage-64](stage-64-localized-forward-search.md) | 2026-12-03 | `9168404` | بومی‌سازی placeholder جست‌وجوی Forward sheet | PDF-20 audit (Patch Validation Run 37 سبز؛ APK compile مانده) |
 | [stage-63](stage-63-rtl-menu-alignment.md) | 2026-12-03 | 3ed9489 | اصلاح چیدمان داخلی Side Menu برای RTL و جست‌وجوی case-insensitive مستقل از locale | PDF-20 audit (patch validation Run 36 سبز) |
 | [stage-62](stage-62-stream-registry-account-scope.md) | 2026-12-03 | c18aaa0 | رفع collision استریم فایل بین اکانت‌ها با کلید ترکیبی account/document | PDF-20 audit (patch validation Run 36 سبز) |
