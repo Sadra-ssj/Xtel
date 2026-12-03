@@ -1476,6 +1476,34 @@ replace_exact(CHAT,
               "    public void fillMessageMenu(\n")
 print("ok  B10: Plus Messenger's Message details in the message menu")
 
+# 32. item 11: the search field of the chat list must never slide over the Xtel three-line button.
+# The button is registered as soon as it is built and follows the search animation: it fades and
+# shrinks away while the field is open (and stops taking touches) and comes back when it closes.
+replace_exact(DIALOGS,
+              "    public ActionBarMenuItem searchItem;\n",
+              "    public ActionBarMenuItem searchItem;\n"
+              "    /** Xtel item 11: the three-line button of the chat list, kept apart from the search field\n"
+              "     *  so the field can never slide over it. */\n"
+              "    private android.widget.ImageView xtelMenuButton;\n")
+replace_exact(DIALOGS,
+              "        final android.widget.ImageView xtelMenuItem = new android.widget.ImageView(context);\n",
+              "        final android.widget.ImageView xtelMenuItem = new android.widget.ImageView(context);\n"
+              "        xtelMenuButton = xtelMenuItem;\n")
+replace_exact(DIALOGS,
+              "                super.onSearchFieldVisibilityChanged(visible);\n            }\n",
+              "                if (xtelMenuButton != null && xtelMenuButton.getVisibility() == View.VISIBLE) {\n"
+              "                    xtelMenuButton.setEnabled(!visible);\n"
+              "                    xtelMenuButton.animate()\n"
+              "                            .alpha(visible ? 0f : 1f)\n"
+              "                            .scaleX(visible ? 0.86f : 1f)\n"
+              "                            .scaleY(visible ? 0.86f : 1f)\n"
+              "                            .setDuration(180)\n"
+              "                            .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUAD)\n"
+              "                            .start();\n"
+              "                }\n"
+              "                super.onSearchFieldVisibilityChanged(visible);\n            }\n")
+print("ok  item 11: the search field never covers the Xtel three-line button")
+
 print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")
 print("ok  B5: full-width messages with an Xtel Settings switch")

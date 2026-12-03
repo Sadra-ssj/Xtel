@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 25 - Plus Messenger's Message details in the message menu
+# build marker: stage 28 - item 11: the search field no longer covers the Xtel three-line button
 
 on:
   workflow_dispatch:
