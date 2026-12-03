@@ -12,11 +12,22 @@
 
 ## اصلاحات ثبت‌شده
 
-- در patch generator، دو drawable ناموجود با منابعی که در همان سورس upstream استفاده می‌شوند جایگزین شدند: `msg_pin` و `msg_addcontact`.
+- در patch generator، دو drawable ناموجود با منابع موجود در همان سورس upstream جایگزین شدند: `msg_pin` و `msg_addcontact`.
 - عنوان دیالوگ از طریق `LocaleController.getString(...)` به متن تبدیل شد.
-- import صحیح `org.telegram.ui.CameraScanActivity` به `XtelWelcomeView.java` اضافه شد. امضای `showAsSheet(Activity, boolean, int, CameraScanActivityDelegate)` با سورس upstream بررسی شد.
+- import صحیح `org.telegram.ui.CameraScanActivity` به `XtelWelcomeView.java` اضافه شد.
 - به workflow اعتبارسنجی، preflight اضافه شد تا وجود drawableها، پکیج و API اسکنر QR و استفادهٔ صحیح از رشتهٔ ترجمه‌شده را روی کلون upstream بررسی کند.
 
-## وضعیت
+## نتیجهٔ CI
 
-**اصلاح منبع ثبت شده؛ اعتبارسنجی CI در انتظار نتیجه است.** این مرحله هنوز به‌معنای موفقیت کامپایل Java یا تولید APK نیست. Release جدید اجرا نشده است.
+**Patch Validation Run #43 با نتیجهٔ success تمام شد.** هر ۸ مرحله موفق بودند؛ از جمله clone سورس upstream، اعمال همهٔ پچ‌ها، preflight نمادهای Java و بررسی XML/launcher resources.
+
+لینک: https://github.com/Sadra-ssj/Xtel/actions/runs/47119837661
+
+## وضعیت نهایی این مرحله
+
+- اصلاحات منبع: ثبت‌شده
+- Patch Validation: موفق
+- کامپایل واقعی Gradle برای دو ABI: هنوز تأییدنشده
+- APK امضاشده: هنوز تولید/تأیید نشده
+
+**نکتهٔ انتشار:** بازبینی workflow نشان داد preflight باید داخل خود Release workflow نیز اجرا شود و job انتشار باید فقط پس از موفقیت هر دو ABI اجرا شود و وجود دقیق هر دو APK را کنترل کند. این تغییر در این مرحله اعمال نشد؛ درخواست ویرایش workflow از ابزار GitHub مسدود شد و امکان اجرای workflow دستی نیز در ابزارهای در دسترس وجود ندارد. بنابراین Release جدیدی اجرا نشده است.
