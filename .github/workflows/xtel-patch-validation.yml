@@ -44,6 +44,32 @@ jobs:
       - name: Apply every Xtel patch with exact-match guards
         run: python3 patch_files/apply_patches.py src patch_files/files
 
+      - name: Preflight generated Java symbols against the exact upstream checkout
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+
+          base = pathlib.Path("src/TMessagesProj/src/main")
+          java = base / "java"
+          chat = (java / "org/telegram/ui/ChatActivity.java").read_text(encoding="utf-8")
+          welcome = (pathlib.Path("patch_files/files/XtelWelcomeView.java")).read_text(encoding="utf-8")
+          proxy = (pathlib.Path("patch_files/apply_patches.py")).read_text(encoding="utf-8")
+          scanner = (java / "org/telegram/ui/CameraScanActivity.java").read_text(encoding="utf-8")
+          strings = (base / "res/values/strings.xml").read_text(encoding="utf-8")
+
+          # Every generated drawable reference in the affected chat-menu additions must resolve.
+          for name in ("msg_pin", "msg_addcontact"):
+              found = any(p.stem == name for p in (base / "res").rglob("*"))
+              assert found, f"Missing Android drawable resource: {name}"
+          assert "import org.telegram.ui.CameraScanActivity;" in welcome
+          assert re.search(r"public static BottomSheet showAsSheet\\(Activity\\s+\\w+,\\s*boolean\\s+\\w+,\\s*int\\s+\\w+,\\s*CameraScanActivityDelegate\\s+\\w+\\)", scanner), "CameraScanActivity.showAsSheet(Activity, boolean, int, Delegate) API mismatch"
+          assert "LocaleController.getString(R.string.XtelAddToFolder)" in proxy
+          assert 'name="XtelAddToFolder"' in strings
+          assert "R.drawable.msg_folder" not in proxy and "R.drawable.msg_go" not in proxy
+          assert "R.drawable.msg_pin" in proxy and "R.drawable.msg_addcontact" in proxy
+          print("Generated Java preflight passed: drawable resources, QR scanner package/API and localized dialog title.")
+          PY
+
       - name: Validate generated launcher resources and manifest XML
         run: |
           python3 - <<'PY'
