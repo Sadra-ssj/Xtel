@@ -33,3 +33,10 @@
 - anchor اصلاح شد تا Select All حفظ شود و Save to Saved Messages بعد از آن اضافه شود.
 - Save to Saved Messages اکنون در خود Saved Messages مخفی می‌شود و فقط برای selection دارای پیام قابل فوروارد ساخته می‌شود.
 - اصلاح همراه PDF-17 در Run بعدی اعتبارسنجی می‌شود.
+
+
+## اصلاح دوم پس از CI
+- Run 31 (47061459764) بعد از موفقیت پچ‌های actionMode روی anchor آرگومان openForward متوقف شد؛ upstream در این نقطه قبلاً به‌وسیلهٔ Xtel به XtelForwardSheet تغییر کرده بود.
+- anchor جدید، فلگ xtelForwardWithoutQuote را پیش از ساخت XtelForwardSheet قرار می‌دهد؛ مسیر انتخاب فولدر حفظ می‌شود.
+- Save to Saved Messages همچنان از didSelectDialogs استفاده می‌کند و در Saved Messages خودش مخفی می‌ماند.
+- اصلاح همراه PDF-17 و PDF-18 در Run بعدی اعتبارسنجی می‌شود.

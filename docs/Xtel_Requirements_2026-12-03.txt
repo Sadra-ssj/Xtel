@@ -114,3 +114,9 @@ Source of truth for this phase: user-uploaded `Untitled document.pdf` (18 pages,
 - Run 30 found that the Select All patch had already inserted its own actionModeViews row between Copy and Forward. The PDF-16 patch anchor was updated to include that existing row instead of replacing around it.
 - Save to Saved Messages is hidden when the current chat is already Saved Messages; it appears only when there are forwardable selected messages.
 - The corrected PDF-16 patch is combined with the PDF-17 grid inset fix for the next validation run.
+
+
+## Implementation update — PDF-18 (2026-12-03)
+- The screenshot corresponds to Telegram's native Rich Article editor, implemented by ChatAttachAlertRichLayout/RichEditorListView. Its undo/redo history, add-block control and overflow menu match the pictured editing surface.
+- The native activation path is the chat attachment (+) panel → Article. The button is shown only when plainTextEnabled and MessagesController.richEditorAvailable() are true; this server capability gate is preserved.
+- Xtel relabels that entry to "Rich Text" so the activation path is discoverable. No duplicate editor or bypass of Telegram's feature gate is introduced.

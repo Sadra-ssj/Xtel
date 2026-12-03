@@ -2399,10 +2399,10 @@ replace_exact(CHAT,
 
 replace_exact(CHAT,
               "        args.putBoolean(\"canSelectTopics\", true);\n"
-              "        DialogsActivity fragment = new DialogsActivity(args);\n",
+              "        new org.telegram.ui.Components.XtelForwardSheet(getParentActivity(), currentAccount, getResourceProvider(), folderId -> {\n",
               "        args.putBoolean(\"canSelectTopics\", true);\n"
               "        args.putBoolean(\"xtelForwardWithoutQuote\", withoutQuote);\n"
-              "        DialogsActivity fragment = new DialogsActivity(args);\n")
+              "        new org.telegram.ui.Components.XtelForwardSheet(getParentActivity(), currentAccount, getResourceProvider(), folderId -> {\n")
 
 replace_exact(CHAT,
               "    private void openForward(boolean fromActionBar) {\n"
@@ -2432,5 +2432,16 @@ replace_exact(STRINGS,
               '    <string name="XtelSaveToCloud">Save to Saved Messages</string>\n')
 print("ok  PDF-16: add Save to Saved Messages and Forward without quoting to selection bar")
 
+
+
+# PDF-18: expose the existing native Rich Article editor with a discoverable label.
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java",
+              "                        attachButton.setTextAndIcon(LAYOUT_TYPE_RICH, getString(R.string.AttachArticle), GlassTabView.TabAnimation.ARTICLE);\n",
+              "                        attachButton.setTextAndIcon(LAYOUT_TYPE_RICH, getString(R.string.XtelRichText), GlassTabView.TabAnimation.ARTICLE);\n")
+replace_exact(STRINGS,
+              '    <string name="XtelSaveToCloud">Save to Saved Messages</string>\n',
+              '    <string name="XtelSaveToCloud">Save to Saved Messages</string>\n'
+              '    <string name="XtelRichText">Rich Text</string>\n')
+print("ok  PDF-18: Rich Text editor entry labeled in the attachment menu")
 
 print("ALL PATCHES APPLIED")

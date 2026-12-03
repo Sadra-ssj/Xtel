@@ -198,7 +198,7 @@
 | ۱۵ | ۱۵ | تکمیل آیتم‌های کاربردی Side Menu و انیمیشن ورود/خروج | پنل از چپ باز می‌شود؛ Wallet شرطی و Chat Folders با عنوان دقیق اضافه شد؛ تطبیق کامل گزینه‌ها/انیمیشن و CI مانده | 🟡 |
 | ۱۶ | ۱۶ | تکمیل اکشن‌بار Select با اکشن‌های غیرتکراری مرجع | Select All حفظ شد؛ Save to Saved Messages با didSelectDialogs به Saved Messages و Forward without quoting با native drop_author اضافه شد؛ validation مانده | 🟡 |
 | ۱۷ | ۱۷ | اصلاح Grid top inset، ۴/۵ ستون، badge و preview؛ List با title centered و preview پنج پیام | XtelGridView و GhostPreview موجود؛ الزام پنج پیام List و چیدمان جدید ناقص است | 🟡 |
-| ۱۸ | ۱۸ | تحلیل حالت ناشناختهٔ Plus از تصویر صفحات ۱۶–۱۷ و یافتن مسیر فعال‌سازی در سورس/رفتار | هنوز پیاده‌سازی نشده | ❌ |
+| ۱۸ | ۱۸ | شناسایی و فعال‌سازی حالت Rich Text/Article از تصویر PDF | مسیر native: Attachment (+) → Rich Text (Article)، فقط در صورت richEditorAvailable؛ label اختصاصی Xtel اضافه شد | 🟡 |
 | ۱۹ | ۱۹ | بازطراحی منوی سه‌نقطهٔ Chat بر اساس فهرست تصویر صفحهٔ ۱۷ | منوی فعلی باید با Recent Actions/Add Members/Favorites/Folder/First message/Unmute/Boost/Clear History تطبیق شود | 🟡 |
 | ۲۰ | ۲۰ | ممیزی نهایی fork در برابر Telegram رسمی؛ حفظ تمام قابلیت‌ها و حذف duplicate/bugs | بعد از تکمیل موارد ۱–۱۹ اجرا شود | 🟡 |
 
