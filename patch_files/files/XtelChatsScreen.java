@@ -85,6 +85,17 @@ public class XtelChatsScreen {
     public static final int TOP_BAR_FOLDER_NAME_GAP_DP = 8;
     public static final int TOP_BAR_FOLDER_NAME_SP = 11;
 
+    /* ---------------------------------------------------------------- *
+     * list style (item 4)
+     * ---------------------------------------------------------------- */
+
+    /** item 4: the eye of the list row, 20dp, in the middle of the row at its end */
+    public static final int LIST_EYE_DP = 20;
+    /** item 4: the list eye previews the last five accessible messages */
+    public static final int LIST_PREVIEW_MESSAGES = 5;
+
+    private static final String KEY_LIST_STYLE = "xtel_list_style";
+
     /** the grid appears and fades in from 96% to 100% in 180ms, once, the first time it is shown */
     public static final int GRID_APPEAR_MS = 180;
     /** switching between the list and the grid cross-fades in 200ms */
@@ -141,6 +152,20 @@ public class XtelChatsScreen {
     /** item 4: the top bar glyph and the menu switch both change this one value */
     public static void setGhostOn(int account, boolean on) {
         XtelChatFolders.setGhostMode(account, on);
+    }
+
+    /**
+     * Item 4: the Xtel list style. The last-message line is gone, so the title sits in the middle of
+     * the row, and the row gets its own 20dp eye that previews the last five messages. It is on by
+     * default, one value for the whole app, and the list rows read it while they draw.
+     */
+    public static boolean listStyleOn(int account) {
+        return MessagesController.getMainSettings(account).getBoolean(KEY_LIST_STYLE, true);
+    }
+
+    /** item 4: one switch for every list row, so two folders can never disagree */
+    public static void setListStyleOn(int account, boolean on) {
+        MessagesController.getMainSettings(account).edit().putBoolean(KEY_LIST_STYLE, on).apply();
     }
 
     /** true when a proxy is picked and switched on (Telegram's own flag, not a second one) */

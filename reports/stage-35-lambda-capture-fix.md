@@ -48,3 +48,12 @@ XtelChatsScreen.java:340: error: local variables referenced from a lambda expres
 ## وضعیت موارد ۴ و ۱۷
 
 `partial` — پیاده‌سازی در بیلد است، ولی تا سبزی ران و نصب/تأیید مالک هیچ‌چیز ✅ نمی‌شود. مورد ۱۹ همچنان در صف و شروع‌نشده است.
+
+## نتیجهٔ ران (پس از این گزارش)
+
+- ران `47398321162` روی `c7e62c5` **success** — هر سه job (`Release arm64-v8a`، `Release armeabi-v7a`، `Publish to Releases`).
+- ریلیز **`xtel-53`** منتشر شد (۲۰۲۶-۱۲-۰۴T19:33:19Z) با چهار asset:
+  `Xtel-arm64-v8a.apk` (۴۵٬۵۰۰٬۵۱۹ بایت)، `Xtel-armeabi-v7a.apk` (۴۵٬۰۳۳٬۵۸۳ بایت)،
+  `Xtel-patch.zip` (۲۹۲٬۴۶۴ بایت)، `xtel-release.yml` (۲۰٬۱۶۳ بایت).
+- پس خطای effectively-final هیچ خطای دیگری در کامپایل نبود؛ همین ران پایهٔ سبز اولویت صفر است.
+- تأیید بصری مالک روی همین APKها: `not run` (بدون نصب روی گوشی).

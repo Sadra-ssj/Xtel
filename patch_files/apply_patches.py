@@ -1267,6 +1267,111 @@ replace_exact(DIALOG_CELL,
               "    public boolean isUnread() {\n")
 print("ok  B9: the chat row remembers where its unread counter is")
 
+# item 4 (priority zero, part 2): the Xtel list style - the last-message line is gone, the title
+# sits in the middle of the row and the row gets its own 20dp eye that previews the last five
+# messages. The eye is drawn on the row and its tap area is kept, so it can never open the chat.
+replace_exact(DIALOG_CELL,
+              "import org.telegram.messenger.MessagesController;\n",
+              "import org.telegram.messenger.MessagesController;\n"
+              "import org.telegram.messenger.XtelChatsScreen;\n"
+              "import org.telegram.ui.Components.XtelPreviewGlyph;\n")
+replace_exact(DIALOG_CELL,
+              "    private boolean drawCount;\n"
+              "    /** Xtel item 5: where the unread counter was drawn, so a tap on it opens the Ghost Mode preview */\n"
+              "    public final RectF xtelUnreadBadgeRect = new RectF();\n",
+              "    private boolean drawCount;\n"
+              "    /** Xtel item 5: where the unread counter was drawn, so a tap on it opens the Ghost Mode preview */\n"
+              "    public final RectF xtelUnreadBadgeRect = new RectF();\n"
+              "    /** Xtel item 4: where the row's own preview eye was drawn; a tap there never opens the chat */\n"
+              "    public final RectF xtelPreviewRect = new RectF();\n"
+              "    private final XtelPreviewGlyph xtelPreviewGlyph = new XtelPreviewGlyph();\n")
+replace_exact(DIALOG_CELL,
+              "    public boolean xtelHitUnreadBadge(float x, float y) {\n"
+              "        return (drawCount || drawMention) && !xtelUnreadBadgeRect.isEmpty() && xtelUnreadBadgeRect.contains(x, y);\n"
+              "    }\n",
+              "    public boolean xtelHitUnreadBadge(float x, float y) {\n"
+              "        return (drawCount || drawMention) && !xtelUnreadBadgeRect.isEmpty() && xtelUnreadBadgeRect.contains(x, y);\n"
+              "    }\n\n"
+              "    /** Xtel item 4: true when the touch of the row landed on the row's own preview eye */\n"
+              "    public boolean xtelHitPreview(float x, float y) {\n"
+              "        return !xtelPreviewRect.isEmpty() && xtelPreviewRect.contains(x, y);\n"
+              "    }\n")
+replace_exact(DIALOG_CELL,
+              "        try {\n"
+              "            int ellipsizeWidth = nameWidth - dp(12);\n",
+              "        if (XtelChatsScreen.listStyleOn(currentAccount)) {\n"
+              "            // item 4: the last-message line is gone, so the title ends before the row's own\n"
+              "            // 20dp eye (8dp gap); without this the eye would touch the title\n"
+              "            nameWidth -= dp(XtelChatsScreen.LIST_EYE_DP + 8);\n"
+              "        }\n"
+              "        try {\n"
+              "            int ellipsizeWidth = nameWidth - dp(12);\n")
+replace_exact(DIALOG_CELL,
+              "            int nameTop = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 10 : 14);\n"
+              "            if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {\n"
+              "                nameTop -= dp(isForumCell() ? 8 : 9);\n"
+              "            }\n",
+              "            int nameTop = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 10 : 14);\n"
+              "            if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {\n"
+              "                nameTop -= dp(isForumCell() ? 8 : 9);\n"
+              "            }\n"
+              "            if (XtelChatsScreen.listStyleOn(currentAccount) && nameLayout != null) {\n"
+              "                // item 4: with no last-message line the title sits in the middle of the row\n"
+              "                nameTop = Math.max(dp(4), (getMeasuredHeight() - nameLayout.getHeight()) / 2);\n"
+              "            }\n")
+replace_exact(DIALOG_CELL,
+              "            if (!LocaleController.isRTL) {\n"
+              "                timeLeft = getMeasuredWidth() - dp(15) - timeWidth;\n"
+              "            } else {\n"
+              "                timeLeft = dp(15);\n"
+              "            }\n",
+              "            if (!LocaleController.isRTL) {\n"
+              "                timeLeft = getMeasuredWidth() - dp(15) - timeWidth;\n"
+              "            } else {\n"
+              "                timeLeft = dp(15);\n"
+              "            }\n"
+              "            if (XtelChatsScreen.listStyleOn(currentAccount)) {\n"
+              "                // item 4: the last 28dp of the row belong to its own 20dp preview eye, so the\n"
+              "                // timestamp (with the ticks and the clock) moves in instead of under it\n"
+              "                timeLeft += LocaleController.isRTL ? dp(XtelChatsScreen.LIST_EYE_DP + 8) : -dp(XtelChatsScreen.LIST_EYE_DP + 8);\n"
+              "            }\n")
+replace_exact(DIALOG_CELL,
+              "                    countLeft = getMeasuredWidth() - dp(BADGE_MARGIN) - (countWidth + dp(BADGE_TEXT_PADDING * 2));\n",
+              "                    countLeft = getMeasuredWidth() - dp(BADGE_MARGIN) - (countWidth + dp(BADGE_TEXT_PADDING * 2))\n"
+              "                            - (XtelChatsScreen.listStyleOn(currentAccount) ? dp(XtelChatsScreen.LIST_EYE_DP + 8) : 0);\n")
+replace_exact(DIALOG_CELL,
+              "                    countLeft = dp(BADGE_MARGIN);\n",
+              "                    countLeft = dp(BADGE_MARGIN)\n"
+              "                            + (XtelChatsScreen.listStyleOn(currentAccount) ? dp(XtelChatsScreen.LIST_EYE_DP + 8) : 0);\n")
+replace_exact(DIALOG_CELL,
+              "            if (timeLayout != null && currentDialogFolderId == 0) {\n",
+              "            // item 4: the row's own preview eye - 20dp, in the middle of the row at the end the\n"
+              "            // title stops at; tapping it only opens XtelGhostPreview, never the chat\n"
+              "            xtelPreviewRect.setEmpty();\n"
+              "            if (XtelChatsScreen.listStyleOn(currentAccount)) {\n"
+              "                final int xtelEyeSize = dp(XtelChatsScreen.LIST_EYE_DP);\n"
+              "                final int xtelEyeLeft = LocaleController.isRTL\n"
+              "                        ? dp(14)\n"
+              "                        : getMeasuredWidth() - dp(14) - xtelEyeSize;\n"
+              "                final int xtelEyeTop = (getMeasuredHeight() - xtelEyeSize) / 2;\n"
+              "                xtelPreviewRect.set(xtelEyeLeft, xtelEyeTop, xtelEyeLeft + xtelEyeSize, xtelEyeTop + xtelEyeSize);\n"
+              "                xtelPreviewGlyph.setAlpha(isPressed() ? 255 : 180);\n"
+              "                xtelPreviewGlyph.setBounds(xtelEyeLeft, xtelEyeTop, xtelEyeLeft + xtelEyeSize, xtelEyeTop + xtelEyeSize);\n"
+              "                xtelPreviewGlyph.draw(canvas);\n"
+              "            }\n\n"
+              "            if (timeLayout != null && currentDialogFolderId == 0) {\n")
+replace_exact(DIALOG_CELL,
+              "            if (messageNameLayout != null && !isForumCell()) {\n",
+              "            if (messageNameLayout != null && !isForumCell() && !XtelChatsScreen.listStyleOn(currentAccount)) {\n")
+replace_exact(DIALOG_CELL,
+              "            if (messageLayout != null) {\n"
+              "                if (currentDialogFolderId != 0) {\n"
+              "                    if (chat != null) {\n",
+              "            if (messageLayout != null && !XtelChatsScreen.listStyleOn(currentAccount)) {\n"
+              "                if (currentDialogFolderId != 0) {\n"
+              "                    if (chat != null) {\n")
+print("ok  item 4: the Xtel list style (no last-message line, title in the middle, its own 20dp eye)")
+
 replace_exact(DIALOGS,
               "        private int selectedType;\n",
               "        private int selectedType;\n"
@@ -1276,8 +1381,15 @@ replace_exact(DIALOGS,
               "            viewPage.listView.setOnItemClickListener((view, position, x, y) -> {\n"
               "                if (view instanceof GraySectionCell)\n",
               "            viewPage.listView.setOnItemClickListener((view, position, x, y) -> {\n"
+              "                if (view instanceof DialogCell && ((DialogCell) view).xtelHitPreview(x, y)) {\n"
+              "                    // item 4: the row's own eye previews five messages and never opens the chat\n"
+              "                    XtelGhostPreview.show(DialogsActivity.this, ((DialogCell) view).getDialogId(),\n"
+              "                            XtelChatsScreen.LIST_PREVIEW_MESSAGES);\n"
+              "                    return;\n"
+              "                }\n"
               "                if (view instanceof DialogCell && XtelChatsScreen.ghostOn(currentAccount) && ((DialogCell) view).xtelHitUnreadBadge(x, y)) {\n"
-              "                    XtelGhostPreview.show(DialogsActivity.this, ((DialogCell) view).getDialogId(), 5);\n"
+              "                    XtelGhostPreview.show(DialogsActivity.this, ((DialogCell) view).getDialogId(),\n"
+              "                            XtelChatsScreen.LIST_PREVIEW_MESSAGES);\n"
               "                    return;\n"
               "                }\n"
               "                if (view instanceof GraySectionCell)\n")

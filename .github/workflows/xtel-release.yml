@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: priority zero - fix the XtelChatsScreen effectively-final capture after run 47369583472
+# build marker: priority zero - the Xtel list style: no last-message line, a centred title and its own 20dp eye after xtel-53
 
 on:
   workflow_dispatch:

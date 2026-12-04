@@ -57,7 +57,21 @@
 | [stage-31](stage-31-main-chats-topbar-strip-order.md) | 2026-12-03 | کامیت جاری | صفحهٔ اصلی چت‌ها، بخش ۱: نوار بالا (گلیف روح + دو ردیف سوییچ Proxy و Ghost Mode)، نوار فولدرها (۴۴dp، گلیف ۲۰dp، پدینگ ۱۰dp، فاصله ۶dp، نام ۱۳sp، خط ۳dp زیر فولدر انتخاب‌شده، فولدر فقط-آیکون ۴۴dp، نام فولدر باز کنار نام برنامه)، ترتیب «پربازدید و آخرین بازدید» با شمارش per-account که فقط با باز کردن چت بالا می‌رود و با حذف چت پاک می‌شود، و حذف sort قبلی از `XtelChatFolders` | ۳، ۱۰، ۱۳ |
 | [stage-32](stage-32-ci-ndk-install-fix.md) | 2026-12-04 | کامیت جاری | رفع شکست بیلد `47227691142`: تلگرام ۱۳.۴.۳ ماژول `media:lib-effect-ndk` را با NDK **۲۸.۲.۱۳۶۷۶۳۵۸** بیلد می‌کند ولی ورک‌فلو فقط ۲۷ را نصب (و بقیه را پاک) می‌کرد؛ AGP در حین configure دانلود ناقص کرد (`Error reading Zip content from a SeekableByteChannel`) → NDK دوم در env، نگه‌داشتن هر دو نسخه، و گام نصب با ۳ تلاش + پاک‌کردن پکیج نیمه‌کاره | — (بلوکه‌کنندهٔ بیلد؛ ردیف ۱ صف دست‌نخورده) |
 | [stage-29](stage-29-item-19-recent-actions-add-members.md) | 2026-12-03 | کامیت جاری | مورد ۱۹ (بخش ۱): «Recent Actions» (فقط سازنده/ادمین کانال یا گیگاگروپ) و «Add Members» (`canAddUsers`) در منوی سه‌نقطهٔ هدر چت با بند ۳۳، از همان مسیرهای `ChannelAdminLogActivity` و `GroupCreateActivity`+`addUsersToChat`؛ سه اکشن دیگر مانده | ۱۹ |
-| [stage-35](stage-35-lambda-capture-fix.md) | 2026-12-04 | کامیت جاری | رفع شکست ران `47369583472` روی `10994a9` (هر دو ABI): `XtelChatsScreen.java:337/340` — لامبدا در `order()` متغیر حلقه `mostRecentUnpinnedId` را می‌خواند که effectively final نیست → کپی `final` پیش از `Collections.sort`؛ منطق مرتب‌سازی عوض نشد | ۴، ۱۷ (partial) |
+| [stage-35](stage-35-lambda-capture-fix.md) | 2026-12-04 | `c7e62c5` | رفع شکست ران `47369583472` روی `10994a9` (هر دو ABI): `XtelChatsScreen.java:337/340` — لامبدا در `order()` متغیر حلقه `mostRecentUnpinnedId` را می‌خواند که effectively final نیست → کپی `final` پیش از `Collections.sort`؛ **ران `47398321162` success و ریلیز `xtel-53`** | ۴، ۱۷ (partial) |
+| [stage-36](stage-36-xtel-list-style.md) | 2026-12-04 | کامیت جاری | اولویت صفر بخش ۲: سبک لیست Xtel در `DialogCell` — بدون پیام آخر، عنوان وسط ردیف، ساعت/تیک/بج تلگرام حفظ با ۲۸dp جابهجایی به داخل، چشم ۲۰dp جدا با پیش‌نمایش ۵ پیام (`xtelHitPreview` + `LIST_PREVIEW_MESSAGES`) | ۴، ۱۷ (partial — منتظر ران) |
+
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-04, stage-36)
+
+- **بیلد سبز شد:** ران `47398321162` روی `c7e62c5` هر سه job را **success** برد و ریلیز
+  **`xtel-53`** با چهار asset منتشر شد (`Xtel-arm64-v8a.apk`، `Xtel-armeabi-v7a.apk`،
+  `Xtel-patch.zip`، `xtel-release.yml`). خطای effectively-final رفع شد و خطای دیگری نبود.
+- **stage-36 — سبک لیست Xtel (اولویت صفر، بخش ۲):** ردیف‌های لیست حالا بدون پیام آخرند
+  (`messageLayout`/`messageNameLayout` در سبک لیست کشیده نمی‌شوند)، عنوان وسط ارتفاع ردیف است،
+  ساعت و تیک و بج نخواندهٔ تلگرام دست‌نخورده‌اند (فقط ۲۸dp به داخل رفته‌اند تا نوار ۲۰dp
+  انتهای ردیف مال چشم باشد) و یک چشم ۲۰dp جدا با پیش‌نمایش ۵ پیام دارد که با `xtelHitPreview`
+  تشخیص داده می‌شود و چت را باز نمی‌کند. پیش‌نمایش فقط از کش می‌خواند (بدون Seen/unread).
+  بررسی: `ALL PATCHES APPLIED` روی کلون `ac44f6f`، `javalang` ok؛ **ران تازه در جریان است؛
+  تأیید بصری مالک: `not run`**.
 
 ## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-04, stage-35)
 
