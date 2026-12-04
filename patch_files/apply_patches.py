@@ -1277,7 +1277,7 @@ replace_exact(DIALOGS,
               "                if (view instanceof GraySectionCell)\n",
               "            viewPage.listView.setOnItemClickListener((view, position, x, y) -> {\n"
               "                if (view instanceof DialogCell && XtelChatsScreen.ghostOn(currentAccount) && ((DialogCell) view).xtelHitUnreadBadge(x, y)) {\n"
-              "                    XtelGhostPreview.show(DialogsActivity.this, ((DialogCell) view).getDialogId());\n"
+              "                    XtelGhostPreview.show(DialogsActivity.this, ((DialogCell) view).getDialogId(), 5);\n"
               "                    return;\n"
               "                }\n"
               "                if (view instanceof GraySectionCell)\n")
