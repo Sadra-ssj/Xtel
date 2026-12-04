@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 33 - restore the XtelChatFolders API and the XtelChatsScreen import (run 47237371210 fix)
+# build marker: Stage 1 retry after apply_patches.py syntax correction (run 47301050709)
 
 on:
   workflow_dispatch:

@@ -629,7 +629,9 @@ replace_exact(STRINGS,
               '    <string name="XtelSettingsInfo">Xtel-specific options</string>\n'
               '    <string name="XtelFullWidthMessages">Full-width messages</string>\n'
               '    <string name="XtelFullWidthMessagesInfo">Every message - text, photo, video, file or link - takes the whole chat width. Turn it off to go back to Telegram bubble widths.</string>\n'
-              '    <string name="XtelGhostMode">Ghost Mode</string>\n'\n              '    <string name="XtelAddToFavorites">Add to Favorites</string>\n'\n              '    <string name="XtelRemoveFromFavorites">Remove from Favorites</string>\n')
+              '    <string name="XtelGhostMode">Ghost Mode</string>\n'
+              '    <string name="XtelAddToFavorites">Add to Favorites</string>\n'
+              '    <string name="XtelRemoveFromFavorites">Remove from Favorites</string>\n')
 
 # 26. R1 / defect D1: after the permanent search box was removed, five more places still reserved the
 # full SEARCH_FIELD_HEIGHT and kept an empty strip under the top bar (filter tabs pushed down, list content
