@@ -7,6 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 
 /**
  * Xtel item 4 / item 22: the ready-made chat folders.
@@ -41,7 +42,7 @@ public class XtelChatFolders {
     private static final String KEY_PRESET = "xtel_folder_preset";
 
     /** account -> "filterId|name" -> preset, so a chat list sort does not parse the settings for every row */
-    private static final SparseArray<HashMap<String, Integer>> presetCache = new SparseArray<>();
+    private static final SparseArray<HashMap<Integer, Integer>> presetCache = new SparseArray<>();
 
     public static String title(int preset) {
         switch (preset) {
@@ -63,7 +64,7 @@ public class XtelChatFolders {
             case PRESET_SUPERGROUPS: return "Groups with more than 200 members";
             case PRESET_CHANNELS: return "Broadcast channels";
             case PRESET_BOTS: return "Chats with bots";
-            case PRESET_FAVOURITES: return "Chats you pinned in All chats";
+            case PRESET_FAVOURITES: return "Chats you marked as favourites";
             case PRESET_OWNER: return "Groups and channels you own";
             default: return "";
         }
@@ -165,7 +166,7 @@ public class XtelChatFolders {
         if (filter == null) {
             return PRESET_NONE;
         }
-        HashMap<String, Integer> map = presetCache.get(account);
+        HashMap<Integer, Integer> map = presetCache.get(account);
         if (map == null) {
             map = new HashMap<>();
             String stored = MessagesController.getMainSettings(account).getString(KEY_PRESET, "");
@@ -175,13 +176,15 @@ public class XtelChatFolders {
                     continue;
                 }
                 try {
-                    map.put(parts[0] + "|" + parts[2], Integer.parseInt(parts[1]));
+                    // The server filter id is the stable per-account identity. The saved name is
+                    // retained only for backwards compatibility with the previous format.
+                    map.put(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
                 } catch (NumberFormatException ignore) {
                 }
             }
             presetCache.put(account, map);
         }
-        Integer preset = map.get(filter.id + "|" + filter.name);
+        Integer preset = map.get(filter.id);
         return preset == null ? PRESET_NONE : preset;
     }
 
@@ -193,7 +196,7 @@ public class XtelChatFolders {
         }
         final MessagesController messagesController = accountInstance.getMessagesController();
         if (preset == PRESET_FAVOURITES) {
-            return d != null && d.pinned;
+            return isFavorite(accountInstance.getCurrentAccount(), dialogId);
         }
         if (preset == PRESET_USERS) {
             if (dialogId > 0) {
@@ -240,6 +243,94 @@ public class XtelChatFolders {
      * layout is kept per folder ("id:mode:version" lines) so a restart or a
      * server refresh never loses it while the list stays the default.
      * ------------------------------------------------------------------ */
+
+    /*
+     * Favourites are local per-account dialog identities, deliberately independent of Telegram pins.
+     * On first use, migrate the previous Xtel behaviour (pinned chats) once so existing memberships
+     * survive the change. The saved dialog ids remain valid if the folder is renamed or reordered.
+     */
+    private static final String KEY_FAVORITES = "xtel_favorites_dialogs";
+    private static final String KEY_FAVORITES_MIGRATED = "xtel_favorites_migrated_v1";
+    private static final SparseArray<HashSet<Long>> favoriteCache = new SparseArray<>();
+
+    private static HashSet<Long> favoritesOf(int account) {
+        HashSet<Long> favorites = favoriteCache.get(account);
+        if (favorites == null) {
+            favorites = new HashSet<>();
+            String stored = MessagesController.getMainSettings(account).getString(KEY_FAVORITES, "");
+            for (String value : stored.split(",")) {
+                try {
+                    if (!value.isEmpty()) {
+                        favorites.add(Long.parseLong(value));
+                    }
+                } catch (NumberFormatException ignore) {
+                }
+            }
+            favoriteCache.put(account, favorites);
+        }
+        return favorites;
+    }
+
+    private static void saveFavorites(int account, HashSet<Long> favorites) {
+        StringBuilder value = new StringBuilder();
+        for (Long dialogId : favorites) {
+            if (value.length() > 0) {
+                value.append(',');
+            }
+            value.append(dialogId);
+        }
+        MessagesController.getMainSettings(account).edit().putString(KEY_FAVORITES, value.toString()).apply();
+        favoriteCache.put(account, favorites);
+    }
+
+    private static void migrateLegacyFavorites(int account) {
+        if (MessagesController.getMainSettings(account).getBoolean(KEY_FAVORITES_MIGRATED, false)) {
+            return;
+        }
+        ArrayList<TLRPC.Dialog> dialogs = MessagesController.getInstance(account).getAllDialogs();
+        // An empty list can mean the account has not loaded its dialogs yet. Retry on the next
+        // membership check instead of recording an incomplete migration.
+        if (dialogs == null || dialogs.isEmpty()) {
+            return;
+        }
+        HashSet<Long> favorites = favoritesOf(account);
+        for (int i = 0; i < dialogs.size(); i++) {
+            TLRPC.Dialog dialog = dialogs.get(i);
+            if (dialog != null && dialog.pinned && dialog.id != 0) {
+                favorites.add(dialog.id);
+            }
+        }
+        saveFavorites(account, favorites);
+        MessagesController.getMainSettings(account).edit().putBoolean(KEY_FAVORITES_MIGRATED, true).apply();
+    }
+
+    public static boolean isFavorite(int account, long dialogId) {
+        if (dialogId == 0) {
+            return false;
+        }
+        migrateLegacyFavorites(account);
+        return favoritesOf(account).contains(dialogId);
+    }
+
+    public static void setFavorite(int account, long dialogId, boolean favorite) {
+        if (dialogId == 0) {
+            return;
+        }
+        migrateLegacyFavorites(account);
+        HashSet<Long> favorites = new HashSet<>(favoritesOf(account));
+        if (favorite) {
+            favorites.add(dialogId);
+        } else {
+            favorites.remove(dialogId);
+        }
+        saveFavorites(account, favorites);
+    }
+
+    public static boolean toggleFavorite(int account, long dialogId) {
+        boolean next = !isFavorite(account, dialogId);
+        setFavorite(account, dialogId, next);
+        return next;
+    }
 
     private static final String KEY_ICON_TABS = "xtel_folder_icon_tabs";
     private static final String KEY_LAYOUT = "xtel_folder_layout";
