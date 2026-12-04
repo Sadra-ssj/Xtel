@@ -1233,6 +1233,16 @@ shutil.copy(os.path.join(FILES, "XtelPreviewGlyph.java"),
             path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelPreviewGlyph.java"))
 print("ok  B9: XtelGridView.java + XtelGhostPreview.java + XtelPreviewGlyph.java added")
 
+# B9b. The com.xtel foundation (merged v2 directive): one settings owner, Xtel event ids above
+# Telegram's own range, the design dimensions of section 6 and the single read-side-effect guard.
+# These are Xtel's own files, so they are copied into their own package instead of patched in.
+for _rel in (("core", "XtelSettings.java"), ("core", "XtelEvents.java"),
+             ("design", "XtelDimens.java"), ("ghost", "XtelReadGuard.java")):
+    _dst = path("TMessagesProj", "src", "main", "java", "com", "xtel", _rel[0], _rel[1])
+    os.makedirs(os.path.dirname(_dst), exist_ok=True)
+    shutil.copy(os.path.join(FILES, "com", "xtel", _rel[0], _rel[1]), _dst)
+    print("ok  com.xtel.%s.%s added" % (_rel[0], _rel[1][:-5]))
+
 replace_exact(STRINGS,
               '    <string name="XtelMute2Days">Mute for 2 days</string>\n',
               '    <string name="XtelMute2Days">Mute for 2 days</string>\n'

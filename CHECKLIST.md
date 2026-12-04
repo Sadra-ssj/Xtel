@@ -5,7 +5,8 @@
 پچ‌ها نگه داشته شده است.
 
 - شاخه: `main` · آخرین ریلیز سبز: **`xtel-54`** (ران `47411901500` روی `e823b1f` — هر سه job success، چهار asset) · گزارش‌ها: [stage-35](reports/stage-35-lambda-capture-fix.md) · [stage-36](reports/stage-36-xtel-list-style.md) · یادداشت v2: [v2](reports/v2-blocker-and-brand.md)
-- گزارش این بازنویسی: [reports/stage-27](reports/stage-27-pdf20-audit-and-replan.md)
+- **سند واحد فرمان (ادغام PDF ۲۰ موردی + دستورالعمل v2): [docs/XTEL_MASTER_SPEC.md](docs/XTEL_MASTER_SPEC.md)** — از این پس صف و اولویت فقط از آن خوانده می‌شود.
+- گزارش این بازنویسی: [reports/stage-27](reports/stage-27-pdf20-audit-and-replan.md) · ادغام v2: [stage-37](reports/stage-37-v2-merge-and-foundation.md)
 - گزارش مراحل: [reports/PROGRESS.md](reports/PROGRESS.md) · صف: [reports/BACKLOG.md](reports/BACKLOG.md)
 - متن خوانای ۲۰ مورد (مرجع متن): [docs/Xtel_new_patch_20_items.txt](docs/Xtel_new_patch_20_items.txt)
 - متن دائمی ۱۸ موردی قدیمی (تاریخی): [docs/Xtel_Requirements.txt](docs/Xtel_Requirements.txt)

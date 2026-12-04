@@ -1,0 +1,156 @@
+name: Xtel v2 release build
+# build marker: m0 - first pinned dual-ABI build of the clean-slate tree
+
+# This workflow is a TEMPLATE: it is written to run inside Sadra-ssj/Xtel-v2 once that repository
+# exists. It has never executed, because this chat cannot create repositories or secrets.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/xtel-v2-release.yml'
+
+concurrency:
+  # One run per commit: a new commit must never cancel another commit's build.
+  group: xtel-v2-${{ github.sha }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  # Pin the upstream revision in docs/UPSTREAM.md and here; validation and release use the same tree.
+  TELEGRAM_UPSTREAM_SHA: ac44f6f261e74c46f0775e87860fd06669e61b09
+  NDK_VERSION: 27.2.12479018
+  NDK_EXTRA_VERSION: 28.2.13676358
+
+jobs:
+  build:
+    name: Release ${{ matrix.abi }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, armeabi-v7a]
+    steps:
+      - name: Check the signing secrets exist
+        env:
+          XTEL_KEYSTORE_B64: ${{ secrets.XTEL_KEYSTORE_B64 }}
+          XTEL_KEYSTORE_PASS: ${{ secrets.XTEL_KEYSTORE_PASS }}
+          XTEL_KEY_ALIAS: ${{ secrets.XTEL_KEY_ALIAS }}
+        run: |
+          test -n "$XTEL_KEYSTORE_B64" || { echo "Missing secret XTEL_KEYSTORE_B64"; exit 1; }
+          test -n "$XTEL_KEYSTORE_PASS" || { echo "Missing secret XTEL_KEYSTORE_PASS"; exit 1; }
+          test -n "$XTEL_KEY_ALIAS" || { echo "Missing secret XTEL_KEY_ALIAS"; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Confirm the pinned upstream tree
+        run: |
+          set -e
+          test -f docs/UPSTREAM.md || { echo "docs/UPSTREAM.md is missing"; exit 1; }
+          grep -q "$TELEGRAM_UPSTREAM_SHA" docs/UPSTREAM.md
+          echo "Pinned upstream: $TELEGRAM_UPSTREAM_SHA"
+
+      - name: Restore the Xtel signing key from secrets
+        env:
+          XTEL_KEYSTORE_B64: ${{ secrets.XTEL_KEYSTORE_B64 }}
+        run: |
+          set -e
+          printf '%s' "$XTEL_KEYSTORE_B64" | base64 -d > TMessagesProj/config/release.keystore
+          test -s TMessagesProj/config/release.keystore
+          rm -f "$RUNNER_TEMP/xtel.jks"
+
+      - name: Install both NDKs the tree builds with
+        run: |
+          set -e
+          for v in "$NDK_VERSION" "$NDK_EXTRA_VERSION"; do
+            yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;$v" >/dev/null || true
+          done
+          ls "$ANDROID_SDK_ROOT/ndk"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Limit this job to ${{ matrix.abi }}
+        run: |
+          set -e
+          F=TMessagesProj_App/build.gradle
+          test "$(grep -c 'abiFilters "armeabi-v7a", "arm64-v8a"' "$F")" -eq 2
+          sed -i 's/abiFilters "armeabi-v7a", "arm64-v8a"/abiFilters "${{ matrix.abi }}"/g' "$F"
+          grep -n abiFilters "$F"
+
+      - name: Build release APK
+        env:
+          XTEL_KEYSTORE_PASS: ${{ secrets.XTEL_KEYSTORE_PASS }}
+          XTEL_KEY_ALIAS: ${{ secrets.XTEL_KEY_ALIAS }}
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon --build-cache \
+            ":TMessagesProj_App:assembleAfatRelease" \
+            -PRELEASE_STORE_PASSWORD="$XTEL_KEYSTORE_PASS" \
+            -PRELEASE_KEY_ALIAS="$XTEL_KEY_ALIAS" \
+            -PRELEASE_KEY_PASSWORD="$XTEL_KEYSTORE_PASS" \
+            --stacktrace 2>&1 | tee "gradle-${{ matrix.abi }}.log"
+
+      - name: Upload the full gradle log when the build fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-log-${{ matrix.abi }}
+          path: gradle-${{ matrix.abi }}.log
+          retention-days: 14
+
+      - name: Verify the packaged APK
+        run: |
+          set -e
+          src=$(find TMessagesProj_App/build/outputs/apk -name '*afatRelease*.apk' -o -name '*release*.apk' | head -n1)
+          test -n "$src" || { echo "No APK produced"; exit 1; }
+          mkdir -p signed
+          cp "$src" "signed/Xtel-${{ matrix.abi }}.apk"
+          BT="$ANDROID_SDK_ROOT/build-tools/34.0.0"
+          "$BT/apksigner" verify "signed/Xtel-${{ matrix.abi }}.apk"
+          "$BT/aapt2" dump badging "signed/Xtel-${{ matrix.abi }}.apk" | grep -E "^package|application-label:" | tee badging.txt
+          grep -q "name='com.xtel.app'" badging.txt
+          unzip -Z1 "signed/Xtel-${{ matrix.abi }}.apk" | grep -q "^lib/${{ matrix.abi }}/"
+          if "$BT/aapt2" dump xmltree --file AndroidManifest.xml "signed/Xtel-${{ matrix.abi }}.apk" | grep -qi testOnly; then
+            echo "testOnly present - refusing to publish"; exit 1
+          fi
+          ls -lh signed
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ matrix.abi }}
+          path: signed/Xtel-${{ matrix.abi }}.apk
+          retention-days: 14
+
+  publish:
+    name: Publish release
+    needs: build
+    if: ${{ needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          pattern: apk-*
+          merge-multiple: true
+
+      - name: Create the release with both APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ls -lh out
+          tag="xtel-v2-m0-${{ github.run_number }}"
+          gh release create "$tag" out/Xtel-arm64-v8a.apk out/Xtel-armeabi-v7a.apk \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Xtel v2 $tag" \
+            --notes "Built from $GITHUB_SHA against upstream $TELEGRAM_UPSTREAM_SHA. Both ABIs signed with the existing Xtel key."

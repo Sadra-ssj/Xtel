@@ -248,3 +248,19 @@
 - اقدام بعدی محدود به رفع این دو خطای تشخیص‌داده‌شده، سپس ممیزی و اصلاح فقط PDF موارد ۴ و ۱۷ است.
 - PDF مورد ۱۹ و همهٔ حوزه‌های خارج از Priority Zero قفل و شروع‌نشده باقی می‌مانند.
 - موارد ۴/۱۷ هنوز `partial` هستند؛ build سبز و نصب/تأیید بصری مالک هنوز رخ نداده است. بنابراین `awaiting owner visual approval` هنوز قابل ثبت نیست.
+
+## ۲۰۲۶-۱۲-۰۴ — stage-37: ادغام دستورالعمل v2 در همین فورک
+
+- **تصمیم:** مخزن `Sadra-ssj/Xtel` می‌ماند؛ ساخت `Xtel-v2` از این محیط شدنی نیست و در
+  [v2-blocker-and-brand.md](v2-blocker-and-brand.md) مستند است. دیسیپلین v2 در همین مخزن اجرا شد.
+- **سند واحد فرمان:** [docs/XTEL_MASTER_SPEC.md](../docs/XTEL_MASTER_SPEC.md) — PDF ۲۰ موردی +
+  میلمایل‌های M0…M8، صف واحد، دروازه‌های کیفیت، مرزهای محیط.
+- **بنیان `com.xtel.*` در بیلد:** `XtelSettings`، `XtelEvents`، `XtelDimens`، `XtelReadGuard` با
+  بند `B9b` پچ به `TMessagesProj/src/main/java/com/xtel/` کپی می‌شوند.
+- **نگهبان خواندن وصل شد:** `XtelGhostPreview.showPreview` → `enterPreview()` و
+  `setOnDismissListener` → `exitPreview()` با شمارندهٔ تودرتو.
+- **بررسی‌ها:** `ALL PATCHES APPLIED` روی کلون تازهٔ `ac44f6f…` · `javalang` ok روی ۴ فایل
+  `com.xtel.*` و `XtelGhostPreview` · زیپ `60 entries` و `up to date`.
+- **اجرا نشده:** کامپایل اندروید (SDK/NDK نیست)، اجرا روی دستگاه، تأیید بصری مالک.
+- **عمداً دست‌نخورده:** مهاجرت Ghost به `XtelSettings` (مرحلهٔ بعد، با fallback کلید قدیمی)،
+  gate کردن مسیرهای read، و مورد ۱۹.

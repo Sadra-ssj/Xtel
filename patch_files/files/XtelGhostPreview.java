@@ -5,6 +5,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import com.xtel.ghost.XtelReadGuard;
+
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.FileLog;
@@ -230,6 +232,12 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
         builder.setNegativeButton(LocaleController.getString(R.string.Close), null);
         final AlertDialog alertDialog = builder.create();
         alertDialog.setCanceledOnTouchOutside(true);
+        // The preview is the only place that tells XtelReadGuard a preview is open: while it is, no
+        // read-side effect may leave the device for this account. The counter is nested, so a second
+        // preview opened over this one cannot cancel the first, and the exit is bound to the dismiss
+        // so a swipe-away, a back press or the Open chat button all release it exactly once.
+        XtelReadGuard.enterPreview();
+        alertDialog.setOnDismissListener(dialog -> XtelReadGuard.exitPreview());
         alertDialog.show();
     }
 
