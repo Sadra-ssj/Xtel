@@ -1,11 +1,7 @@
-run_id=47246722308
+run_id=47301050709
 run_attempt=1
-commit=eea2f2a14e6c3a7455484be57a9288fe7ca3843c
+commit=29077539877ee2b9c1f3d9e1c9ae77d513ac21dd
 abi=arm64-v8a
-job_status=success
+job_status=failure
 --- signed apk
-total 44792
--rw-r--r-- 1 runner runner 45500519 Dec  4 03:05 Xtel-arm64-v8a.apk
--rw-r--r-- 1 runner runner   361826 Dec  4 03:05 Xtel-arm64-v8a.apk.idsig
 --- produced apks
-45488721 src/TMessagesProj_App/build/outputs/apk/afat/release/app.apk
