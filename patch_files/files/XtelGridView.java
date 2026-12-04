@@ -7,6 +7,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -25,6 +26,7 @@ import org.telegram.ui.Components.AvatarDrawable;
 import org.telegram.ui.Components.BackupImageView;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.XtelPreviewGlyph;
 
 /**
  * Xtel item 5: the second layout of a chat folder - a square-profile grid.
@@ -49,12 +51,15 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
         TLRPC.Dialog xtelDialogAt(int row);
 
         void xtelOpenDialog(long dialogId);
+
+        void xtelPreviewDialog(long dialogId, int maxMessages);
     }
 
     private final int currentAccount;
     private final Source source;
     private final RecyclerListView listView;
     private final GridAdapter adapter;
+    private final GridLayoutManager gridLayoutManager;
     private final AvatarDrawable avatarDrawable = new AvatarDrawable();
 
     public XtelGridView(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider, Source source) {
@@ -65,12 +70,10 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
         avatarDrawable.setRoundRadius(AndroidUtilities.dp(14));
         ThemeBind.backgroundColor(this, Theme.key_windowBackgroundWhite);
 
-        // two columns on a narrow screen, up to four on a tablet; 112dp is the narrowest tile that still fits a name
-        final int columns = Math.max(2, Math.min(4, AndroidUtilities.displaySize.x / AndroidUtilities.dp(112)));
-
         adapter = new GridAdapter();
         listView = new RecyclerListView(context);
-        listView.setLayoutManager(new GridLayoutManager(context, columns));
+        gridLayoutManager = new GridLayoutManager(context, 4);
+        listView.setLayoutManager(gridLayoutManager);
         listView.setAdapter(adapter);
         listView.setVerticalScrollBarEnabled(false);
         listView.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -84,6 +87,20 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
     /** re-reads the folder's rows; cheap - the list already holds them in its own order */
     public void refresh() {
         adapter.refresh();
+    }
+
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        final int availableWidth = Math.max(0, MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight());
+        final int preferred = XtelChatFolders.gridColumns(currentAccount);
+        final int requested = preferred == 5 ? 5 : 4;
+        // Never squeeze five columns into a narrow/landscape window. Use the actual measured parent
+        // width, not displaySize, so split-screen, insets and tablets are handled correctly.
+        final int columns = availableWidth >= AndroidUtilities.dp(requested * 64) ? requested : 4;
+        if (gridLayoutManager.getSpanCount() != columns) {
+            gridLayoutManager.setSpanCount(columns);
+        }
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
     }
 
     @Override
@@ -168,6 +185,8 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
         private final BackupImageView avatar;
         private final TextView name;
         private final TextView badge;
+        private final ImageView previewButton;
+        private long boundDialogId;
         private final AvatarDrawable drawable = new AvatarDrawable();
 
         GridCell(Context context) {
@@ -188,10 +207,22 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
             badge.setVisibility(View.GONE);
             holder.addView(badge, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, AndroidUtilities.dp(19),
                     Gravity.TOP | Gravity.END, 0, AndroidUtilities.dp(2), AndroidUtilities.dp(2), 0));
+            previewButton = new ImageView(context);
+            previewButton.setImageDrawable(new XtelPreviewGlyph());
+            previewButton.setScaleType(ImageView.ScaleType.CENTER);
+            previewButton.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_actionBarDefaultSelector), 2));
+            previewButton.setContentDescription(LocaleController.getString(R.string.XtelPreviewMessages));
+            previewButton.setOnClickListener(v -> {
+                if (boundDialogId != 0) {
+                    source.xtelPreviewDialog(boundDialogId, 20);
+                }
+            });
+            holder.addView(previewButton, LayoutHelper.createFrame(AndroidUtilities.dp(48), AndroidUtilities.dp(48),
+                    Gravity.BOTTOM | Gravity.END));
             addView(holder, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
 
             name = new TextView(context);
-            name.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
+            name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
             name.setSingleLine(true);
             name.setEllipsize(TextUtils.TruncateAt.END);
             name.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -215,6 +246,7 @@ public class XtelGridView extends FrameLayout implements NotificationCenter.Noti
         }
 
         void bind(TLRPC.Dialog dialog) {
+            boundDialogId = dialog.id;
             final MessagesController messagesController = MessagesController.getInstance(currentAccount);
             CharSequence title = "";
             if (dialog.id > 0) {
