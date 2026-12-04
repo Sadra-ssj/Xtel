@@ -1551,7 +1551,7 @@ replace_exact(CHAT,
               "                } else if (id == xtel_toggle_favorite) {\n"
               "                    final boolean favorite = org.telegram.messenger.XtelChatFolders.toggleFavorite(currentAccount, dialog_id);\n"
               "                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogsNeedReload);\n"
-              "                    createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(favorite ? R.string.XtelAddToFavorites : R.string.XtelRemoveFromFavorites)).show();\n"
+              "                    org.telegram.ui.Components.BulletinFactory.of(ChatActivity.this).createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(favorite ? R.string.XtelAddToFavorites : R.string.XtelRemoveFromFavorites)).show();\n"
               "                } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {\n")
 replace_exact(CHAT,
               "    public void fillMessageMenu(\n",
