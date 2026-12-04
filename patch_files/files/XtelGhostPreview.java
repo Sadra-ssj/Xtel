@@ -45,19 +45,25 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
     private final int currentAccount;
     private final long dialogId;
     private final int classGuid = ConnectionsManager.generateClassGuid();
+    private final int maxMessages;
     private boolean loading;
 
-    private XtelGhostPreview(BaseFragment fragment, int currentAccount, long dialogId) {
+    private XtelGhostPreview(BaseFragment fragment, int currentAccount, long dialogId, int maxMessages) {
         this.fragment = fragment;
         this.currentAccount = currentAccount;
         this.dialogId = dialogId;
+        this.maxMessages = Math.max(1, Math.min(MAX_MESSAGES, maxMessages));
     }
 
     public static void show(BaseFragment fragment, long dialogId) {
+        show(fragment, dialogId, MAX_MESSAGES);
+    }
+
+    public static void show(BaseFragment fragment, long dialogId, int maxMessages) {
         if (fragment == null || dialogId == 0) {
             return;
         }
-        new XtelGhostPreview(fragment, UserConfig.selectedAccount, dialogId).load();
+        new XtelGhostPreview(fragment, UserConfig.selectedAccount, dialogId, maxMessages).load();
     }
 
     private void load() {
@@ -73,7 +79,7 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
         }, 4000);
 
         try {
-            MessagesController.getInstance(currentAccount).loadMessages(dialogId, 0, false, MAX_MESSAGES,
+            MessagesController.getInstance(currentAccount).loadMessages(dialogId, 0, false, maxMessages,
                     0, 0, true, 0, classGuid, 2, 0, 0, 0, 0, 0, false);
         } catch (Exception e) {
             FileLog.e(e);
