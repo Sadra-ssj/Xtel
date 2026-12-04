@@ -8,9 +8,10 @@ on:
     paths:
       - .github/workflows/xtel-release.yml
 
+# A run for a new commit must not cancel an unrelated build already in progress.
 concurrency:
-  group: xtel-release-build
-  cancel-in-progress: true
+  group: xtel-release-build-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -33,6 +34,8 @@ jobs:
       # back truncated ("Error reading Zip content from a SeekableByteChannel"), failing the
       # build in 20s before anything compiled. It is installed up front below, with retries.
       NDK_EXTRA_VERSION: 28.2.13676358
+      # Pin the exact Telegram upstream revision used by the last successful baseline build.
+      TELEGRAM_UPSTREAM_SHA: ac44f6f261e74c46f0775e87860fd06669e61b09
       # The commit of main that still carries the working Xtel keystore inside
       # base-test.yml. Git history is immutable, so this ref always resolves.
       KEY_SOURCE_REF: a971899d45cb4347f13e558286b5d1b5eea217a5
@@ -43,7 +46,10 @@ jobs:
         run: |
           test -n "$TG_API_ID" || (echo "Add TG_API_ID secret" && exit 1)
           test -n "$TG_API_HASH" || (echo "Add TG_API_HASH secret" && exit 1)
-          test -f Xtel-patch.zip || (echo "Xtel-patch.zip is missing from the repo root" && exit 1)
+          python3 -m py_compile patch_files/apply_patches.py
+          python3 patch_files/make_zip.py
+          python3 patch_files/make_zip.py --check
+          test -f Xtel-patch.zip
           mkdir patch && unzip -q Xtel-patch.zip -d patch
           ls -R patch | head -n 20
           test -f patch/apply_patches.py
@@ -92,10 +98,18 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Clone official Telegram Android source
+      - name: Fetch the pinned official Telegram Android revision
         run: |
-          git clone --depth 1 --recursive --shallow-submodules https://github.com/DrKLO/Telegram.git src
-          cd src && git log -1 --format='commit %h %cd'
+          set -e
+          git init src
+          git -C src remote add origin https://github.com/DrKLO/Telegram.git
+          git -C src fetch --depth 1 origin "$TELEGRAM_UPSTREAM_SHA"
+          git -C src checkout --detach FETCH_HEAD
+          git -C src submodule update --init --recursive --depth 1
+          ACTUAL="$(git -C src rev-parse HEAD)"
+          test "$ACTUAL" = "$TELEGRAM_UPSTREAM_SHA"
+          echo "Pinned Telegram upstream: $ACTUAL"
+          git -C src submodule status
 
       - name: Drop the gradle option Android Gradle plugin 9 removed
         run: |
@@ -114,6 +128,19 @@ jobs:
 
       - name: Apply Xtel patches (fails at once if anything does not match)
         run: python3 patch/apply_patches.py src patch/files
+
+      - name: Preflight the applied Xtel patch
+        working-directory: src
+        run: |
+          set -euo pipefail
+          test -f TMessagesProj/src/main/java/org/telegram/ui/XtelGridView.java
+          test -f TMessagesProj/src/main/java/org/telegram/ui/XtelGhostPreview.java
+          test -f TMessagesProj/src/main/java/org/telegram/ui/Components/XtelPreviewGlyph.java
+          grep -q 'xtelPreviewDialog(long dialogId, int maxMessages)' TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+          grep -q 'XtelPreviewGlyph' TMessagesProj/src/main/java/org/telegram/ui/XtelGridView.java
+          grep -q 'TELEGRAM_UPSTREAM_SHA' "$GITHUB_WORKSPACE/.github/workflows/xtel-release.yml"
+          git diff --check
+          echo "Xtel source preflight passed against $(git rev-parse HEAD)"
 
       - name: Make sure the app is com.xtel.app (checks everything before the long build)
         working-directory: src
@@ -217,6 +244,7 @@ jobs:
             echo 'No APK was produced under build/outputs'; echo '--- outputs tree'; find src/TMessagesProj_App/build/outputs -maxdepth 6 2>/dev/null || true
             exit 1
           }
+          test "$(wc -l < apks.txt)" -eq 1 || { echo "Expected exactly one afat release APK"; cat apks.txt; exit 1; }
           cp "$(head -n1 apks.txt)" "out/Xtel-${{ matrix.abi }}-unsigned.apk"
           echo "picked $(head -n1 apks.txt)"
           ls -lh out
@@ -231,6 +259,10 @@ jobs:
           "$BT/apksigner" verify "signed/Xtel-${{ matrix.abi }}.apk"
           "$BT/aapt2" dump badging "signed/Xtel-${{ matrix.abi }}.apk" | grep -E "^package|application-label:" | tee badging.txt
           grep -q "name='com.xtel.app'" badging.txt
+          unzip -Z1 "signed/Xtel-${{ matrix.abi }}.apk" | grep -q "^lib/${{ matrix.abi }}/"
+          if unzip -Z1 "signed/Xtel-${{ matrix.abi }}.apk" | grep -E '^lib/(arm64-v8a|armeabi-v7a)/' | cut -d/ -f2 | sort -u | grep -vFx "${{ matrix.abi }}"; then
+            echo "APK contains a native ABI outside the requested matrix ABI"; exit 1
+          fi
           if "$BT/aapt2" dump xmltree --file AndroidManifest.xml "signed/Xtel-${{ matrix.abi }}.apk" | grep -qi testOnly; then echo "testOnly present - refusing"; exit 1; fi
           ls -lh signed
 
@@ -317,14 +349,13 @@ jobs:
   publish:
     name: Publish to Releases
     needs: build
-    if: ${{ !cancelled() }}
+    if: ${{ needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/download-artifact@v4
-        continue-on-error: true
         with:
           pattern: Xtel-release-apk-*
           merge-multiple: true
@@ -334,8 +365,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ls -lh apks || true
-          test "$(ls apks/*.apk 2>/dev/null | wc -l)" -ge 1 || (echo "No APKs were produced - check the build job logs above"; exit 1)
+          set -euo pipefail
+          ls -lh apks
+          test -f apks/Xtel-arm64-v8a.apk || (echo "arm64-v8a APK is missing"; exit 1)
+          test -f apks/Xtel-armeabi-v7a.apk || (echo "armeabi-v7a APK is missing"; exit 1)
+          test "$(find apks -maxdepth 1 -type f -name '*.apk' | wc -l)" -eq 2 || (echo "Expected exactly two ABI APKs"; exit 1)
+          for apk in apks/*.apk; do
+            "$ANDROID_SDK_ROOT/build-tools/36.0.0/apksigner" verify "$apk"
+          done
           TAG="xtel-${{ github.run_number }}"
           cat > notes.md <<'EOF'
           Distributor: Sadra-ssj. Fork of the official Telegram for Android (GPL). Release build (optimized, R8), signed with the fixed Xtel key.
