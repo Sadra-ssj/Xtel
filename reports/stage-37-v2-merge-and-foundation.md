@@ -51,3 +51,16 @@
   بی‌خطرترین نقطهٔ آزادسازی was dismiss که در همهٔ مسیرهای بستن اجرا می‌شود.
 - کلاس‌های `com.xtel.*` بدون وابستگی به upstream جز `ApplicationLoader` و `NotificationCenter`
   (هر دو در `ac44f6f…` تأیید شد: خط ۵۷ و خطوط ۴۵۲/۶۰۴) نوشته شده‌اند.
+
+## نتیجهٔ بیلد
+
+- ران `47433120502` روی کامیت `254e909` (پوش‌شده روی `7f64d43`): **success** — هر سه job
+  (`Release arm64-v8a`، `Release armeabi-v7a`، `Publish to Releases`).
+- ریلیز **`xtel-55`** (2026-12-04T23:15:35Z) با چهار asset:
+  `Xtel-arm64-v8a.apk` (45,500,519 B)، `Xtel-armeabi-v7a.apk` (45,037,679 B)،
+  `Xtel-patch.zip` (298,840 B)، `xtel-release.yml` (20,181 B).
+- معنی این نتیجه: `com.xtel.core.XtelSettings`، `com.xtel.core.XtelEvents`،
+  `com.xtel.design.XtelDimens`، `com.xtel.ghost.XtelReadGuard` واقعاً در APK کامپایل شدند و
+  `XtelGhostPreview` با `enterPreview`/`exitPreview` روی `setOnDismissListener` بیلد می‌شود.
+- **اجرا نشده:** تست کارکرد guard روی دستگاه (هیچ read-side-effect هنوز gate نشده)، و تأیید بصری
+  مالک روی `xtel-55`. پس وضعیت «در بیلد» است، نه «کار می‌کند».

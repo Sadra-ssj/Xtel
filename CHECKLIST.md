@@ -4,7 +4,7 @@
 لیست‌های قبلی (۱۸/۲۴ سطری) طبق پروتکل منسوخ‌اند؛ ستون «نگاشت» فقط برای پیدا کردن تاریخچهٔ
 پچ‌ها نگه داشته شده است.
 
-- شاخه: `main` · آخرین ریلیز سبز: **`xtel-54`** (ران `47411901500` روی `e823b1f` — هر سه job success، چهار asset) · گزارش‌ها: [stage-35](reports/stage-35-lambda-capture-fix.md) · [stage-36](reports/stage-36-xtel-list-style.md) · یادداشت v2: [v2](reports/v2-blocker-and-brand.md)
+- شاخه: `main` · آخرین ریلیز سبز: **`xtel-55`** (ران `47433120502` روی `254e909` — هر سه job success، چهار asset؛ بنیان `com.xtel.*` + ادغام v2) · گزارش‌ها: [stage-35](reports/stage-35-lambda-capture-fix.md) · [stage-36](reports/stage-36-xtel-list-style.md) · یادداشت v2: [v2](reports/v2-blocker-and-brand.md)
 - **سند واحد فرمان (ادغام PDF ۲۰ موردی + دستورالعمل v2): [docs/XTEL_MASTER_SPEC.md](docs/XTEL_MASTER_SPEC.md)** — از این پس صف و اولویت فقط از آن خوانده می‌شود.
 - گزارش این بازنویسی: [reports/stage-27](reports/stage-27-pdf20-audit-and-replan.md) · ادغام v2: [stage-37](reports/stage-37-v2-merge-and-foundation.md)
 - گزارش مراحل: [reports/PROGRESS.md](reports/PROGRESS.md) · صف: [reports/BACKLOG.md](reports/BACKLOG.md)

@@ -92,3 +92,11 @@
   (`LIST_EYE_DP`، `LIST_PREVIEW_MESSAGES`، `xtelHitPreview`). گرید ۴/۵ ستونی و Ghost ۵/۲۰ باقی است.
   وضعیت: `partial` تا سبزی ران و نصب/تأیید بصری مالک.
 - تأیید بصری مالک و تأیید runtime پیش‌نمایش: `not run` (دلیل: بدون گوشی و بدون محیط تست احراز‌شده).
+
+## ۲۰۲۶-۱۲-۰۴ — stage-37 سبز شد (ادغام v2)
+
+- ران `47433120502` روی `254e909` **success** → ریلیز `xtel-55` (چهار asset).
+- بنیان `com.xtel.*` و نگهبان خواندن در APK هستند؛ هیچ read-side-effect هنوز gate نشده.
+- **نوبت ۲ صف واحد** ([docs/XTEL_MASTER_SPEC.md](../docs/XTEL_MASTER_SPEC.md)): مهاجرت Ghost به
+  `XtelSettings` با fallback روی کلید قدیمی + gate کردن read، سپس نوبت ۳ (مورد ۱: آیکون‌ها) و
+  نوبت ۴ (مورد ۱۹: سه اکشن ساختنی).
