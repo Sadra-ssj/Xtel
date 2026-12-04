@@ -4,7 +4,7 @@
 لیست‌های قبلی (۱۸/۲۴ سطری) طبق پروتکل منسوخ‌اند؛ ستون «نگاشت» فقط برای پیدا کردن تاریخچهٔ
 پچ‌ها نگه داشته شده است.
 
-- شاخه: `main` · آخرین ریلیز سبز: `xtel-28` (ران `46847338671`)
+- شاخه: `main` · آخرین ریلیز سبز: `xtel-49` (ران `47246722308`، کامیت `eea2f2a14e6c3a7455484be57a9288fe7ca3843c`) · آخرین ران: `47301253730` (شکست هر دو ABI روی `c115f748404b5a05d9d4db339079f342ead7019e`)
 - گزارش این بازنویسی: [reports/stage-27](reports/stage-27-pdf20-audit-and-replan.md)
 - گزارش مراحل: [reports/PROGRESS.md](reports/PROGRESS.md) · صف: [reports/BACKLOG.md](reports/BACKLOG.md)
 - متن خوانای ۲۰ مورد (مرجع متن): [docs/Xtel_new_patch_20_items.txt](docs/Xtel_new_patch_20_items.txt)
@@ -30,7 +30,7 @@
 | ۱ | آیکون اپ: هواپیمای کاغذی، بزرگ‌تر و کمی عقب‌تر به وسط، در همهٔ آیکون‌ها + نسخه‌های بنفش/برنزی/طلایی در تنظیمات | 🟡 | ۱ + ۲۳ | آیکون پایه در بیلد (`patch_files/files/icons/`)؛ **اندازه/جای هواپیما در همهٔ نسخه‌ها و سه نسخهٔ رنگی (**`activity-alias` **+ گرادیان) مانده؛ تأیید بصری** |
 | ۲ | «Welcome to Xtel»، ورود شماره، اسکن QR پروکسی، صورتی، افکت نرم، آبی‌ها→صورتی | 🟡 | ۲ | `XtelWelcomeView` + QR روی اسپلش + `Theme.xtelPinkifyBlueAccents` در بیلد؛ تأیید بصری روی APK مانده |
 | ۳ | Sort «More & Last Seen» در هر فولدر، بج/چیدمان صفحه، لنگر لیست هنگام پیام تازه | 🟡 | ۴ | ترتیب «پربازدید و آخرین بازدید» در stage-31: `XtelChatsScreen` (شمارش فقط با باز کردن چت، پاک با حذف، حالت دوم «تازه‌ترین پیام» از منوی فولدر و Xtel Settings) + لنگر لیست؛ sort قبلی حذف شد؛ تأیید بصری مانده |
-| ۴ | List + Grid (پروفایل مربعی، بج نخوانده) و Ghost Mode (پیش‌نمایش بدون Seen) | 🟡 | ۵ | `XtelGridView` + `XtelGhostPreview` + سوییچ Layout در بیلد؛ در stage-31 گلیف روح نوار بالا و سوییچ Ghost Mode در منوی سه‌نقطه اضافه شد؛ **بازنویسی لیست/گرید و پیش‌نمایش ۵/۲۰ پیامی = بخش ۲ (در صف)**؛ تأیید بصری مانده |
+| ۴ | List + Grid (پروفایل مربعی، بج نخوانده) و Ghost Mode (پیش‌نمایش بدون Seen) | 🟡 | ۵ | `XtelGridView` + `XtelGhostPreview` + سوییچ Layout در بیلد؛ در stage-31 گلیف روح نوار بالا و سوییچ Ghost Mode در منوی سه‌نقطه اضافه شد؛ **بخش ۲ (اولویت صفر) در حال ممیزی/رفع است؛ وضعیت: partial؛ هیچ تأیید بصری یا نصب مالک ثبت نشده**؛ تأیید بصری مانده |
 | ۵ | گزینه‌های منوی پیام از Plus Messenger (موارد غیرتکراری تلگرام) | 🟡 | ۶ | «Message details» (`OPTION_XTEL_MESSAGE_DETAILS`) در بیلد؛ «Forward without quoting»/«Edit before forwarding» مانده (وابسته به مسیر فوروارد/ادیتور) |
 | ۶ | صفحهٔ «Xtel Settings» با گزینه‌های کاربردی اختصاصی | 🟡 | ۷ | `XtelSettingsActivity` + ردیف id 100 در تنظیمات؛ محتوا حداقلی (Full-width، Ghost، Layout) و باید کامل‌تر شود |
 | ۷ | پیام‌های تمام‌عرض (متن/عکس/ویدئو/لینک/فایل) با عرض یکسان + کنترل‌ها سرجا | 🟡 | ۹ | `XtelFullWidth` یک منبع عرض + `tools/check_full_width.py` ۲۵/۲۵؛ تأیید بصری روی APK مانده |
@@ -43,7 +43,7 @@
 | ۱۴ | چت حذف‌شده به‌خاطر Draft برنگردد | ✅ | ۱۶ | `cleanDraft` + `clearDraftOnServer` در `MessagesController.deleteDialog` |
 | ۱۵ | منوی کناری با آیکون اختصاصی، افکت نرم، گزینه‌های مفید | ✅ | ۱۷ | `XtelSideMenu` (شیت گرد از چپ، انیمیشن ردیف‌ها) |
 | ۱۶ | بازطراحی منوی Select پیام (کانال/چت شخصی) + اکشن‌های کاربردی تازه | 🟡 | ۱۸ | نوار شناور + `Select All` (id 74) در بیلد؛ اکشن‌های تازهٔ بیشتر مانده |
-| ۱۷ | Folders: چیدمان List/Grid، پیش‌نمایش ۵ پیامی، جابه‌جایی/لنگر، کیفیت بصری | 🟡 | ۴ و ۵ | Layout هر فولدر + Grid + Ghost (۲۰ پیام) در بیلد؛ **بازنویسی ردیف لیست (بدون پیام آخر، آیکون چشم ۲۰dp، شیت ۵ پیامی) و گرید ۴/۵ ستونی = بخش ۲ (در صف)**؛ اکشن‌های تازهٔ نخوانده مانده |
+| ۱۷ | Folders: چیدمان List/Grid، پیش‌نمایش ۵ پیامی، جابه‌جایی/لنگر، کیفیت بصری | 🟡 | ۴ و ۵ | Layout هر فولدر + Grid + Ghost (۲۰ پیام) در بیلد؛ **بخش ۲ (اولویت صفر) در حال ممیزی/رفع است؛ وضعیت: partial؛ هیچ تأیید بصری یا نصب مالک ثبت نشده**؛ اکشن‌های تازهٔ نخوانده مانده |
 | ۱۸ | نوار ابزار فرمت‌بندی متن موقع نوشتن پیام (تصویر Plus) | 🟡 | — | **از خود تلگرام ۱۳.۴.۳ هست** (انتخاب متن در کادر ارسال → دکمهٔ فرمت → Bold/Italic/Mono/Strike/Underline/Link/Date/Quote/Regular در `EditTextCaption` + `fillActionModeMenu`)؛ پچی لازم نیست، فقط تأیید بصری روی APK مانده |
 | ۱۹ | گزینه‌های سه‌نقطهٔ صفحهٔ چت: Recent Actions / Add Members / Add to Favorites / Add to Folder / Go to first message / Unmute / Boost Channel / Clear History | 🟡 | — | Unmute، Boost Channel و Clear History از قبل در هدر بودند. **Recent Actions** (فقط کانال/گیگاگروپ با سازنده یا حق ادمین) و **Add Members** (`ChatObject.canAddUsers`) در stage-29 با بند ۳۳ به سه‌نقطهٔ هدر چت اضافه شدند، با همان مسیرهای موجود (`ChannelAdminLogActivity` و `GroupCreateActivity` + `addUsersToChat`). **Add to Favorites، Add to Folder و Go to first message در تلگرام ۱۳.۴.۳ وجود ندارند و باید ساخته شوند**؛ تأیید بصری هم مانده |
 | ۲۰ | نگهداری فورک Xtel: آپدیت، اصلاح باگ، بازبینی، مقایسه با نسخهٔ اصلی، نگه‌داشتن آپشن‌ها | ❌ | — | کار پیوسته: هر مرحله باید با نسخهٔ اصلی تلگرام مقایسه شود و باگ‌ها در `reports/DEFECTS.md` ثبت/رفع شوند |
