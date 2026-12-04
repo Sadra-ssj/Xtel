@@ -1,4 +1,4 @@
-run_id=47227691142
-commit=762077316ce966b7fab3eddee93686afb2801ae3
+run_id=47237371210
+commit=a5a02e907b8029637f49eedd5feb7541b3fdfe9a
 publish_status=failure
 --- downloaded apks
