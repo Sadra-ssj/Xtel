@@ -1227,7 +1227,9 @@ shutil.copy(os.path.join(FILES, "XtelGridView.java"),
             path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "XtelGridView.java"))
 shutil.copy(os.path.join(FILES, "XtelGhostPreview.java"),
             path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "XtelGhostPreview.java"))
-print("ok  B9: XtelGridView.java + XtelGhostPreview.java added")
+shutil.copy(os.path.join(FILES, "XtelPreviewGlyph.java"),
+            path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelPreviewGlyph.java"))
+print("ok  B9: XtelGridView.java + XtelGhostPreview.java + XtelPreviewGlyph.java added")
 
 replace_exact(STRINGS,
               '    <string name="XtelMute2Days">Mute for 2 days</string>\n',
@@ -1238,6 +1240,7 @@ replace_exact(STRINGS,
               '    <string name="XtelGhostModeInfo">Tapping the unread counter of a chat shows up to 20 messages without sending a read receipt. The chat is marked as seen only when it is opened.</string>\n'
               '    <string name="XtelGhostPreviewInfo">Not marked as seen - open the chat to mark it as read.</string>\n'
               '    <string name="XtelGhostPreviewEmpty">No messages to preview</string>\n'
+              '    <string name="XtelPreviewMessages">Preview messages</string>\n'
               '    <string name="XtelGhostPreviewMedia">Media</string>\n'
               '    <string name="XtelGhostOpenChat">Open chat</string>\n')
 print("ok  B9: strings for the grid, Ghost Mode and the preview")
@@ -1338,6 +1341,10 @@ replace_exact(DIALOGS,
               "                        @Override\n"
               "                        public void xtelOpenDialog(long dialogId) {\n"
               "                            openXtelDialog(dialogId);\n"
+              "                        }\n\n"
+              "                        @Override\n"
+              "                        public void xtelPreviewDialog(long dialogId, int maxMessages) {\n"
+              "                            XtelGhostPreview.show(DialogsActivity.this, dialogId, maxMessages);\n"
               "                        }\n"
               "                    });\n"
               "                    page.addView(page.xtelGridView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));\n"
