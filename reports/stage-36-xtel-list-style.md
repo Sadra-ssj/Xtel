@@ -49,3 +49,12 @@
 
 `partial` / `build verified pending the run` — بعد از سبزی ران و نصب APK توسط مالک، حداکثر می‌تواند
 `build verified · awaiting owner visual approval` شود. هیچ‌چیز ✅ نمی‌شود. مورد ۱۹ شروع نشده است.
+
+## نتیجهٔ ران (پس از این گزارش)
+
+- ران `47411901500` روی `e823b1f` **success** — `Release arm64-v8a`، `Release armeabi-v7a`، `Publish to Releases`.
+- ریلیز **`xtel-54`** (۲۰۲۶-۱۲-۰۴T21:12:12Z) با `Xtel-arm64-v8a.apk` (۴۵٬۵۰۰٬۵۱۹ بایت)،
+  `Xtel-armeabi-v7a.apk` (۴۵٬۰۳۳٬۵۸۳ بایت)، `Xtel-patch.zip` و `xtel-release.yml`.
+- پس سبک لیست Xtel، کامپایل هر دو ABI سبز است؛ **تأیید بصری مالک روی گوشی: `not run`**
+  (بدون نصب). پس وضعیت موارد ۴/۱۷: `build verified`، نه بیشتر.
+- ران `47411901500` آخرین ران این مخزن است؛ هیچ ران ناموفقی باز نمانده.

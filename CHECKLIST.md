@@ -4,7 +4,7 @@
 لیست‌های قبلی (۱۸/۲۴ سطری) طبق پروتکل منسوخ‌اند؛ ستون «نگاشت» فقط برای پیدا کردن تاریخچهٔ
 پچ‌ها نگه داشته شده است.
 
-- شاخه: `main` · آخرین ریلیز سبز: **`xtel-53`** (ران `47398321162` روی `c7e62c5` — هر سه job success) · ران تازهٔ سبک لیست پس از پوش همین کامیت · گزارش‌ها: [stage-35](reports/stage-35-lambda-capture-fix.md) · [stage-36](reports/stage-36-xtel-list-style.md)
+- شاخه: `main` · آخرین ریلیز سبز: **`xtel-54`** (ران `47411901500` روی `e823b1f` — هر سه job success، چهار asset) · گزارش‌ها: [stage-35](reports/stage-35-lambda-capture-fix.md) · [stage-36](reports/stage-36-xtel-list-style.md) · یادداشت v2: [v2](reports/v2-blocker-and-brand.md)
 - گزارش این بازنویسی: [reports/stage-27](reports/stage-27-pdf20-audit-and-replan.md)
 - گزارش مراحل: [reports/PROGRESS.md](reports/PROGRESS.md) · صف: [reports/BACKLOG.md](reports/BACKLOG.md)
 - متن خوانای ۲۰ مورد (مرجع متن): [docs/Xtel_new_patch_20_items.txt](docs/Xtel_new_patch_20_items.txt)

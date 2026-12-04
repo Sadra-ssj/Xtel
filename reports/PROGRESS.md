@@ -60,7 +60,15 @@
 | [stage-35](stage-35-lambda-capture-fix.md) | 2026-12-04 | `c7e62c5` | رفع شکست ران `47369583472` روی `10994a9` (هر دو ABI): `XtelChatsScreen.java:337/340` — لامبدا در `order()` متغیر حلقه `mostRecentUnpinnedId` را می‌خواند که effectively final نیست → کپی `final` پیش از `Collections.sort`؛ **ران `47398321162` success و ریلیز `xtel-53`** | ۴، ۱۷ (partial) |
 | [stage-36](stage-36-xtel-list-style.md) | 2026-12-04 | کامیت جاری | اولویت صفر بخش ۲: سبک لیست Xtel در `DialogCell` — بدون پیام آخر، عنوان وسط ردیف، ساعت/تیک/بج تلگرام حفظ با ۲۸dp جابهجایی به داخل، چشم ۲۰dp جدا با پیش‌نمایش ۵ پیام (`xtelHitPreview` + `LIST_PREVIEW_MESSAGES`) | ۴، ۱۷ (partial — منتظر ران) |
 
-## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-04, stage-36)
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-04, stage-36 — سبز)
+
+- **ریلیز `xtel-54`:** ران `47411901500` روی `e823b1f` هر سه job را **success** برد (هر دو ABI +
+  publish) و ریلیز با چهار asset منتشر شد. سبک لیست Xtel (بدون پیام آخر، عنوان وسط، چشم ۲۰dp با
+  پیش‌نمایش ۵ پیام) روی همین بیلد است. تأیید بصری مالک: `not run`.
+- **v2:** طبق دستورالعمل تازه، شروع نیاز به مخزن `Sadra-ssj/Xtel-v2` و سه secret امضاست؛ این محیط
+  ابزار ساخت مخزن/secret ندارد (`gh` نیست، توکن GitHub نیست، API = 401). جزئیات در
+  [v2-blocker-and-brand](v2-blocker-and-brand.md)؛ رنگ برند اندازه‌گیری‌شده: `#EA1E77`.
+
 
 - **بیلد سبز شد:** ران `47398321162` روی `c7e62c5` هر سه job را **success** برد و ریلیز
   **`xtel-53`** با چهار asset منتشر شد (`Xtel-arm64-v8a.apk`، `Xtel-armeabi-v7a.apk`،
