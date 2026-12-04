@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 31 - main chats screen (top bar, folder strip, most-visited order)
+# build marker: stage 32 - preinstall the second NDK upstream now needs (run 47227691142 fix)
 
 on:
   workflow_dispatch:
@@ -28,6 +28,11 @@ jobs:
       TG_API_ID: ${{ secrets.TG_API_ID }}
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
       NDK_VERSION: 27.2.12479018
+      # Telegram 13.4.3 (media:lib-effect-ndk) builds with a second NDK. Run 47227691142
+      # let Android Gradle plugin download it during configuration and the download came
+      # back truncated ("Error reading Zip content from a SeekableByteChannel"), failing the
+      # build in 20s before anything compiled. It is installed up front below, with retries.
+      NDK_EXTRA_VERSION: 28.2.13676358
       # The commit of main that still carries the working Xtel keystore inside
       # base-test.yml. Git history is immutable, so this ref always resolves.
       KEY_SOURCE_REF: a971899d45cb4347f13e558286b5d1b5eea217a5
@@ -62,8 +67,13 @@ jobs:
       - name: Free disk space and add swap (R8 needs memory headroom)
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          # Keep both NDKs the build needs and drop every other preinstalled one; the
+          # second version must survive so the build never falls back to downloading it.
           for d in "$ANDROID_SDK_ROOT"/ndk/*; do
-            [ "$d" = "$ANDROID_SDK_ROOT/ndk/$NDK_VERSION" ] || sudo rm -rf "$d"
+            case "$d" in
+              "$ANDROID_SDK_ROOT/ndk/$NDK_VERSION"|"$ANDROID_SDK_ROOT/ndk/$NDK_EXTRA_VERSION") ;;
+              *) sudo rm -rf "$d" ;;
+            esac
           done 2>/dev/null || true
           sudo docker image prune -af >/dev/null 2>&1 || true
           if sudo fallocate -l 8G /swapfile && sudo chmod 600 /swapfile \
@@ -131,9 +141,39 @@ jobs:
 
       - name: Install Android SDK parts
         run: |
-          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install \
-            "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK_VERSION" "cmake;3.22.1"
+          set -e
+          SDK="$ANDROID_SDK_ROOT"
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SM" --licenses > /dev/null || true
+          # SDK downloads are occasionally truncated; retry, clearing the broken package
+          # and the download cache first, instead of letting AGP install it mid-build.
+          install_part() {
+            part="$1"
+            for attempt in 1 2 3; do
+              echo "--- sdkmanager $part (attempt $attempt)"
+              if "$SM" --install "$part"; then
+                echo "installed $part"
+                return 0
+              fi
+              case "$part" in
+                ndk\;*) sudo rm -rf "$SDK/ndk/${part#ndk;}" ;;
+                cmake\;*) sudo rm -rf "$SDK/cmake/${part#cmake;}" ;;
+                build-tools\;*) sudo rm -rf "$SDK/build-tools/${part#build-tools;}" ;;
+                platforms\;*) sudo rm -rf "$SDK/platforms/${part#platforms;}" ;;
+              esac
+              rm -rf "$HOME/.android/cache" || true
+              sleep 10
+            done
+            echo "could not install $part"; exit 1
+          }
+          install_part "platforms;android-36"
+          install_part "build-tools;36.0.0"
+          install_part "ndk;$NDK_VERSION"
+          install_part "ndk;$NDK_EXTRA_VERSION"
+          install_part "cmake;3.22.1"
+          test -f "$SDK/ndk/$NDK_VERSION/source.properties"
+          test -f "$SDK/ndk/$NDK_EXTRA_VERSION/source.properties"
+          df -h /
 
       - name: Limit the build to the matrix ABI
         working-directory: src
