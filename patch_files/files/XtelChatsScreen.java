@@ -298,39 +298,59 @@ public class XtelChatsScreen {
             return;
         }
         final HashMap<Long, long[]> map = visitsOf(account);
+        // Keep the most recently opened *unpinned* chat directly below the pinned block.
+        // All remaining opened chats are ranked by visit count, then by last-open time.
+        // Collections.sort is stable, so never-opened chats retain Telegram's incoming order.
+        long mostRecentUnpinnedId = 0;
+        long mostRecentUnpinnedAt = 0;
+        for (int i = 0; i < dialogs.size(); i++) {
+            final TLRPC.Dialog dialog = dialogs.get(i);
+            if (dialog == null || dialog instanceof TLRPC.TL_dialogFolder
+                    || filter.pinnedDialogs.get(dialog.id, Integer.MIN_VALUE) != Integer.MIN_VALUE) {
+                continue;
+            }
+            final long[] visits = map.get(dialog.id);
+            final long lastOpen = visits == null ? 0 : visits[1];
+            if (lastOpen > mostRecentUnpinnedAt) {
+                mostRecentUnpinnedAt = lastOpen;
+                mostRecentUnpinnedId = dialog.id;
+            }
+        }
         try {
             Collections.sort(dialogs, (d1, d2) -> {
                 final boolean folder1 = d1 instanceof TLRPC.TL_dialogFolder;
                 final boolean folder2 = d2 instanceof TLRPC.TL_dialogFolder;
-                if (folder1 && !folder2) {
-                    return -1;
-                }
-                if (folder2 && !folder1) {
-                    return 1;
+                if (folder1 != folder2) {
+                    return folder1 ? -1 : 1;
                 }
                 final int pinned1 = filter.pinnedDialogs.get(d1.id, Integer.MIN_VALUE);
                 final int pinned2 = filter.pinnedDialogs.get(d2.id, Integer.MIN_VALUE);
-                if (pinned1 != Integer.MIN_VALUE && pinned2 == Integer.MIN_VALUE) {
+                final boolean isPinned1 = pinned1 != Integer.MIN_VALUE;
+                final boolean isPinned2 = pinned2 != Integer.MIN_VALUE;
+                if (isPinned1 != isPinned2) {
+                    return isPinned1 ? -1 : 1;
+                }
+                if (isPinned1) {
+                    // Preserve Telegram's explicit pin order without changing it.
+                    return 0;
+                }
+                if (d1.id == mostRecentUnpinnedId && d2.id != mostRecentUnpinnedId) {
                     return -1;
                 }
-                if (pinned2 != Integer.MIN_VALUE && pinned1 == Integer.MIN_VALUE) {
+                if (d2.id == mostRecentUnpinnedId && d1.id != mostRecentUnpinnedId) {
                     return 1;
-                }
-                if (pinned1 != Integer.MIN_VALUE) {
-                    // two pinned chats keep the order Telegram gave them
-                    return 0;
                 }
                 final long[] visits1 = map.get(d1.id);
                 final long[] visits2 = map.get(d2.id);
-                final long last1 = visits1 == null ? 0 : visits1[1];
-                final long last2 = visits2 == null ? 0 : visits2[1];
-                if (last1 != last2) {
-                    return last1 > last2 ? -1 : 1;
-                }
                 final long opens1 = visits1 == null ? 0 : visits1[0];
                 final long opens2 = visits2 == null ? 0 : visits2[0];
                 if (opens1 != opens2) {
                     return opens1 > opens2 ? -1 : 1;
+                }
+                final long last1 = visits1 == null ? 0 : visits1[1];
+                final long last2 = visits2 == null ? 0 : visits2[1];
+                if (last1 != last2) {
+                    return last1 > last2 ? -1 : 1;
                 }
                 return 0;
             });
