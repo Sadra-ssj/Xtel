@@ -316,6 +316,9 @@ public class XtelChatsScreen {
                 mostRecentUnpinnedId = dialog.id;
             }
         }
+        // The lambda below may only read final (or effectively final) locals; the loop above
+        // keeps assigning these, so they are copied once before the sort.
+        final long recentUnpinnedId = mostRecentUnpinnedId;
         try {
             Collections.sort(dialogs, (d1, d2) -> {
                 final boolean folder1 = d1 instanceof TLRPC.TL_dialogFolder;
@@ -334,10 +337,10 @@ public class XtelChatsScreen {
                     // Preserve Telegram's explicit pin order without changing it.
                     return 0;
                 }
-                if (d1.id == mostRecentUnpinnedId && d2.id != mostRecentUnpinnedId) {
+                if (d1.id == recentUnpinnedId && d2.id != recentUnpinnedId) {
                     return -1;
                 }
-                if (d2.id == mostRecentUnpinnedId && d1.id != mostRecentUnpinnedId) {
+                if (d2.id == recentUnpinnedId && d1.id != recentUnpinnedId) {
                     return 1;
                 }
                 final long[] visits1 = map.get(d1.id);

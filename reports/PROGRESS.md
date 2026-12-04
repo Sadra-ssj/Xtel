@@ -57,6 +57,19 @@
 | [stage-31](stage-31-main-chats-topbar-strip-order.md) | 2026-12-03 | کامیت جاری | صفحهٔ اصلی چت‌ها، بخش ۱: نوار بالا (گلیف روح + دو ردیف سوییچ Proxy و Ghost Mode)، نوار فولدرها (۴۴dp، گلیف ۲۰dp، پدینگ ۱۰dp، فاصله ۶dp، نام ۱۳sp، خط ۳dp زیر فولدر انتخاب‌شده، فولدر فقط-آیکون ۴۴dp، نام فولدر باز کنار نام برنامه)، ترتیب «پربازدید و آخرین بازدید» با شمارش per-account که فقط با باز کردن چت بالا می‌رود و با حذف چت پاک می‌شود، و حذف sort قبلی از `XtelChatFolders` | ۳، ۱۰، ۱۳ |
 | [stage-32](stage-32-ci-ndk-install-fix.md) | 2026-12-04 | کامیت جاری | رفع شکست بیلد `47227691142`: تلگرام ۱۳.۴.۳ ماژول `media:lib-effect-ndk` را با NDK **۲۸.۲.۱۳۶۷۶۳۵۸** بیلد می‌کند ولی ورک‌فلو فقط ۲۷ را نصب (و بقیه را پاک) می‌کرد؛ AGP در حین configure دانلود ناقص کرد (`Error reading Zip content from a SeekableByteChannel`) → NDK دوم در env، نگه‌داشتن هر دو نسخه، و گام نصب با ۳ تلاش + پاک‌کردن پکیج نیمه‌کاره | — (بلوکه‌کنندهٔ بیلد؛ ردیف ۱ صف دست‌نخورده) |
 | [stage-29](stage-29-item-19-recent-actions-add-members.md) | 2026-12-03 | کامیت جاری | مورد ۱۹ (بخش ۱): «Recent Actions» (فقط سازنده/ادمین کانال یا گیگاگروپ) و «Add Members» (`canAddUsers`) در منوی سه‌نقطهٔ هدر چت با بند ۳۳، از همان مسیرهای `ChannelAdminLogActivity` و `GroupCreateActivity`+`addUsersToChat`؛ سه اکشن دیگر مانده | ۱۹ |
+| [stage-35](stage-35-lambda-capture-fix.md) | 2026-12-04 | کامیت جاری | رفع شکست ران `47369583472` روی `10994a9` (هر دو ABI): `XtelChatsScreen.java:337/340` — لامبدا در `order()` متغیر حلقه `mostRecentUnpinnedId` را می‌خواند که effectively final نیست → کپی `final` پیش از `Collections.sort`؛ منطق مرتب‌سازی عوض نشد | ۴، ۱۷ (partial) |
+
+## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-04, stage-35)
+
+- **stage-35 — رفع شکست ران `47369583472`:** آخرین ران ناموفق روی `10994a9de40c5cd7f39d3fe9d809aecf487df464`
+  بود (نه `47301253730` که در سند قبلی ثبت شده بود؛ ران‌های `47301050709` و `47301253730` هم شکست
+  خوردند). خطای واقعی از لاگ همان ران: `XtelChatsScreen.java:337` و `:340` —
+  «local variables referenced from a lambda expression must be final or effectively final». ریشه:
+  `mostRecentUnpinnedId` داخل حلقهٔ `order()` مقدار می‌گرفت و لامبدای `Collections.sort` آن را می‌خواند.
+  رفع: کپی `final long recentUnpinnedId` پیش از sort و استفاده در همان دو خط؛ ترتیب لیست دست
+  نخورد. بررسی: کلون دقیقاً روی کامیت قفل‌شدهٔ ورک‌فلو (`ac44f6f`) + `ALL PATCHES APPLIED`،
+  `javalang` ok، زیپ ۵۶ ورودی `up to date`. **کامپایل اندروید در این محیط ممکن نیست؛
+  نتیجهٔ واقعی فقط از ران Actions می‌آید.** موارد ۴/۱۷: `partial`، تأیید بصری مالک: `not run`.
 
 ## وضعیت فعلی (آخرین به‌روزرسانی: 2026-12-03, stage-31)
 

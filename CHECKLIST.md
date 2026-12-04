@@ -4,7 +4,7 @@
 لیست‌های قبلی (۱۸/۲۴ سطری) طبق پروتکل منسوخ‌اند؛ ستون «نگاشت» فقط برای پیدا کردن تاریخچهٔ
 پچ‌ها نگه داشته شده است.
 
-- شاخه: `main` · آخرین ریلیز سبز: `xtel-49` (ران `47246722308`، کامیت `eea2f2a14e6c3a7455484be57a9288fe7ca3843c`) · آخرین ران: `47301253730` (شکست هر دو ABI روی `c115f748404b5a05d9d4db339079f342ead7019e`)
+- شاخه: `main` · آخرین ریلیز سبز: `xtel-49` (ران `47246722308`، کامیت `eea2f2a14e6c3a7455484be57a9288fe7ca3843c`) · آخرین ران: `47369583472` (شکست هر دو ABI روی `10994a9de40c5cd7f39d3fe9d809aecf487df464` — خطای effectively-final در `XtelChatsScreen.order()`، رفع‌شده در [stage-35](reports/stage-35-lambda-capture-fix.md))
 - گزارش این بازنویسی: [reports/stage-27](reports/stage-27-pdf20-audit-and-replan.md)
 - گزارش مراحل: [reports/PROGRESS.md](reports/PROGRESS.md) · صف: [reports/BACKLOG.md](reports/BACKLOG.md)
 - متن خوانای ۲۰ مورد (مرجع متن): [docs/Xtel_new_patch_20_items.txt](docs/Xtel_new_patch_20_items.txt)

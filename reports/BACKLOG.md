@@ -63,3 +63,12 @@
 - ریشه‌های کامپایل ثبت‌شده از لاگ کامل Actions: `ChatActivity.java:3960` فراخوانی ناموجود `createSimpleBulletin(int,String)`؛ `XtelGridView.java:97` نماد `XtelChatFolders` به‌علت نبود import.
 - ابتدا فقط همین خطای کامپایل رفع می‌شود؛ سپس پچ‌های موارد ۴/۱۷ ممیزی و اصلاح می‌شوند. تا پایان این اولویت، هیچ کار روی PDF ۱۹ یا سایر موارد شروع نمی‌شود.
 - وضعیت موارد ۴/۱۷: `partial`؛ صرف وجود کد یا سبزشدن build معادل تأیید مالک نیست. `awaiting owner visual approval` فقط بعد از build سبز و نصب APK توسط مالک ثبت می‌شود.
+
+## ۲۰۲۶-۱۲-۰۴ — ران `47369583472` و رفع خطای effectively-final
+
+- آخرین ران ناموفق (به‌روز): `47369583472` روی `10994a9de40c5cd7f39d3fe9d809aecf487df464`؛ هر دو ABI.
+- ریشه: `XtelChatsScreen.java:337/340` — لامبدا در `order()` متغیر محلی `mostRecentUnpinnedId` را می‌خواند
+  که داخل حلقه مقدار می‌گرفت (effectively final نبود) → کپی `final` پیش از `Collections.sort`.
+  [stage-35](stage-35-lambda-capture-fix.md).
+- صف همچنان دست‌نخورده: بخش ۲ صفحهٔ اصلی (موارد ۴/۱۷) بعد از سبزی ران؛ مورد ۱۹ شروع نشده.
+- تأیید بصری مالک و تأیید runtime پیش‌نمایش: `not run` (دلیل: بدون گوشی و بدون محیط تست احراز‌شده).

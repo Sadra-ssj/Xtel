@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: priority zero - main chats list grid ghost preview fix after xtel-49
+# build marker: priority zero - fix the XtelChatsScreen effectively-final capture after run 47369583472
 
 on:
   workflow_dispatch:
