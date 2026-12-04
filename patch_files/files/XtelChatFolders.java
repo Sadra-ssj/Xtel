@@ -339,6 +339,16 @@ public class XtelChatFolders {
     public static final int LAYOUT_LIST = 0;
     public static final int LAYOUT_GRID = 1;
 
+    /** User preference for the grid's maximum column count; measured width can still reduce it. */
+    private static final String KEY_GRID_COLUMNS = "xtel_grid_columns";
+    public static int gridColumns(int account) {
+        int value = MessagesController.getMainSettings(account).getInt(KEY_GRID_COLUMNS, 4);
+        return value == 5 ? 5 : 4;
+    }
+    public static void setGridColumns(int account, int columns) {
+        MessagesController.getMainSettings(account).edit().putInt(KEY_GRID_COLUMNS, columns == 5 ? 5 : 4).apply();
+    }
+
     /** account -> filter id -> layout */
     private static final SparseArray<HashMap<Integer, Integer>> layoutCache = new SparseArray<>();
 
