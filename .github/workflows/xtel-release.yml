@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 32 - preinstall the second NDK upstream now needs (run 47227691142 fix)
+# build marker: stage 33 - restore the XtelChatFolders API and the XtelChatsScreen import (run 47237371210 fix)
 
 on:
   workflow_dispatch:
