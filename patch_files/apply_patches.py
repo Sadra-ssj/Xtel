@@ -629,7 +629,7 @@ replace_exact(STRINGS,
               '    <string name="XtelSettingsInfo">Xtel-specific options</string>\n'
               '    <string name="XtelFullWidthMessages">Full-width messages</string>\n'
               '    <string name="XtelFullWidthMessagesInfo">Every message - text, photo, video, file or link - takes the whole chat width. Turn it off to go back to Telegram bubble widths.</string>\n'
-              '    <string name="XtelGhostMode">Ghost Mode</string>\n')
+              '    <string name="XtelGhostMode">Ghost Mode</string>\n'\n              '    <string name="XtelAddToFavorites">Add to Favorites</string>\n'\n              '    <string name="XtelRemoveFromFavorites">Remove from Favorites</string>\n')
 
 # 26. R1 / defect D1: after the permanent search box was removed, five more places still reserved the
 # full SEARCH_FIELD_HEIGHT and kept an empty strip under the top bar (filter tabs pushed down, list content
@@ -1515,7 +1515,8 @@ replace_exact(CHAT,
               "    private final static int boost_group = 29;\n"
               "    /** Xtel item 19: Recent Actions (admin only) and Add Members in the chat header menu. */\n"
               "    private final static int xtel_recent_actions = 80;\n"
-              "    private final static int xtel_add_members = 81;\n")
+              "    private final static int xtel_add_members = 81;\n"
+              "    private final static int xtel_toggle_favorite = 82;\n")
 replace_exact(CHAT,
               "            translateItem = headerItem.lazilyAddSubItem(translate, R.drawable.msg_translate, LocaleController.getString(R.string.TranslateMessage));\n",
               "            if (currentChat != null && chatMode != MODE_SAVED && (ChatObject.isChannel(currentChat) || currentChat.gigagroup) &&\n"
@@ -1524,6 +1525,10 @@ replace_exact(CHAT,
               "            }\n"
               "            if (currentChat != null && chatMode != MODE_SAVED && ChatObject.canAddUsers(currentChat)) {\n"
               "                headerItem.lazilyAddSubItem(xtel_add_members, R.drawable.msg_contact_add, LocaleController.getString(R.string.GroupAddMembers));\n"
+              "            }\n"
+              "            if (chatMode != MODE_SAVED && dialog_id != 0) {\n"
+              "                final boolean xtelIsFavorite = org.telegram.messenger.XtelChatFolders.isFavorite(currentAccount, dialog_id);\n"
+              "                headerItem.lazilyAddSubItem(xtel_toggle_favorite, R.drawable.msg_pin, LocaleController.getString(xtelIsFavorite ? R.string.XtelRemoveFromFavorites : R.string.XtelAddToFavorites));\n"
               "            }\n"
               "            translateItem = headerItem.lazilyAddSubItem(translate, R.drawable.msg_translate, LocaleController.getString(R.string.TranslateMessage));\n")
 replace_exact(CHAT,
@@ -1534,6 +1539,10 @@ replace_exact(CHAT,
               "                    }\n"
               "                } else if (id == xtel_add_members) {\n"
               "                    xtelOpenAddMember();\n"
+              "                } else if (id == xtel_toggle_favorite) {\n"
+              "                    final boolean favorite = org.telegram.messenger.XtelChatFolders.toggleFavorite(currentAccount, dialog_id);\n"
+              "                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogsNeedReload);\n"
+              "                    createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(favorite ? R.string.XtelAddToFavorites : R.string.XtelRemoveFromFavorites)).show();\n"
               "                } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {\n")
 replace_exact(CHAT,
               "    public void fillMessageMenu(\n",
