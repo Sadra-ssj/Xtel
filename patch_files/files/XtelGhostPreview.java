@@ -166,7 +166,7 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
             final long d2 = m2.messageOwner.date;
             return d1 < d2 ? -1 : d1 > d2 ? 1 : 0;
         });
-        while (messages.size() > MAX_MESSAGES) {
+        while (messages.size() > maxMessages) {
             messages.remove(0);
         }
 
