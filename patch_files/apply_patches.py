@@ -1011,7 +1011,7 @@ print("ok  B8: a folder can sort its chats by \"More & Last Seen\"")
 
 replace_exact(DIALOGS,
               "import org.telegram.messenger.XiaomiUtilities;\n",
-              "import org.telegram.messenger.XiaomiUtilities;\nimport org.telegram.messenger.XtelChatFolders;\n")
+              "import org.telegram.messenger.XiaomiUtilities;\nimport org.telegram.messenger.XtelChatFolders;\nimport org.telegram.messenger.XtelChatsScreen;\n")
 replace_exact(DIALOGS,
               "    private FilterTabsView filterTabsView;\n",
               "    private FilterTabsView filterTabsView;\n    /** Xtel item 4: the brand title of the chats screen, put back when the All chats tab is open */\n    private CharSequence xtelBrandTitle;\n")
@@ -1271,7 +1271,7 @@ replace_exact(DIALOGS,
               "            viewPage.listView.setOnItemClickListener((view, position, x, y) -> {\n"
               "                if (view instanceof GraySectionCell)\n",
               "            viewPage.listView.setOnItemClickListener((view, position, x, y) -> {\n"
-              "                if (view instanceof DialogCell && XtelChatFolders.ghostMode(currentAccount) && ((DialogCell) view).xtelHitUnreadBadge(x, y)) {\n"
+              "                if (view instanceof DialogCell && XtelChatsScreen.ghostOn(currentAccount) && ((DialogCell) view).xtelHitUnreadBadge(x, y)) {\n"
               "                    XtelGhostPreview.show(DialogsActivity.this, ((DialogCell) view).getDialogId());\n"
               "                    return;\n"
               "                }\n"

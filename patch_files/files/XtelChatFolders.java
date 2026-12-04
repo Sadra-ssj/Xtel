@@ -229,4 +229,88 @@ public class XtelChatFolders {
         }
         return chat.creator || chat.admin_rights != null && chat.admin_rights.add_admins;
     }
+
+    /* ------------------------------------------------------------------ *
+     * The look of the folder strip itself: icon-only tabs and the per-folder
+     * list/grid layout.
+     *
+     * This is not the folder order - that moved to {@link XtelChatsScreen} with
+     * the "most visited" sort - so it stays here: the icon-tabs switch and the
+     * layout of every folder id live in the account's main settings, and the
+     * layout is kept per folder ("id:mode:version" lines) so a restart or a
+     * server refresh never loses it while the list stays the default.
+     * ------------------------------------------------------------------ */
+
+    private static final String KEY_ICON_TABS = "xtel_folder_icon_tabs";
+    private static final String KEY_LAYOUT = "xtel_folder_layout";
+    private static final String KEY_GHOST = "xtel_ghost_mode";
+
+    public static final int LAYOUT_LIST = 0;
+    public static final int LAYOUT_GRID = 1;
+
+    /** account -> filter id -> layout */
+    private static final SparseArray<HashMap<Integer, Integer>> layoutCache = new SparseArray<>();
+
+    /**
+     * Xtel item 4: the folder strip shows a glyph per folder instead of "glyph + name" (the
+     * Plus look), so a phone with many folders fits all of them in one row. The name of the open
+     * folder is written in the top bar instead of inside its tab, and long-press still reorders.
+     */
+    public static boolean iconTabs(int account) {
+        return MessagesController.getMainSettings(account).getBoolean(KEY_ICON_TABS, true);
+    }
+
+    public static void setIconTabs(int account, boolean value) {
+        MessagesController.getMainSettings(account).edit().putBoolean(KEY_ICON_TABS, value).apply();
+    }
+
+    /** Xtel item 5: the layout of one folder - Telegram's list or the square-profile grid */
+    public static int layoutMode(int account, int filterId) {
+        HashMap<Integer, Integer> map = layoutCache.get(account);
+        if (map == null) {
+            map = new HashMap<>();
+            String stored = MessagesController.getMainSettings(account).getString(KEY_LAYOUT, "");
+            for (String line : stored.split("\n")) {
+                String[] parts = line.split(":", 3);
+                if (parts.length < 2) {
+                    continue;
+                }
+                try {
+                    map.put(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
+                } catch (NumberFormatException ignore) {
+                }
+            }
+            layoutCache.put(account, map);
+        }
+        Integer mode = map.get(filterId);
+        return mode == null ? LAYOUT_LIST : mode;
+    }
+
+    public static void setLayoutMode(int account, int filterId, int mode) {
+        StringBuilder builder = new StringBuilder();
+        String stored = MessagesController.getMainSettings(account).getString(KEY_LAYOUT, "");
+        if (!stored.isEmpty()) {
+            for (String line : stored.split("\n")) {
+                if (line.isEmpty() || line.startsWith(filterId + ":")) {
+                    continue;
+                }
+                builder.append(line).append('\n');
+            }
+        }
+        builder.append(filterId).append(':').append(mode).append(":0\n");
+        MessagesController.getMainSettings(account).edit().putString(KEY_LAYOUT, builder.toString()).apply();
+        layoutCache.remove(account);
+    }
+
+    /**
+     * Xtel items 10 and 13: the one global Ghost Mode switch, read by the rest of the app.
+     * {@link XtelChatsScreen} keeps the preview and the top-bar glyph on top of this setting.
+     */
+    public static boolean ghostMode(int account) {
+        return MessagesController.getMainSettings(account).getBoolean(KEY_GHOST, false);
+    }
+
+    public static void setGhostMode(int account, boolean value) {
+        MessagesController.getMainSettings(account).edit().putBoolean(KEY_GHOST, value).apply();
+    }
 }
