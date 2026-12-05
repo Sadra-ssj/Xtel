@@ -7,31 +7,34 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
 import org.telegram.messenger.AndroidUtilities;
 
 /**
- * Xtel item 10: the Ghost Mode badge of the top bar, drawn 96dp from the right edge while Ghost Mode
- * is on.
+ * Xtel item 10: the Ghost Mode glyph in the top bar.
  *
- * <p>It is a small pink disc with a white ghost on it, so the state is readable at a glance on a
- * white or a dark bar and it can never be mistaken for the magnifier. The drawable is centred in its
- * bounds at exactly 20dp, so the button around it can be as large as a touch target (40dp) without
- * drawing a larger badge.</p>
+ * <p>Drawn as a small white sheet-ghost (rounded head, soft body, wavy hem). The two oval eyes are
+ * the only state signal: pink ({@code #E91E78}) while Ghost Mode is on, black while it is off. A tap
+ * on the surrounding button flips the mode and calls {@link #setActive(boolean)}. Whether the glyph
+ * is shown at all is controlled by {@code XtelSettings.showGhostIcon()} from Xtel Settings and from
+ * the chats three-dot menu; when that flag is off the host hides the button completely.</p>
  */
 public class XtelGhostGlyph extends Drawable {
 
     private static final int PINK = 0xffe91e78;
+    private static final int EYE_OFF = 0xFF1A1A1A;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Path path = new Path();
+    private final Path body = new Path();
+    private final RectF oval = new RectF();
     private final int sizePx;
     private int alpha = 255;
     private boolean active;
 
     public XtelGhostGlyph(Context context) {
-        sizePx = AndroidUtilities.dp(20);
+        sizePx = AndroidUtilities.dp(22);
     }
 
     /** pink eyes while Ghost Mode is on, black eyes while it is off */
@@ -40,6 +43,10 @@ public class XtelGhostGlyph extends Drawable {
             this.active = active;
             invalidateSelf();
         }
+    }
+
+    public boolean isActive() {
+        return active;
     }
 
     @Override
@@ -61,38 +68,58 @@ public class XtelGhostGlyph extends Drawable {
         }
         final float cx = bounds.exactCenterX();
         final float cy = bounds.exactCenterY();
-        final float radius = size / 2f;
 
-        // the disc: a soft pink ring first, so the badge sits lightly on the bar, then the disc itself
+        // soft outer halo so the white body stays readable on a light bar
         paint.setStyle(Paint.Style.FILL);
-        paint.setColor(PINK);
-        paint.setAlpha((int) (alpha * 0.16f));
-        canvas.drawCircle(cx, cy, radius, paint);
-        paint.setAlpha(alpha);
-        canvas.drawCircle(cx, cy, radius * 0.84f, paint);
+        paint.setColor(active ? PINK : 0xFF000000);
+        paint.setAlpha((int) (alpha * (active ? 0.14f : 0.08f)));
+        canvas.drawCircle(cx, cy, size * 0.48f, paint);
 
-        // a white ghost inside the disc: rounded head, straight sides, a wavy skirt
-        final float g = size * 0.52f;
-        final float left = cx - g / 2f;
-        final float top = cy - g / 2f + g * 0.04f;
-        final float right = left + g;
-        final float bottom = top + g;
-        path.rewind();
-        path.addCircle(left + g / 2f, top + g / 2f, g / 2f, Path.Direction.CW);
-        path.addRect(left, top + g / 2f, right, bottom - g * 0.2f, Path.Direction.CW);
-        path.moveTo(left, bottom - g * 0.2f);
-        path.quadTo(left + g * 0.25f, bottom, left + g * 0.5f, bottom - g * 0.12f);
-        path.quadTo(left + g * 0.75f, bottom - g * 0.24f, right, bottom - g * 0.2f);
-        path.close();
+        // white sheet-ghost body (inspired by a classic rounded ghost, not a pixel copy)
+        final float w = size * 0.72f;
+        final float h = size * 0.78f;
+        final float left = cx - w / 2f;
+        final float top = cy - h / 2f + size * 0.02f;
+        final float right = left + w;
+        final float bottom = top + h;
+        final float headR = w * 0.48f;
+
+        body.rewind();
+        // head + upper body
+        body.addCircle(cx, top + headR, headR, Path.Direction.CW);
+        body.addRect(left, top + headR * 0.85f, right, bottom - h * 0.18f, Path.Direction.CW);
+        // wavy hem (three soft lobes)
+        body.moveTo(left, bottom - h * 0.18f);
+        body.quadTo(left + w * 0.17f, bottom + h * 0.02f, left + w * 0.34f, bottom - h * 0.10f);
+        body.quadTo(left + w * 0.50f, bottom - h * 0.22f, left + w * 0.66f, bottom - h * 0.10f);
+        body.quadTo(left + w * 0.83f, bottom + h * 0.02f, right, bottom - h * 0.18f);
+        body.close();
+
         paint.setColor(0xFFFFFFFF);
         paint.setAlpha(alpha);
-        canvas.drawPath(path, paint);
+        canvas.drawPath(body, paint);
 
-        // two eyes inside the white shape: pink while Ghost Mode is on, black while it is off
-        paint.setColor(active ? PINK : 0xFF000000);
+        // subtle inner edge so the body does not melt into a pure-white bar
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(Math.max(1f, size * 0.03f));
+        paint.setColor(0xFF000000);
+        paint.setAlpha((int) (alpha * 0.10f));
+        canvas.drawPath(body, paint);
+        paint.setStyle(Paint.Style.FILL);
+
+        // oval eyes - the only active/inactive signal
+        final float eyeW = w * 0.16f;
+        final float eyeH = w * 0.20f;
+        final float eyeY = cy - h * 0.08f;
+        final float eyeGap = w * 0.18f;
+
+        paint.setColor(active ? PINK : EYE_OFF);
         paint.setAlpha(alpha);
-        canvas.drawCircle(cx - g * 0.17f, cy - g * 0.06f, g * 0.075f, paint);
-        canvas.drawCircle(cx + g * 0.17f, cy - g * 0.06f, g * 0.075f, paint);
+
+        oval.set(cx - eyeGap - eyeW / 2f, eyeY - eyeH / 2f, cx - eyeGap + eyeW / 2f, eyeY + eyeH / 2f);
+        canvas.drawOval(oval, paint);
+        oval.set(cx + eyeGap - eyeW / 2f, eyeY - eyeH / 2f, cx + eyeGap + eyeW / 2f, eyeY + eyeH / 2f);
+        canvas.drawOval(oval, paint);
     }
 
     @Override
