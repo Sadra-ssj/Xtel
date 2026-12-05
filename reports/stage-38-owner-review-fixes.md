@@ -113,10 +113,21 @@ stage-28 فقط `onSearchFieldVisibilityChanged` را می‌گرفت و در م
   `LayoutHelper.createLinear(int,int,float)`، `ItemOptions.addView(View)`.
 - `python3 patch_files/make_zip.py` → ۶۰ ورودی؛ `--check` → `up to date`.
 
+## نتیجهٔ ران
+
+- ران `47458121089` روی کامیت `d10149c` (همان کامیت این مرحله): **success** — هر سه job
+  (`Release arm64-v8a`، `Release armeabi-v7a`، `Publish to Releases`).
+- ریلیز **`xtel-56`** با چهار asset: `Xtel-arm64-v8a.apk` (۴۵٬۵۰۰٬۵۱۹ بایت)،
+  `Xtel-armeabi-v7a.apk` (۴۵٬۰۳۷٬۶۷۹ بایت)، `Xtel-patch.zip` (۳۰۳٬۶۸۴ بایت) و `xtel-release.yml`.
+- `sha256` فایل `Xtel-arm64-v8a.apk` این ریلیز با همین فایل از `xtel-55` متفاوت است
+  (`ba39b04a…` در برابر `391176e0…`)، پس asset واقعاً بیلد تازه است، نه فایل قبلی.
+- گام‌های `Apply Xtel patches`، `Preflight` و `com.xtel.app` در CI سبز بودند؛ ران روی همان
+  کامیت قفل‌شدهٔ upstream (`ac44f6f`) اجرا شد.
+
 ## باقی‌مانده / ادعا
 
 - **کامپایل اندروید در این محیط ممکن نیست** (SDK/NDK نیست). تنها سنجهٔ واقعی، ران Actions است؛
   نتیجه در همین ریلیز/مرحلهٔ بعد ثبت می‌شود.
-- **تأیید بصری مالک: `not run`.** هیچ‌کدام از هشت مورد ✅ نمی‌شود تا APK تازه نصب و دیده شود؛
-  سقف ادعا برای این مرحله `build verified` است.
+- **تأیید بصری مالک: `not run`.** هیچ‌کدام از هشت مورد ✅ نمی‌شود تا APK تازه (`xtel-56`)
+  نصب و دیده شود؛ سقف ادعا برای این مرحله `build verified` است.
 - موارد ۴، ۱۱، ۱۳ و ۱۷ در `CHECKLIST.md` همچنان 🟡 می‌مانند (تأیید بصری مالک لازم است).
