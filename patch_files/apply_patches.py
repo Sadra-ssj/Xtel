@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Xtel apply_patches bootstrap.
 
-The full historical script was accidentally truncated. This loader fetches the last known-good
-copy from commit 624d954, applies the stage-41b overflow-menu fix in-memory, writes a temporary
-assembled script, and executes it with the original argv.
+Fetches the known-good full script from commit 624d954, applies local deltas, executes it.
 """
 import pathlib
 import runpy
@@ -66,6 +64,59 @@ NEW_SWITCH = '''              "    /** Xtel item 10: one compact labelled switch
               "    }\n\n"
 '''
 
+# Appended to the assembled script before ALL PATCHES APPLIED
+STAGE42_TAIL = r'''
+# --- stage-42: item 19 remaining header actions ---
+import shutil as _shutil
+_chat = "TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java"
+_shutil.copy(os.path.join(FILES, "XtelChatHeaderActions.java"),
+             path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelChatHeaderActions.java"))
+print("ok  stage-42: XtelChatHeaderActions.java copied")
+
+# constants for the two new menu ids (favorites already = 82 in stage-29/33)
+replace_exact(_chat,
+              "    private final static int xtel_toggle_favorite = 82;\n",
+              "    private final static int xtel_toggle_favorite = 82;\n"
+              "    private final static int xtel_add_to_folder = 83;\n"
+              "    private final static int xtel_go_to_first = 84;\n")
+
+# menu rows next to favorites
+replace_exact(_chat,
+              "                headerItem.lazilyAddSubItem(xtel_toggle_favorite, R.drawable.msg_pin, LocaleController.getString(xtelIsFavorite ? R.string.XtelRemoveFromFavorites : R.string.XtelAddToFavorites));\n"
+              "            }\n",
+              "                headerItem.lazilyAddSubItem(xtel_toggle_favorite, R.drawable.msg_pin, LocaleController.getString(xtelIsFavorite ? R.string.XtelRemoveFromFavorites : R.string.XtelAddToFavorites));\n"
+              "                headerItem.lazilyAddSubItem(xtel_add_to_folder, R.drawable.msg_folders, LocaleController.getString(R.string.XtelAddToFolder));\n"
+              "                headerItem.lazilyAddSubItem(xtel_go_to_first, R.drawable.msg_go_up, LocaleController.getString(R.string.XtelGoToFirstMessage));\n"
+              "            }\n")
+
+# click handlers after favorites toggle
+replace_exact(_chat,
+              "                } else if (id == xtel_toggle_favorite) {\n"
+              "                    final boolean favorite = org.telegram.messenger.XtelChatFolders.toggleFavorite(currentAccount, dialog_id);\n"
+              "                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogsNeedReload);\n"
+              "                    org.telegram.ui.Components.BulletinFactory.of(ChatActivity.this).createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(favorite ? R.string.XtelAddToFavorites : R.string.XtelRemoveFromFavorites)).show();\n"
+              "                } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {\n",
+              "                } else if (id == xtel_toggle_favorite) {\n"
+              "                    final boolean favorite = org.telegram.messenger.XtelChatFolders.toggleFavorite(currentAccount, dialog_id);\n"
+              "                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogsNeedReload);\n"
+              "                    org.telegram.ui.Components.BulletinFactory.of(ChatActivity.this).createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(favorite ? R.string.XtelAddToFavorites : R.string.XtelRemoveFromFavorites)).show();\n"
+              "                } else if (id == xtel_add_to_folder) {\n"
+              "                    org.telegram.ui.Components.XtelChatHeaderActions.openAddToFolder(ChatActivity.this, currentAccount, dialog_id);\n"
+              "                } else if (id == xtel_go_to_first) {\n"
+              "                    org.telegram.ui.Components.XtelChatHeaderActions.goToFirstMessage(ChatActivity.this);\n"
+              "                } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {\n")
+
+# strings
+replace_exact("TMessagesProj/src/main/res/values/strings.xml",
+              '    <string name="XtelRemoveFromFavorites">Remove from Favorites</string>\n',
+              '    <string name="XtelRemoveFromFavorites">Remove from Favorites</string>\n'
+              '    <string name="XtelAddToFolder">Add to Folder</string>\n'
+              '    <string name="XtelGoToFirstMessage">Go to first message</string>\n'
+              '    <string name="XtelNoMessagesYet">No messages yet</string>\n'
+              '    <string name="XtelLoadingHistory">Loading history…</string>\n')
+print("ok  stage-42: Add to Folder + Go to first message wired")
+'''
+
 def main():
     if len(sys.argv) < 3:
         sys.exit("usage: apply_patches.py <telegram-checkout> <files-dir>")
@@ -81,6 +132,15 @@ def main():
         print("ok  bootstrap: switch-row fix already present")
     else:
         print("warn bootstrap: switch-row anchor not found; continuing with stock 624d954 script")
+
+    # Inject stage-42 before the final success print
+    marker = 'print("ALL PATCHES APPLIED")'
+    if marker not in text:
+        sys.exit("PATCH FAILED: ALL PATCHES APPLIED marker missing")
+    if "stage-42: item 19" not in text:
+        text = text.replace(marker, STAGE42_TAIL + "\n" + marker, 1)
+        print("ok  bootstrap: injected stage-42 item 19 wiring")
+
     out = pathlib.Path(__file__).resolve().parent / "_apply_patches_assembled.py"
     out.write_text(text, encoding="utf-8")
     sys.argv[0] = str(out)
