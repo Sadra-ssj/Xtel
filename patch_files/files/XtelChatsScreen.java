@@ -28,9 +28,9 @@ import java.util.HashMap;
  *     and the ghost badge is 20dp, 96dp from the right edge so it never covers the magnifier, only
  *     while Ghost Mode is on - a tap turns it off with a 200ms fade and scale. While the search field
  *     is open the three-line button leaves that corner entirely (item 11).</li>
- *     <li>folder strip: 40dp high. A folder with a name draws an 18dp glyph, 8dp of padding on each
- *     side and a 4dp gap to the 13sp name. A strip of glyphs draws each folder 36dp wide and keeps
- *     its unread count as a small dot on the glyph, so eleven folders fit a 6-inch phone without
+ *     <li>folder strip: 44dp high. A folder with a name draws a 22dp glyph, 6dp of padding on each
+ *     side and a 2dp gap to the 13sp name. A strip of glyphs draws each folder 36dp wide and keeps
+ *     its unread count as a small number under the glyph, so more folders fit a phone without
  *     scrolling. The selected folder is marked by a 3dp rounded pink line under it, which moves
  *     smoothly. In the glyph strip the name of the open folder is written next to the app name: 8dp
  *     gap, 11sp, the secondary text colour, on the app name's baseline, faded when another folder is
@@ -77,21 +77,21 @@ public class XtelChatsScreen {
      * folder strip (item 13)
      * ---------------------------------------------------------------- */
 
-    /** the strip is 40dp high */
-    public static final int FOLDER_STRIP_DP = 40;
-    /** a named folder: an 18dp glyph and 8dp of padding on each side */
-    public static final int FOLDER_ICON_DP = 18;
-    public static final int FOLDER_PADDING_DP = 8;
-    /** the 4dp gap between the glyph and the 13sp name */
-    public static final int FOLDER_ICON_GAP_DP = 4;
+    /** the strip is 44dp high */
+    public static final int FOLDER_STRIP_DP = 44;
+    /** a named folder: a 22dp glyph and 6dp of padding on each side */
+    public static final int FOLDER_ICON_DP = 22;
+    public static final int FOLDER_PADDING_DP = 6;
+    /** the 2dp gap between the glyph and the 13sp name */
+    public static final int FOLDER_ICON_GAP_DP = 2;
     public static final int FOLDER_NAME_SP = 13;
     /** the selected folder is marked by a 3dp rounded pink line under it */
     public static final int FOLDER_SELECTION_DP = 3;
     /**
-     * A glyph-only folder is 36dp wide and keeps its unread count as a small dot on the glyph instead
-     * of a pill beside it, so eleven folders fit one 6-inch phone row without scrolling.
+     * A glyph-only folder is 36dp wide and keeps its unread count as a small number under the glyph
+     * instead of a large pill beside it, so more folders fit one phone row without scrolling.
      */
-    public static final int FOLDER_ICON_ONLY_DP = 32;
+    public static final int FOLDER_ICON_ONLY_DP = 36;
     /** the open folder's name next to the app name: 8dp gap, 11sp, secondary colour */
     public static final int TOP_BAR_FOLDER_NAME_GAP_DP = 8;
     public static final int TOP_BAR_FOLDER_NAME_SP = 11;
@@ -341,9 +341,6 @@ public class XtelChatsScreen {
             return;
         }
         final HashMap<Long, long[]> map = visitsOf(account);
-        // Keep the most recently opened *unpinned* chat directly below the pinned block.
-        // All remaining opened chats are ranked by visit count, then by last-open time.
-        // Collections.sort is stable, so never-opened chats retain Telegram's incoming order.
         long mostRecentUnpinnedId = 0;
         long mostRecentUnpinnedAt = 0;
         for (int i = 0; i < dialogs.size(); i++) {
@@ -359,8 +356,6 @@ public class XtelChatsScreen {
                 mostRecentUnpinnedId = dialog.id;
             }
         }
-        // The lambda below may only read final (or effectively final) locals; the loop above
-        // keeps assigning these, so they are copied once before the sort.
         final long recentUnpinnedId = mostRecentUnpinnedId;
         try {
             Collections.sort(dialogs, (d1, d2) -> {
@@ -377,7 +372,6 @@ public class XtelChatsScreen {
                     return isPinned1 ? -1 : 1;
                 }
                 if (isPinned1) {
-                    // Preserve Telegram's explicit pin order without changing it.
                     return 0;
                 }
                 if (d1.id == recentUnpinnedId && d2.id != recentUnpinnedId) {
@@ -400,8 +394,7 @@ public class XtelChatsScreen {
                 }
                 return 0;
             });
-        } catch (Exception e) {
-            FileLog.e(e);
+        } catch (Exception ignore) {
         }
     }
 }
