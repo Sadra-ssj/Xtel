@@ -1,5 +1,10 @@
 package org.telegram.ui;
 
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.style.StyleSpan;
 import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -172,11 +177,14 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
             messages.remove(0);
         }
 
+        // the note at the top of the list: one quiet line, no banner and no icon, so the messages
+        // themselves are what the eye lands on
         final TextView header = new TextView(fragment.getParentActivity());
         header.setText(LocaleController.getString(R.string.XtelGhostPreviewInfo));
-        header.setTextSize(13);
+        header.setTextSize(12);
         header.setGravity(Gravity.START);
-        header.setPadding(AndroidUtilities.dp(16), AndroidUtilities.dp(6), AndroidUtilities.dp(16), AndroidUtilities.dp(8));
+        header.setLineSpacing(AndroidUtilities.dp(2), 1f);
+        header.setPadding(AndroidUtilities.dp(20), AndroidUtilities.dp(2), AndroidUtilities.dp(20), AndroidUtilities.dp(10));
         header.setTextColor(Theme.getColor(Theme.key_dialogTextGray2));
 
         final LinearLayout rows = new LinearLayout(fragment.getParentActivity());
@@ -186,7 +194,7 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
             final TextView empty = new TextView(fragment.getParentActivity());
             empty.setText(LocaleController.getString(R.string.XtelGhostPreviewEmpty));
             empty.setTextSize(14);
-            empty.setPadding(AndroidUtilities.dp(16), AndroidUtilities.dp(12), AndroidUtilities.dp(16), AndroidUtilities.dp(12));
+            empty.setPadding(AndroidUtilities.dp(20), AndroidUtilities.dp(12), AndroidUtilities.dp(20), AndroidUtilities.dp(12));
             empty.setTextColor(Theme.getColor(Theme.key_dialogTextBlack));
             rows.addView(empty, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
         } else {
@@ -200,19 +208,35 @@ public class XtelGhostPreview implements NotificationCenter.NotificationCenterDe
                             : "";
                 }
 
+                // one line per message: the sender in bold, the text after it, the time on the right
+                // of the same block - the two stacked text views of the first version read as a log
+                final SpannableStringBuilder line = new SpannableStringBuilder();
+                if (sender != null && sender.length() > 0) {
+                    line.append(sender).append(": ");
+                    line.setSpan(new StyleSpan(Typeface.BOLD), 0, line.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                }
+                line.append(text == null ? "" : text);
+
                 final TextView rowText = new TextView(fragment.getParentActivity());
-                rowText.setText(sender + ": " + (text == null ? "" : text));
+                rowText.setText(line);
                 rowText.setTextSize(14);
-                rowText.setPadding(AndroidUtilities.dp(16), AndroidUtilities.dp(5), AndroidUtilities.dp(16), AndroidUtilities.dp(5));
+                rowText.setLineSpacing(AndroidUtilities.dp(2), 1f);
+                rowText.setMaxLines(4);
+                rowText.setEllipsize(TextUtils.TruncateAt.END);
                 rowText.setTextColor(Theme.getColor(Theme.key_dialogTextBlack));
-                rows.addView(rowText, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
 
                 final TextView time = new TextView(fragment.getParentActivity());
-                time.setText(LocaleController.formatDateChat(messageObject.messageOwner.date));
-                time.setTextSize(12);
-                time.setPadding(AndroidUtilities.dp(16), 0, AndroidUtilities.dp(16), AndroidUtilities.dp(7));
+                time.setText(LocaleController.stringForMessageListDate(messageObject.messageOwner.date));
+                time.setTextSize(11);
+                time.setPadding(AndroidUtilities.dp(8), AndroidUtilities.dp(2), 0, 0);
                 time.setTextColor(Theme.getColor(Theme.key_dialogTextGray3));
-                rows.addView(time, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+
+                final LinearLayout row = new LinearLayout(fragment.getParentActivity());
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setPadding(AndroidUtilities.dp(20), AndroidUtilities.dp(7), AndroidUtilities.dp(20), AndroidUtilities.dp(7));
+                row.addView(rowText, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f));
+                row.addView(time, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT));
+                rows.addView(row, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
             }
         }
 

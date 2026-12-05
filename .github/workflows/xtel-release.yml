@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: merged v2 directive - the com.xtel foundation compiled in and the read guard on the preview after xtel-54
+# build marker: stage 38 - the eight defects of the xtel-55 review (three-dot crash, top bar line, one-line rows, folder strip)
 
 on:
   workflow_dispatch:

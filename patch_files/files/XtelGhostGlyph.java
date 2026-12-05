@@ -12,14 +12,17 @@ import android.graphics.drawable.Drawable;
 import org.telegram.messenger.AndroidUtilities;
 
 /**
- * Xtel item 10: the 20dp ghost glyph of the top bar, drawn left of the magnifier while Ghost Mode
- * is on. It is a small shape of its own, so the app needs no new image file and the glyph follows
- * the brand pink in both the light and the dark theme.
+ * Xtel item 10: the Ghost Mode badge of the top bar, drawn 96dp from the right edge while Ghost Mode
+ * is on.
  *
- * <p>The drawable is centred in its bounds at exactly 20dp, so the button around it can be as large
- * as a touch target (44dp) without drawing a larger ghost.</p>
+ * <p>It is a small pink disc with a white ghost on it, so the state is readable at a glance on a
+ * white or a dark bar and it can never be mistaken for the magnifier. The drawable is centred in its
+ * bounds at exactly 20dp, so the button around it can be as large as a touch target (40dp) without
+ * drawing a larger badge.</p>
  */
 public class XtelGhostGlyph extends Drawable {
+
+    private static final int PINK = 0xffe91e78;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
@@ -27,8 +30,17 @@ public class XtelGhostGlyph extends Drawable {
     private int alpha = 255;
 
     public XtelGhostGlyph(Context context) {
-        paint.setColor(0xffe91e78);
         sizePx = AndroidUtilities.dp(20);
+    }
+
+    @Override
+    public int getIntrinsicWidth() {
+        return sizePx;
+    }
+
+    @Override
+    public int getIntrinsicHeight() {
+        return sizePx;
     }
 
     @Override
@@ -38,29 +50,40 @@ public class XtelGhostGlyph extends Drawable {
         if (size <= 0) {
             return;
         }
-        final float left = bounds.exactCenterX() - size / 2f;
-        final float top = bounds.exactCenterY() - size / 2f;
-        final float right = left + size;
-        final float bottom = top + size;
-        final float radius = size * 0.5f;
+        final float cx = bounds.exactCenterX();
+        final float cy = bounds.exactCenterY();
+        final float radius = size / 2f;
 
-        path.rewind();
-        // a rounded head, straight sides and a wavy skirt at the bottom
-        path.addCircle(left + radius, top + radius, radius, Path.Direction.CW);
-        path.addRect(left, top + radius, right, bottom - size * 0.2f, Path.Direction.CW);
-        path.moveTo(left, bottom - size * 0.2f);
-        path.quadTo(left + size * 0.25f, bottom, left + size * 0.5f, bottom - size * 0.12f);
-        path.quadTo(left + size * 0.75f, bottom - size * 0.24f, right, bottom - size * 0.2f);
-        path.close();
-
+        // the disc: a soft pink ring first, so the badge sits lightly on the bar, then the disc itself
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(PINK);
+        paint.setAlpha((int) (alpha * 0.16f));
+        canvas.drawCircle(cx, cy, radius, paint);
         paint.setAlpha(alpha);
-        paint.setColor(0xffe91e78);
+        canvas.drawCircle(cx, cy, radius * 0.84f, paint);
+
+        // a white ghost inside the disc: rounded head, straight sides, a wavy skirt
+        final float g = size * 0.52f;
+        final float left = cx - g / 2f;
+        final float top = cy - g / 2f + g * 0.04f;
+        final float right = left + g;
+        final float bottom = top + g;
+        path.rewind();
+        path.addCircle(left + g / 2f, top + g / 2f, g / 2f, Path.Direction.CW);
+        path.addRect(left, top + g / 2f, right, bottom - g * 0.2f, Path.Direction.CW);
+        path.moveTo(left, bottom - g * 0.2f);
+        path.quadTo(left + g * 0.25f, bottom, left + g * 0.5f, bottom - g * 0.12f);
+        path.quadTo(left + g * 0.75f, bottom - g * 0.24f, right, bottom - g * 0.2f);
+        path.close();
+        paint.setColor(0xFFFFFFFF);
+        paint.setAlpha(alpha);
         canvas.drawPath(path, paint);
 
-        // two eyes, so the shape reads as a ghost and not a blob
-        paint.setColor(0xffffffff);
-        canvas.drawCircle(left + size * 0.36f, top + size * 0.42f, size * 0.1f, paint);
-        canvas.drawCircle(left + size * 0.64f, top + size * 0.42f, size * 0.1f, paint);
+        // two pink eyes inside the white shape
+        paint.setColor(PINK);
+        paint.setAlpha(alpha);
+        canvas.drawCircle(cx - g * 0.17f, cy - g * 0.06f, g * 0.075f, paint);
+        canvas.drawCircle(cx + g * 0.17f, cy - g * 0.06f, g * 0.075f, paint);
     }
 
     @Override

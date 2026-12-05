@@ -23,16 +23,18 @@ import java.util.HashMap;
  * <ul>
  *     <li>top bar: 56dp high, the three-line, magnifier and three-dot icons are 24dp and their
  *     centre sits 28dp under the top of the bar (so all three share one line), the app name starts
- *     16dp after the touch area of the three-line button and is 20sp. The name is never replaced by a
- *     connection status: the status is only the small Xtel spinner/shield next to it (item 12), and
- *     the ghost glyph is 20dp, left of the magnifier, only while Ghost Mode is on - a tap turns it
- *     off with a 200ms fade and scale.</li>
- *     <li>folder strip: 44dp high. A folder with a name draws a 20dp glyph, 10dp of padding on each
- *     side and a 6dp gap to the 13sp name. A strip of glyphs draws each folder 44dp wide, so eight
- *     folders fit a 6-inch phone without scrolling. The selected folder is marked by a 3dp rounded
- *     pink line under it, which moves smoothly. In the glyph strip the name of the open folder is
- *     written next to the app name: 8dp gap, 11sp, the secondary text colour, on the app name's
- *     baseline, faded when another folder is picked.</li>
+ *     16dp after the 48dp touch area of the three-line button and is 20sp. The name is never replaced
+ *     by a connection status: the status is only the small Xtel spinner/shield next to it (item 12),
+ *     and the ghost badge is 20dp, 96dp from the right edge so it never covers the magnifier, only
+ *     while Ghost Mode is on - a tap turns it off with a 200ms fade and scale. While the search field
+ *     is open the three-line button leaves that corner entirely (item 11).</li>
+ *     <li>folder strip: 40dp high. A folder with a name draws an 18dp glyph, 8dp of padding on each
+ *     side and a 4dp gap to the 13sp name. A strip of glyphs draws each folder 36dp wide and keeps
+ *     its unread count as a small dot on the glyph, so eleven folders fit a 6-inch phone without
+ *     scrolling. The selected folder is marked by a 3dp rounded pink line under it, which moves
+ *     smoothly. In the glyph strip the name of the open folder is written next to the app name: 8dp
+ *     gap, 11sp, the secondary text colour, on the app name's baseline, faded when another folder is
+ *     picked.</li>
  * </ul>
  *
  * <p>The chat order is stored per folder. The default is "most visited and last seen": pinned chats
@@ -56,8 +58,14 @@ public class XtelChatsScreen {
     /** the three-line, magnifier and three-dot icons are 24dp, centred 28dp under the top of the bar */
     public static final int TOP_BAR_ICON_DP = 24;
     public static final int TOP_BAR_ICON_CENTER_DP = 28;
-    /** the app name starts 16dp after the touch area of the three-line button */
+    /** the app name starts 16dp after the 48dp touch area of the three-line button */
     public static final int TOP_BAR_NAME_START_DP = 16;
+    /** the three-line button is 48dp wide, so the title starts at 64dp from the left edge */
+    public static final int TOP_BAR_NAME_LEFT_DP = 48 + TOP_BAR_NAME_START_DP;
+    /** Telegram starts a title at 18dp when the screen has no back button (the offset we replace) */
+    public static final int TOP_BAR_TEXT_LEFT_DP = 18;
+    /** the ghost glyph sits 96dp from the right edge, clear of the magnifier's 48dp touch area */
+    public static final int TOP_BAR_GHOST_RIGHT_DP = 96;
     /** the app name is 20sp (Telegram's own portrait title size) */
     public static final int TOP_BAR_NAME_SP = 20;
     /** the ghost glyph left of the magnifier, only while Ghost Mode is on */
@@ -69,18 +77,21 @@ public class XtelChatsScreen {
      * folder strip (item 13)
      * ---------------------------------------------------------------- */
 
-    /** the strip is 44dp high */
-    public static final int FOLDER_STRIP_DP = 44;
-    /** a named folder: a 20dp glyph and 10dp of padding on each side */
-    public static final int FOLDER_ICON_DP = 20;
-    public static final int FOLDER_PADDING_DP = 10;
-    /** the 6dp gap between the glyph and the 13sp name */
-    public static final int FOLDER_ICON_GAP_DP = 6;
+    /** the strip is 40dp high */
+    public static final int FOLDER_STRIP_DP = 40;
+    /** a named folder: an 18dp glyph and 8dp of padding on each side */
+    public static final int FOLDER_ICON_DP = 18;
+    public static final int FOLDER_PADDING_DP = 8;
+    /** the 4dp gap between the glyph and the 13sp name */
+    public static final int FOLDER_ICON_GAP_DP = 4;
     public static final int FOLDER_NAME_SP = 13;
     /** the selected folder is marked by a 3dp rounded pink line under it */
     public static final int FOLDER_SELECTION_DP = 3;
-    /** a glyph-only folder is 44dp wide, so eight of them fit a 6-inch phone */
-    public static final int FOLDER_ICON_ONLY_DP = 44;
+    /**
+     * A glyph-only folder is 36dp wide and keeps its unread count as a small dot on the glyph instead
+     * of a pill beside it, so eleven folders fit one 6-inch phone row without scrolling.
+     */
+    public static final int FOLDER_ICON_ONLY_DP = 36;
     /** the open folder's name next to the app name: 8dp gap, 11sp, secondary colour */
     public static final int TOP_BAR_FOLDER_NAME_GAP_DP = 8;
     public static final int TOP_BAR_FOLDER_NAME_SP = 11;
@@ -91,6 +102,8 @@ public class XtelChatsScreen {
 
     /** item 4: the eye of the list row, 20dp, in the middle of the row at its end */
     public static final int LIST_EYE_DP = 20;
+    /** item 4: the eye draws 20dp but takes a 30dp touch area, so it is easy to hit */
+    public static final int LIST_EYE_TOUCH_DP = 30;
     /** item 4: the list eye previews the last five accessible messages */
     public static final int LIST_PREVIEW_MESSAGES = 5;
 

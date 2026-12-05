@@ -1952,6 +1952,256 @@ replace_exact(FILTER_TABS,
 print("ok  item 13: the 44dp folder strip with a 3dp pink line under the selected folder")
 
 
+# 35. stage 38: the owner's review of xtel-55. Eight defects, all in the main chats screen:
+#     (1) the three-dot menu closed the app - ItemOptions.getLinearLayout() is null unless the host
+#         is a swipe-back sheet, so the switch rows are added through addView() now;
+#     (2) the three-line button sat half a status bar above the magnifier and the dots - it is
+#         anchored to the bottom of the bar now, where those icons are;
+#     (3) the wordmark started at the left edge - the title starts 64dp in, after the button;
+#     (4) the hairlines between the chats are back, and the row reads as one line: the time is on the
+#         title's line, the unread counter moved under it, the bot "Open" pill and the little media
+#         thumbnails left of the avatar are gone (there is no last-message line any more);
+#     (5) the row's eye is a thin secondary-colour glyph with a 30dp touch area, pink while pressed;
+#     (6) the Ghost Mode badge is a pink disc with a white ghost, 96dp from the right edge, so it
+#         never covers the magnifier;
+#     (7) the folder strip is 40dp high with 18dp glyphs and 8dp of padding, a glyph-only folder is
+#         36dp wide and shows its count as a dot, so eleven folders fit one row;
+#     (8) the search field owns the top-left corner: the three-line button leaves it when the field
+#         opens, from the search animation itself, so no search box slides over it.
+replace_exact(DIALOGS,
+              "        actionBar.addView(xtelMenuItem, org.telegram.ui.Components.LayoutHelper.createFrame(48, 48, (android.view.Gravity.LEFT | android.view.Gravity.CENTER_VERTICAL), 2f, 0f, 0f, 0f));\n",
+              "        // Xtel item 10: the three-line button is anchored to the bottom of the bar, exactly where the\n"
+              "        // magnifier and the three dots sit. A centred child is laid out in the bar's full height,\n"
+              "        // which includes the status bar, so it ended up half a status bar too high.\n"
+              "        actionBar.addView(xtelMenuItem, org.telegram.ui.Components.LayoutHelper.createFrame(48, 48, (android.view.Gravity.LEFT | android.view.Gravity.BOTTOM), 2f, 0f, 0f, 4f));\n"
+              "        // Xtel item 10: the wordmark starts 16dp after the button's touch area instead of at the\n"
+              "        // 18dp Telegram uses when there is no back button, so it can never sit on the three lines\n"
+              "        actionBar.setAdditionalTextLeft(AndroidUtilities.dp(org.telegram.messenger.XtelChatsScreen.TOP_BAR_NAME_LEFT_DP\n"
+              "                - org.telegram.messenger.XtelChatsScreen.TOP_BAR_TEXT_LEFT_DP));\n")
+print("ok  item 10: the three-line button shares the menu's line and the wordmark starts after it")
+
+replace_exact(DIALOGS,
+              "        animatorSearchVisible.setValue(show, animated);\n"
+              "\n"
+              "        if (!show) {\n"
+              "            updateSpeedItem(false);\n",
+              "        animatorSearchVisible.setValue(show, animated);\n"
+              "        // Xtel item 11: the field owns the top-left corner while it is open, so the Xtel button\n"
+              "        // leaves it. Reading it from the search animation itself covers the magnifier, a swipe\n"
+              "        // and the back key alike.\n"
+              "        xtelSetMenuButtonHidden(show);\n"
+              "\n"
+              "        if (!show) {\n"
+              "            updateSpeedItem(false);\n")
+replace_exact(DIALOGS,
+              "                if (xtelMenuButton != null && xtelMenuButton.getVisibility() == View.VISIBLE) {\n"
+              "                    xtelMenuButton.setEnabled(!visible);\n"
+              "                    xtelMenuButton.animate()\n"
+              "                            .alpha(visible ? 0f : 1f)\n"
+              "                            .scaleX(visible ? 0.86f : 1f)\n"
+              "                            .scaleY(visible ? 0.86f : 1f)\n"
+              "                            .setDuration(180)\n"
+              "                            .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)\n"
+              "                            .start();\n"
+              "                }\n",
+              "                xtelSetMenuButtonHidden(visible);\n")
+replace_exact(DIALOGS,
+              "    /** Xtel item 10: shows the ghost glyph only while Ghost Mode is on; fading and scaling in 200ms */\n",
+              "    /**\n"
+              "     * Xtel item 11: while the search field is open the top-left corner belongs to the field, so the\n"
+              "     * three-line button fades and shrinks away (150ms) and stops taking touches; it comes back\n"
+              "     * when the field closes. Nothing else moves, so the field never covers it.\n"
+              "     */\n"
+              "    private void xtelSetMenuButtonHidden(boolean hidden) {\n"
+              "        if (xtelMenuButton == null || onlySelect) {\n"
+              "            return;\n"
+              "        }\n"
+              "        xtelMenuButton.animate().cancel();\n"
+              "        xtelMenuButton.setEnabled(!hidden);\n"
+              "        if (hidden) {\n"
+              "            xtelMenuButton.animate().alpha(0f).scaleX(0.86f).scaleY(0.86f).setDuration(150)\n"
+              "                    .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)\n"
+              "                    .withEndAction(() -> {\n"
+              "                        if (xtelMenuButton != null) {\n"
+              "                            xtelMenuButton.setVisibility(View.GONE);\n"
+              "                        }\n"
+              "                    }).start();\n"
+              "        } else {\n"
+              "            xtelMenuButton.setVisibility(View.VISIBLE);\n"
+              "            xtelMenuButton.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(150)\n"
+              "                    .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).start();\n"
+              "        }\n"
+              "    }\n\n"
+              "    /** Xtel item 10: shows the ghost glyph only while Ghost Mode is on; fading and scaling in 200ms */\n")
+print("ok  item 11: the search field hides the three-line button instead of sliding over it")
+
+replace_exact(DIALOGS,
+              "        actionBar.addView(xtelGhostButton, org.telegram.ui.Components.LayoutHelper.createFrame(44, 44, android.view.Gravity.RIGHT | android.view.Gravity.CENTER_VERTICAL, 0f, 0f, 48f, 0f));\n",
+              "        // Xtel item 10: 96dp from the right edge - the magnifier and the three dots own the first\n"
+              "        // 96dp of the menu - and on the menu icons' own line, so the badge can never cover the\n"
+              "        // magnifier (its 48dp touch area starts where this one ends).\n"
+              "        actionBar.addView(xtelGhostButton, org.telegram.ui.Components.LayoutHelper.createFrame(40, 40, android.view.Gravity.RIGHT | android.view.Gravity.BOTTOM, 0f, 0f,\n"
+              "                org.telegram.messenger.XtelChatsScreen.TOP_BAR_GHOST_RIGHT_DP, 8f));\n")
+print("ok  item 10: the Ghost Mode badge sits left of the magnifier on its own line")
+
+# item 10: the switch rows of the menu. ItemOptions has a LinearLayout only for a swipe-back host;
+# every other menu keeps its rows in lastLayout, so getLinearLayout() returned null and the three-dot
+# menu of the chats screen closed the app as soon as it was opened. addView() picks the right host.
+replace_exact(DIALOGS,
+              "        io.getLinearLayout().addView(row, org.telegram.ui.Components.LayoutHelper.createLinear(org.telegram.ui.Components.LayoutHelper.MATCH_PARENT, org.telegram.ui.Components.LayoutHelper.WRAP_CONTENT));\n",
+              "        // item 10: addView() adds the row to whichever container this menu really uses - a plain\n"
+              "        // popup has no linearLayout, and reaching for it crashed the app when the menu opened\n"
+              "        io.addView(row);\n")
+print("ok  item 10: the menu rows no longer crash the three-dot menu")
+
+# item 4: the bot "Open" pill is drawn at the row's end, exactly where the preview eye is, and with no
+# last-message line it floats on its own. The row itself opens the bot, so the pill goes with the line.
+replace_exact(DIALOG_CELL,
+              "        } else if (allowBotOpenButton && !isFolderCell() && !isForumCell() && !isDialogFolder() && UserObject.isBot(user) && user.bot_has_main_app) {\n",
+              "        } else if (allowBotOpenButton && !XtelChatsScreen.listStyleOn(currentAccount) && !isFolderCell() && !isForumCell() && !isDialogFolder() && UserObject.isBot(user) && user.bot_has_main_app) {\n")
+# item 4: the small media preview (a photo, or a play mark for a video) sat left of the avatar so the
+# last-message line could name the media. There is no line any more, so the mark is dropped.
+replace_exact(DIALOG_CELL,
+              "            if (thumbsCount > 0 && updateHelper.typingProgres != 1f) {\n",
+              "            // item 4: without a last-message line the little photo/video mark that sat beside the\n"
+              "            // avatar has nothing to belong to, so the list style no longer draws it\n"
+              "            if (thumbsCount > 0 && updateHelper.typingProgres != 1f && !XtelChatsScreen.listStyleOn(currentAccount)) {\n")
+replace_exact(DIALOG_CELL,
+              "            xtelPreviewRect.setEmpty();\n"
+              "            if (XtelChatsScreen.listStyleOn(currentAccount)) {\n"
+              "                final int xtelEyeSize = dp(XtelChatsScreen.LIST_EYE_DP);\n"
+              "                final int xtelEyeLeft = LocaleController.isRTL\n"
+              "                        ? dp(14)\n"
+              "                        : getMeasuredWidth() - dp(14) - xtelEyeSize;\n"
+              "                final int xtelEyeTop = (getMeasuredHeight() - xtelEyeSize) / 2;\n"
+              "                xtelPreviewRect.set(xtelEyeLeft, xtelEyeTop, xtelEyeLeft + xtelEyeSize, xtelEyeTop + xtelEyeSize);\n"
+              "                xtelPreviewGlyph.setAlpha(isPressed() ? 255 : 180);\n"
+              "                xtelPreviewGlyph.setBounds(xtelEyeLeft, xtelEyeTop, xtelEyeLeft + xtelEyeSize, xtelEyeTop + xtelEyeSize);\n"
+              "                xtelPreviewGlyph.draw(canvas);\n"
+              "            }\n",
+              "            xtelPreviewRect.setEmpty();\n"
+              "            if (XtelChatsScreen.listStyleOn(currentAccount)) {\n"
+              "                final int xtelEyeSize = dp(XtelChatsScreen.LIST_EYE_DP);\n"
+              "                final int xtelEyeMargin = dp(12);\n"
+              "                final int xtelEyeLeft = LocaleController.isRTL\n"
+              "                        ? xtelEyeMargin\n"
+              "                        : getMeasuredWidth() - xtelEyeMargin - xtelEyeSize;\n"
+              "                final int xtelEyeTop = (getMeasuredHeight() - xtelEyeSize) / 2;\n"
+              "                // item 4: the glyph stays 20dp, the touch area is 30dp, so the row looks light\n"
+              "                // and the eye is still easy to hit\n"
+              "                final int xtelTouch = dp(XtelChatsScreen.LIST_EYE_TOUCH_DP);\n"
+              "                xtelPreviewRect.set(\n"
+              "                        xtelEyeLeft + xtelEyeSize / 2 - xtelTouch / 2,\n"
+              "                        xtelEyeTop + xtelEyeSize / 2 - xtelTouch / 2,\n"
+              "                        xtelEyeLeft + xtelEyeSize / 2 + xtelTouch / 2,\n"
+              "                        xtelEyeTop + xtelEyeSize / 2 + xtelTouch / 2);\n"
+              "                xtelPreviewGlyph.setAlpha(isPressed() ? 255 : 200);\n"
+              "                xtelPreviewGlyph.setActive(isPressed());\n"
+              "                xtelPreviewGlyph.setBounds(xtelEyeLeft, xtelEyeTop, xtelEyeLeft + xtelEyeSize, xtelEyeTop + xtelEyeSize);\n"
+              "                xtelPreviewGlyph.draw(canvas);\n"
+              "\n"
+              "                // item 4: one line of text - the clock shares the title's line and the unread\n"
+              "                // counter moves under it, 6dp above the bottom edge, so the divider is the only\n"
+              "                // thing separating two chats\n"
+              "                if (timeLayout != null) {\n"
+              "                    timeTop = (getMeasuredHeight() - timeLayout.getHeight()) / 2 - dp(1);\n"
+              "                    checkDrawTop = timeTop;\n"
+              "                }\n"
+              "                countTop = getMeasuredHeight() - dp(21) - dp(6);\n"
+              "            }\n")
+# item 4: the pin of a pinned chat is drawn to the left of the clock by moving the clock 20dp in;
+# with the clock on the title's line that would push it under the eye, so the row keeps its pinned
+# tint and drops only the little pin next to the clock.
+replace_exact(DIALOG_CELL,
+              "                canvas.translate(timeLeft, timeTop);\n"
+              "\n"
+              "                final TextPaint timeTextPaint = getTimeTextPaint();\n"
+              "                if (getIsPinned()) {\n",
+              "                canvas.translate(timeLeft, timeTop);\n"
+              "\n"
+              "                final TextPaint timeTextPaint = getTimeTextPaint();\n"
+              "                if (getIsPinned() && !XtelChatsScreen.listStyleOn(currentAccount)) {\n")
+print("ok  item 4: one-line chat rows with a divider, no bot pill and no media mark")
+
+# item 4: Telegram switched the hairlines of the chat list off (its own `useSeparator = false`).
+# They are back for the Xtel list: they start at the title, which is what makes a long list readable.
+replace_exact("TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java",
+              "                    cell.useSeparator = false; // nextDialog != null;\n"
+              "                    cell.fullSeparator = false; // dialog.pinned && nextDialog != null && !nextDialog.pinned;\n",
+              "                    // Xtel item 4: the hairlines between the chats are back - Telegram turned\n"
+              "                    // them off itself, which left a long list of rows running together. The line\n"
+              "                    // starts at the title and a pinned row keeps a full line under it.\n"
+              "                    cell.useSeparator = nextDialog != null;\n"
+              "                    cell.fullSeparator = nextDialog != null && dialog.pinned && !nextDialog.pinned;\n")
+print("ok  item 4: the hairlines between the chats are back")
+
+# item 13: a glyph-only folder is 36dp wide and shows its unread count as a dot on the glyph, so a
+# phone with ten or eleven folders keeps a single row; the named tabs get 18dp glyphs and 8dp padding.
+replace_exact(FILTER_TABS,
+              "            width += counterResultWidth;\n"
+              "\n"
+              "            return Math.max(dp(16), width);\n",
+              "            // Xtel item 13: a glyph-only folder is 36dp wide - its count is a dot on the glyph,\n"
+              "            // not a pill beside it, so ten or eleven folders still fit one row\n"
+              "            if (!xtelIconOnly) {\n"
+              "                width += counterResultWidth;\n"
+              "            }\n"
+              "\n"
+              "            return Math.max(dp(xtelIconOnly ? org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_ONLY_DP : 16), width);\n")
+replace_exact(FILTER_TABS,
+              "                width += dp(10) + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_DP)\n"
+              "                        + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_GAP_DP) + dp(10);\n",
+              "                width += dp(org.telegram.messenger.XtelChatsScreen.FOLDER_PADDING_DP)\n"
+              "                        + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_DP)\n"
+              "                        + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_GAP_DP)\n"
+              "                        + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_PADDING_DP);\n")
+replace_exact(FILTER_TABS,
+              "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(10) + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_DP) + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_GAP_DP) : 0;\n",
+              "            final int xtelIconSpace = currentTab.iconRes != 0 ? dp(org.telegram.messenger.XtelChatsScreen.FOLDER_PADDING_DP) + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_DP) + dp(org.telegram.messenger.XtelChatsScreen.FOLDER_ICON_GAP_DP) : 0;\n",
+              count=2)
+replace_exact(FILTER_TABS,
+              "    private final android.graphics.Paint xtelSelectionPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);\n",
+              "    private final android.graphics.Paint xtelSelectionPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);\n"
+              "    /** Xtel item 13: the unread dot of a glyph-only folder */\n"
+              "    private final android.graphics.Paint xtelCountDotPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);\n")
+replace_exact(FILTER_TABS,
+              "            tabWidth = currentTab.getXtelTitleWidth() + xtelIconSpace + ((countWidth != 0 && !animateCounterRemove) ? countWidth + dp(-2 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n",
+              "            // Xtel item 13: a glyph-only tab never reserves room for a counter pill\n"
+              "            tabWidth = currentTab.getXtelTitleWidth() + xtelIconSpace + (!currentTab.xtelIconOnly && (countWidth != 0 && !animateCounterRemove) ? countWidth + dp(-2 * (counterText != null ? 1.0f : editingStartAnimationProgress)) : 0);\n")
+replace_exact(FILTER_TABS,
+              "                    final int xtelIconY = (getMeasuredHeight() - xtelIconSize) / 2;\n"
+              "                    xtelIconDrawable.setBounds(xtelIconX, xtelIconY, xtelIconX + xtelIconSize, xtelIconY + xtelIconSize);\n"
+              "                    xtelIconDrawable.draw(canvas);\n",
+              "                    final int xtelIconY = (getMeasuredHeight() - xtelIconSize) / 2;\n"
+              "                    xtelIconDrawable.setBounds(xtelIconX, xtelIconY, xtelIconX + xtelIconSize, xtelIconY + xtelIconSize);\n"
+              "                    xtelIconDrawable.draw(canvas);\n"
+              "                    if (currentTab.xtelIconOnly && currentTab.counter > 0 && !showRemove) {\n"
+              "                        // item 13: one small pink dot instead of a counter pill, so the glyph\n"
+              "                        // strip needs no extra width per folder\n"
+              "                        xtelCountDotPaint.setColor(0xffe91e78);\n"
+              "                        xtelCountDotPaint.setAlpha(textPaint.getAlpha());\n"
+              "                        canvas.drawCircle(xtelIconX + xtelIconSize - dp(1), xtelIconY + dp(1), dp(2.6f), xtelCountDotPaint);\n"
+              "                    }\n")
+replace_exact(FILTER_TABS,
+              "            if (animateCounterEnter || counterText != null || showRemove && (isEditing || editingStartAnimationProgress != 0)) {\n",
+              "            // item 13: a glyph-only folder draws its count as the dot above, not as a pill; the\n"
+              "            // delete button of folder editing still needs the pill block, which is why it stays\n"
+              "            if ((animateCounterEnter || counterText != null || showRemove && (isEditing || editingStartAnimationProgress != 0))\n"
+              "                    && (!currentTab.xtelIconOnly || showRemove)) {\n")
+print("ok  item 13: 36dp glyph folders with a unread dot and 18dp glyphs")
+
+# item 4: the hairline starts under the title, not under the avatar, and the wordmark is measured
+# against a right margin wide enough for the ghost badge, so an open folder's long name ellipsizes
+# instead of running under the magnifier.
+replace_exact(DIALOG_CELL,
+              "                left = dp(messagePaddingStart);\n",
+              "                left = dp(messagePaddingStart + (XtelChatsScreen.listStyleOn(currentAccount) ? 4 : 0));\n")
+replace_exact(DIALOGS,
+              "        actionBar.setAdditionalTextLeft(AndroidUtilities.dp(org.telegram.messenger.XtelChatsScreen.TOP_BAR_NAME_LEFT_DP\n",
+              "        actionBar.setTitleRightMargin(AndroidUtilities.dp(48));\n"
+              "        actionBar.setAdditionalTextLeft(AndroidUtilities.dp(org.telegram.messenger.XtelChatsScreen.TOP_BAR_NAME_LEFT_DP\n")
+print("ok  item 4: the divider starts under the title and the title stays clear of the icons")
+
 print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")
 print("ok  B5: full-width messages with an Xtel Settings switch")
