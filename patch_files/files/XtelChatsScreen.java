@@ -91,7 +91,7 @@ public class XtelChatsScreen {
      * A glyph-only folder is 36dp wide and keeps its unread count as a small dot on the glyph instead
      * of a pill beside it, so eleven folders fit one 6-inch phone row without scrolling.
      */
-    public static final int FOLDER_ICON_ONLY_DP = 36;
+    public static final int FOLDER_ICON_ONLY_DP = 32;
     /** the open folder's name next to the app name: 8dp gap, 11sp, secondary colour */
     public static final int TOP_BAR_FOLDER_NAME_GAP_DP = 8;
     public static final int TOP_BAR_FOLDER_NAME_SP = 11;

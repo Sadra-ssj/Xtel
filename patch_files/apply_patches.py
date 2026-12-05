@@ -2211,9 +2211,14 @@ replace_exact(FILTER_TABS,
               "                    if (currentTab.xtelIconOnly && currentTab.counter > 0 && !showRemove) {\n"
               "                        // item 13: one small pink dot instead of a counter pill, so the glyph\n"
               "                        // strip needs no extra width per folder\n"
+              "                        // Xtel item 13: a tiny number under the glyph instead of a dot, so the unread\n"
+              "                        // count stays readable without widening the strip\n"
               "                        xtelCountDotPaint.setColor(0xffe91e78);\n"
               "                        xtelCountDotPaint.setAlpha(textPaint.getAlpha());\n"
-              "                        canvas.drawCircle(xtelIconX + xtelIconSize - dp(1), xtelIconY + dp(1), dp(2.6f), xtelCountDotPaint);\n"
+              "                        xtelCountDotPaint.setTextSize(dp(7f));\n"
+              "                        xtelCountDotPaint.setTextAlign(android.graphics.Paint.Align.CENTER);\n"
+              "                        xtelCountDotPaint.setFakeBoldText(true);\n"
+              "                        canvas.drawText(String.valueOf(currentTab.counter), xtelIconX + xtelIconSize / 2f, xtelIconY + xtelIconSize + dp(7f), xtelCountDotPaint);\n"
               "                    }\n")
 replace_exact(FILTER_TABS,
               "            if (animateCounterEnter || counterText != null || showRemove && (isEditing || editingStartAnimationProgress != 0)) {\n",
@@ -2239,4 +2244,19 @@ print("ok  B4: Select All action")
 print("ok  B7: default icon alias made explicit")
 print("ok  B5: full-width messages with an Xtel Settings switch")
 print("ok  B8: ready-made chat folders")
+# 36. stage 40: keep the Xtel brand visible while stories are collapsed/expanded - the stories cell
+#     no longer replaces its title with "Updating/Connecting..." text, and the folder title/ghost
+#     glyph are refreshed whenever the stories view is redrawn.
+DIALOG_STORIES = "TMessagesProj/src/main/java/org/telegram/ui/Stories/DialogStoriesCell.java"
+replace_exact(DIALOG_STORIES,
+              "                titleView.setText(textToSet, !LocaleController.isRTL);\n",
+              "                // Xtel: the status is already shown as a glyph in the action bar, so the stories\n"
+              "                // cell keeps the current title instead of the \"Updating...\" text\n"
+              "                titleView.setText(currentTitle, !LocaleController.isRTL);\n")
+replace_exact(DIALOGS,
+              "        containersAlpha *= (1f - factorSearch);\n",
+              "        // Xtel: keep the folder name and the ghost glyph in step with the stories view\n"
+              "        updateXtelFolderTitle();\n"
+              "        containersAlpha *= (1f - factorSearch);\n")
+print("ok  stage 40: stories keep the Xtel title and the folder title stays in sync")
 print("ALL PATCHES APPLIED")

@@ -1,5 +1,5 @@
 name: Xtel release build
-# build marker: stage 39 - Open button kept small, Ghost migration to XtelSettings, ghost icon toggle
+# build marker: stage 40 - stories keep Xtel title, folder width fit, tiny folder counts, open button kept small
 
 on:
   workflow_dispatch:
