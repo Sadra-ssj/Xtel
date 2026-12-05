@@ -1800,7 +1800,11 @@ replace_exact(DIALOGS,
               "        xtelGhostButton.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_actionBarDefaultSelector), 2));\n"
               "        xtelGhostButton.setContentDescription(LocaleController.getString(R.string.XtelGhostMode));\n"
               "        xtelGhostButton.setOnClickListener(v -> {\n"
-              "            org.telegram.messenger.XtelChatsScreen.setGhostOn(currentAccount, false);\n"
+              "            boolean next = !org.telegram.messenger.XtelChatsScreen.ghostOn(currentAccount);\n"
+              "            org.telegram.messenger.XtelChatsScreen.setGhostOn(currentAccount, next);\n"
+              "            if (xtelGhostButton.getDrawable() instanceof org.telegram.ui.Components.XtelGhostGlyph) {\n"
+              "                ((org.telegram.ui.Components.XtelGhostGlyph) xtelGhostButton.getDrawable()).setActive(next);\n"
+              "            }\n"
               "            updateXtelGhostButton();\n"
               "        });\n"
               "        xtelGhostButton.setVisibility(View.GONE);\n"
@@ -1812,20 +1816,27 @@ replace_exact(DIALOGS,
               "        if (xtelGhostButton == null) {\n"
               "            return;\n"
               "        }\n"
-              "        if (org.telegram.messenger.XtelChatsScreen.ghostOn(currentAccount)) {\n"
-              "            if (xtelGhostButton.getVisibility() != View.VISIBLE) {\n"
-              "                xtelGhostButton.setAlpha(0f);\n"
-              "                xtelGhostButton.setScaleX(0.86f);\n"
-              "                xtelGhostButton.setScaleY(0.86f);\n"
-              "                xtelGhostButton.setVisibility(View.VISIBLE);\n"
+              "        if (!org.telegram.messenger.XtelChatsScreen.ghostIconVisible()) {\n"
+              "            if (xtelGhostButton.getVisibility() == View.VISIBLE) {\n"
+              "                xtelGhostButton.animate().alpha(0f).scaleX(0.86f).scaleY(0.86f).setDuration(200)\n"
+              "                        .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)\n"
+              "                        .withEndAction(() -> xtelGhostButton.setVisibility(View.GONE)).start();\n"
+              "            } else {\n"
+              "                xtelGhostButton.setVisibility(View.GONE);\n"
               "            }\n"
-              "            xtelGhostButton.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(200)\n"
-              "                    .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).start();\n"
-              "        } else if (xtelGhostButton.getVisibility() == View.VISIBLE) {\n"
-              "            xtelGhostButton.animate().alpha(0f).scaleX(0.86f).scaleY(0.86f).setDuration(200)\n"
-              "                    .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)\n"
-              "                    .withEndAction(() -> xtelGhostButton.setVisibility(View.GONE)).start();\n"
+              "            return;\n"
               "        }\n"
+              "        if (xtelGhostButton.getDrawable() instanceof org.telegram.ui.Components.XtelGhostGlyph) {\n"
+              "            ((org.telegram.ui.Components.XtelGhostGlyph) xtelGhostButton.getDrawable()).setActive(org.telegram.messenger.XtelChatsScreen.ghostOn(currentAccount));\n"
+              "        }\n"
+              "        if (xtelGhostButton.getVisibility() != View.VISIBLE) {\n"
+              "            xtelGhostButton.setAlpha(0f);\n"
+              "            xtelGhostButton.setScaleX(0.86f);\n"
+              "            xtelGhostButton.setScaleY(0.86f);\n"
+              "            xtelGhostButton.setVisibility(View.VISIBLE);\n"
+              "        }\n"
+              "        xtelGhostButton.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(200)\n"
+              "                .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).start();\n"
               "    }\n\n"
               "    /** Xtel item 10: one row of the menu with a switch in it - no second page opens */\n"
               "    private void addXtelSwitchRow(org.telegram.ui.Components.ItemOptions io, CharSequence title, boolean checked,\n"
@@ -1889,6 +1900,13 @@ replace_exact(DIALOGS,
               "        });\n"
               "        addXtelSwitchRow(io, getString(R.string.XtelGhostMode), org.telegram.messenger.XtelChatsScreen.ghostOn(currentAccount), checked -> {\n"
               "            org.telegram.messenger.XtelChatsScreen.setGhostOn(currentAccount, checked);\n"
+              "            if (xtelGhostButton != null && xtelGhostButton.getDrawable() instanceof org.telegram.ui.Components.XtelGhostGlyph) {\n"
+              "                ((org.telegram.ui.Components.XtelGhostGlyph) xtelGhostButton.getDrawable()).setActive(checked);\n"
+              "            }\n"
+              "            updateXtelGhostButton();\n"
+              "        });\n"
+              "        addXtelSwitchRow(io, \"Ghost icon\", org.telegram.messenger.XtelChatsScreen.ghostIconVisible(), checked -> {\n"
+              "            com.xtel.core.XtelSettings.setShowGhostIcon(checked);\n"
               "            updateXtelGhostButton();\n"
               "        });\n"
               "        io.addGap();\n"
@@ -2058,7 +2076,7 @@ print("ok  item 10: the menu rows no longer crash the three-dot menu")
 # last-message line it floats on its own. The row itself opens the bot, so the pill goes with the line.
 replace_exact(DIALOG_CELL,
               "        } else if (allowBotOpenButton && !isFolderCell() && !isForumCell() && !isDialogFolder() && UserObject.isBot(user) && user.bot_has_main_app) {\n",
-              "        } else if (allowBotOpenButton && !XtelChatsScreen.listStyleOn(currentAccount) && !isFolderCell() && !isForumCell() && !isDialogFolder() && UserObject.isBot(user) && user.bot_has_main_app) {\n")
+              "        } else if (allowBotOpenButton && !isFolderCell() && !isForumCell() && !isDialogFolder() && UserObject.isBot(user) && user.bot_has_main_app) {\n")
 # item 4: the small media preview (a photo, or a play mark for a video) sat left of the avatar so the
 # last-message line could name the media. There is no line any more, so the mark is dropped.
 replace_exact(DIALOG_CELL,
@@ -2066,6 +2084,21 @@ replace_exact(DIALOG_CELL,
               "            // item 4: without a last-message line the little photo/video mark that sat beside the\n"
               "            // avatar has nothing to belong to, so the list style no longer draws it\n"
               "            if (thumbsCount > 0 && updateHelper.typingProgres != 1f && !XtelChatsScreen.listStyleOn(currentAccount)) {\n")
+
+# item 4: the bot "Open" pill stays, but in the list style it is drawn smaller and to the left of the
+# preview eye so the two never overlap; the row still opens the bot when it is tapped.
+replace_exact(DIALOG_CELL,
+              "            int buttonWidth = (int) (dp(2 * 13) + openButtonText.getCurrentWidth()), p = dp(13);\n",
+              "            final boolean xtelListStyleOpen = XtelChatsScreen.listStyleOn(currentAccount);\n"
+              "            int buttonWidth = (int) (dp(xtelListStyleOpen ? 2 * 9 : 2 * 13) + openButtonText.getCurrentWidth()), p = dp(xtelListStyleOpen ? 9 : 13);\n")
+replace_exact(DIALOG_CELL,
+              "                openButtonRect.set(getMeasuredWidth() - buttonWidth - dp(13), y, getMeasuredWidth() - dp(13), y + dp(28));\n",
+              "                if (xtelListStyleOpen) {\n"
+              "                    final int xtelEyeGap = dp(XtelChatsScreen.LIST_EYE_DP + 14);\n"
+              "                    openButtonRect.set(getMeasuredWidth() - buttonWidth - dp(13) - xtelEyeGap, y, getMeasuredWidth() - dp(13) - xtelEyeGap, y + dp(24));\n"
+              "                } else {\n"
+              "                    openButtonRect.set(getMeasuredWidth() - buttonWidth - dp(13), y, getMeasuredWidth() - dp(13), y + dp(28));\n"
+              "                }\n")
 replace_exact(DIALOG_CELL,
               "            xtelPreviewRect.setEmpty();\n"
               "            if (XtelChatsScreen.listStyleOn(currentAccount)) {\n"

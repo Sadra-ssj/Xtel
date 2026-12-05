@@ -28,9 +28,18 @@ public class XtelGhostGlyph extends Drawable {
     private final Path path = new Path();
     private final int sizePx;
     private int alpha = 255;
+    private boolean active;
 
     public XtelGhostGlyph(Context context) {
         sizePx = AndroidUtilities.dp(20);
+    }
+
+    /** pink eyes while Ghost Mode is on, black eyes while it is off */
+    public void setActive(boolean active) {
+        if (this.active != active) {
+            this.active = active;
+            invalidateSelf();
+        }
     }
 
     @Override
@@ -79,8 +88,8 @@ public class XtelGhostGlyph extends Drawable {
         paint.setAlpha(alpha);
         canvas.drawPath(path, paint);
 
-        // two pink eyes inside the white shape
-        paint.setColor(PINK);
+        // two eyes inside the white shape: pink while Ghost Mode is on, black while it is off
+        paint.setColor(active ? PINK : 0xFF000000);
         paint.setAlpha(alpha);
         canvas.drawCircle(cx - g * 0.17f, cy - g * 0.06f, g * 0.075f, paint);
         canvas.drawCircle(cx + g * 0.17f, cy - g * 0.06f, g * 0.075f, paint);

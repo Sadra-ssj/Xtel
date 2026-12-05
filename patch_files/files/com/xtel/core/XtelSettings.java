@@ -4,6 +4,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.UserConfig;
 
 /**
  * Xtel v2 setting state: one owner class, one storage file, one change event per value.
@@ -60,8 +62,21 @@ public final class XtelSettings {
      * ghost mode - per account (v2 D1 / D2)
      * ------------------------------------------------------------------ */
 
+    /**
+     * Ghost Mode, now owned by XtelSettings. The old key ("xtel_ghost_mode" in the account's main
+     * settings, written by XtelChatFolders) is still read as a fallback so an install that already
+     * had Ghost Mode on keeps its value after the migration; the first read migrates it into this
+     * file. Writes go to both keys so a mixed build never disagrees.
+     */
     public static boolean isGhost(int account) {
-        return prefs().getBoolean(accountKey(account, "ghost"), false);
+        final String key = accountKey(account, "ghost");
+        final SharedPreferences p = prefs();
+        if (p.contains(key)) {
+            return p.getBoolean(key, false);
+        }
+        final boolean legacy = MessagesController.getMainSettings(account).getBoolean("xtel_ghost_mode", false);
+        p.edit().putBoolean(key, legacy).apply();
+        return legacy;
     }
 
     public static void setGhost(int account, boolean value) {
@@ -69,7 +84,24 @@ public final class XtelSettings {
             return; // idempotent: no event storm when a surface re-applies its own value
         }
         prefs().edit().putBoolean(accountKey(account, "ghost"), value).apply();
+        MessagesController.getMainSettings(account).edit().putBoolean("xtel_ghost_mode", value).apply();
         XtelEvents.post(XtelEvents.GHOST_CHANGED, account, value);
+    }
+
+    /* ------------------------------------------------------------------ *
+     * top bar ghost glyph visibility - device wide (v2 D1)
+     * ------------------------------------------------------------------ */
+
+    public static boolean showGhostIcon() {
+        return prefs().getBoolean("show_ghost_icon", true);
+    }
+
+    public static void setShowGhostIcon(boolean value) {
+        if (showGhostIcon() == value) {
+            return;
+        }
+        prefs().edit().putBoolean("show_ghost_icon", value).apply();
+        XtelEvents.post(XtelEvents.GHOST_CHANGED, UserConfig.selectedAccount, isGhost(UserConfig.selectedAccount));
     }
 
     /* ------------------------------------------------------------------ *

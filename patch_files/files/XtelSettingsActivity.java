@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
+import com.xtel.core.XtelSettings;
 import org.telegram.messenger.XtelChatFolders;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -36,7 +37,9 @@ public class XtelSettingsActivity extends BaseFragment {
     private static final int ROW_CHATS_HEADER = 3;
     private static final int ROW_GHOST_MODE = 4;
     private static final int ROW_GHOST_MODE_INFO = 5;
-    private static final int ROW_COUNT = 6;
+    private static final int ROW_GHOST_ICON = 6;
+    private static final int ROW_GHOST_ICON_INFO = 7;
+    private static final int ROW_COUNT = 8;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -82,7 +85,10 @@ public class XtelSettingsActivity extends BaseFragment {
             XtelFullWidth.setEnabled(!XtelFullWidth.isEnabled());
             adapter.notifyDataSetChanged();
         } else if (position == ROW_GHOST_MODE) {
-            XtelChatFolders.setGhostMode(currentAccount, !XtelChatFolders.ghostMode(currentAccount));
+            XtelSettings.setGhost(currentAccount, !XtelSettings.isGhost(currentAccount));
+            adapter.notifyDataSetChanged();
+        } else if (position == ROW_GHOST_ICON) {
+            XtelSettings.setShowGhostIcon(!XtelSettings.showGhostIcon());
             adapter.notifyDataSetChanged();
         }
     }
@@ -141,10 +147,16 @@ public class XtelSettingsActivity extends BaseFragment {
                             XtelFullWidth.isEnabled(),
                             false
                     );
-                } else {
+                } else if (position == ROW_GHOST_MODE) {
                     ((TextCheckCell) holder.itemView).setTextAndCheck(
                             LocaleController.getString(R.string.XtelGhostMode),
-                            XtelChatFolders.ghostMode(currentAccount),
+                            XtelSettings.isGhost(currentAccount),
+                            false
+                    );
+                } else {
+                    ((TextCheckCell) holder.itemView).setTextAndCheck(
+                            "Ghost icon",
+                            XtelSettings.showGhostIcon(),
                             false
                     );
                 }
@@ -154,6 +166,8 @@ public class XtelSettingsActivity extends BaseFragment {
                                 ? LocaleController.getString(R.string.XtelFullWidthMessagesInfo)
                                 : position == ROW_GHOST_MODE_INFO
                                 ? LocaleController.getString(R.string.XtelGhostModeInfo)
+                                : position == ROW_GHOST_ICON_INFO
+                                ? "Show the Ghost Mode icon in the top bar."
                                 : LocaleController.getString(R.string.XtelSettingsInfo)
                 );
             }
@@ -164,7 +178,7 @@ public class XtelSettingsActivity extends BaseFragment {
             if (position == ROW_GENERAL_HEADER || position == ROW_CHATS_HEADER) {
                 return TYPE_HEADER;
             }
-            if (position == ROW_FULL_WIDTH || position == ROW_GHOST_MODE) {
+            if (position == ROW_FULL_WIDTH || position == ROW_GHOST_MODE || position == ROW_GHOST_ICON) {
                 return TYPE_CHECK;
             }
             return TYPE_INFO;

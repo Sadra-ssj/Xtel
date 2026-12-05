@@ -167,6 +167,11 @@ public class XtelChatsScreen {
         XtelChatFolders.setGhostMode(account, on);
     }
 
+    /** whether the ghost glyph may be shown in the top bar at all (Xtel Settings / 3-dots) */
+    public static boolean ghostIconVisible() {
+        return com.xtel.core.XtelSettings.showGhostIcon();
+    }
+
     /**
      * Item 4: the Xtel list style. The last-message line is gone, so the title sits in the middle of
      * the row, and the row gets its own 20dp eye that previews the last five messages. It is on by

@@ -4,6 +4,8 @@ import android.util.SparseArray;
 
 import org.telegram.tgnet.TLRPC;
 
+import com.xtel.core.XtelSettings;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -407,11 +409,13 @@ public class XtelChatFolders {
      * Xtel items 10 and 13: the one global Ghost Mode switch, read by the rest of the app.
      * {@link XtelChatsScreen} keeps the preview and the top-bar glyph on top of this setting.
      */
+    /** Delegated to XtelSettings (with fallback on the legacy key); kept so old callers compile. */
     public static boolean ghostMode(int account) {
-        return MessagesController.getMainSettings(account).getBoolean(KEY_GHOST, false);
+        return XtelSettings.isGhost(account);
     }
 
+    /** Delegated to XtelSettings (writes both keys); kept so old callers compile. */
     public static void setGhostMode(int account, boolean value) {
-        MessagesController.getMainSettings(account).edit().putBoolean(KEY_GHOST, value).apply();
+        XtelSettings.setGhost(account, value);
     }
 }
