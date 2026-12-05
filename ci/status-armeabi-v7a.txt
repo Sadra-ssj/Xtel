@@ -1,11 +1,11 @@
-run_id=47529255787
+run_id=47557571880
 run_attempt=1
-commit=83b446ba72f6f8ab93559d131d5042462793bfce
+commit=5fc970dd28b8a14ce31095afe97b47d78d7010c1
 abi=armeabi-v7a
 job_status=success
 --- signed apk
 total 44336
--rw-r--r-- 1 runner runner 45037679 Dec  5 15:34 Xtel-armeabi-v7a.apk
--rw-r--r-- 1 runner runner   357730 Dec  5 15:34 Xtel-armeabi-v7a.apk.idsig
+-rw-r--r-- 1 runner runner 45037679 Dec  5 20:01 Xtel-armeabi-v7a.apk
+-rw-r--r-- 1 runner runner   357730 Dec  5 20:01 Xtel-armeabi-v7a.apk.idsig
 --- produced apks
-45027497 src/TMessagesProj_App/build/outputs/apk/afat/release/app.apk
+45028260 src/TMessagesProj_App/build/outputs/apk/afat/release/app.apk
