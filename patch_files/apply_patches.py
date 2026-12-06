@@ -117,14 +117,18 @@ STAGE43_TAIL = r'''
 _stories = "TMessagesProj/src/main/java/org/telegram/ui/Stories/DialogStoriesCell.java"
 _dialogs = "TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java"
 
-# Public override the stories cell can show instead of "Stories" / null while collapsed
 replace_exact(_stories,
               "    private CharSequence currentTitle;\n",
               "    private CharSequence currentTitle;\n"
               "    /** Xtel: composed brand + folder name pushed from DialogsActivity */\n"
-              "    public CharSequence xtelForcedTitle;\n")
+              "    private CharSequence xtelForcedTitle;\n"
+              "    public void setXtelForcedTitle(CharSequence title) {\n"
+              "        xtelForcedTitle = title;\n"
+              "        if (!hasOverlayText && titleView != null) {\n"
+              "            titleView.setText(title, !LocaleController.isRTL);\n"
+              "        }\n"
+              "    }\n")
 
-# Prefer xtelForcedTitle whenever the stories cell paints its title
 replace_exact(_stories,
               "        if (!hasOverlayText) {\n"
               "            titleView.setText(currentTitle, animated && !LocaleController.isRTL);\n"
@@ -145,7 +149,6 @@ replace_exact(_stories,
               "            titleView.setText(xtelTitle, !LocaleController.isRTL);\n"
               "        }\n")
 
-# After actionBar title is set, mirror the same CharSequence into the stories cell
 replace_exact(_dialogs,
               "        if (filters.size() > 1 && selected > 0 && selected < filters.size()) {\n"
               "            final MessagesController.DialogFilter filter = filters.get(selected);\n"
@@ -161,18 +164,12 @@ replace_exact(_dialogs,
               "                    Theme.getColor(Theme.key_actionBarDefaultSubtitle));\n"
               "            actionBar.setTitle(composed);\n"
               "            if (dialogStoriesCell != null) {\n"
-              "                dialogStoriesCell.xtelForcedTitle = composed;\n"
-              "                if (dialogStoriesCell.titleView != null) {\n"
-              "                    dialogStoriesCell.titleView.setText(composed, !LocaleController.isRTL);\n"
-              "                }\n"
+              "                dialogStoriesCell.setXtelForcedTitle(composed);\n"
               "            }\n"
               "        } else {\n"
               "            actionBar.setTitle(xtelBrandTitle, statusDrawable);\n"
               "            if (dialogStoriesCell != null) {\n"
-              "                dialogStoriesCell.xtelForcedTitle = xtelBrandTitle;\n"
-              "                if (dialogStoriesCell.titleView != null) {\n"
-              "                    dialogStoriesCell.titleView.setText(xtelBrandTitle, !LocaleController.isRTL);\n"
-              "                }\n"
+              "                dialogStoriesCell.setXtelForcedTitle(xtelBrandTitle);\n"
               "            }\n"
               "        }\n"
               "    }\n")
