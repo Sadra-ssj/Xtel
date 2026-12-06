@@ -64,7 +64,6 @@ NEW_SWITCH = '''              "    /** Xtel item 10: one compact labelled switch
               "    }\n\n"
 '''
 
-# Appended to the assembled script before ALL PATCHES APPLIED
 STAGE42_TAIL = r'''
 # --- stage-42: item 19 remaining header actions ---
 import shutil as _shutil
@@ -73,14 +72,12 @@ _shutil.copy(os.path.join(FILES, "XtelChatHeaderActions.java"),
              path("TMessagesProj", "src", "main", "java", "org", "telegram", "ui", "Components", "XtelChatHeaderActions.java"))
 print("ok  stage-42: XtelChatHeaderActions.java copied")
 
-# constants for the two new menu ids (favorites already = 82 in stage-29/33)
 replace_exact(_chat,
               "    private final static int xtel_toggle_favorite = 82;\n",
               "    private final static int xtel_toggle_favorite = 82;\n"
               "    private final static int xtel_add_to_folder = 83;\n"
               "    private final static int xtel_go_to_first = 84;\n")
 
-# menu rows next to favorites
 replace_exact(_chat,
               "                headerItem.lazilyAddSubItem(xtel_toggle_favorite, R.drawable.msg_pin, LocaleController.getString(xtelIsFavorite ? R.string.XtelRemoveFromFavorites : R.string.XtelAddToFavorites));\n"
               "            }\n",
@@ -89,7 +86,6 @@ replace_exact(_chat,
               "                headerItem.lazilyAddSubItem(xtel_go_to_first, R.drawable.msg_go_up, LocaleController.getString(R.string.XtelGoToFirstMessage));\n"
               "            }\n")
 
-# click handlers after favorites toggle
 replace_exact(_chat,
               "                } else if (id == xtel_toggle_favorite) {\n"
               "                    final boolean favorite = org.telegram.messenger.XtelChatFolders.toggleFavorite(currentAccount, dialog_id);\n"
@@ -106,7 +102,6 @@ replace_exact(_chat,
               "                    org.telegram.ui.Components.XtelChatHeaderActions.goToFirstMessage(ChatActivity.this);\n"
               "                } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {\n")
 
-# strings
 replace_exact("TMessagesProj/src/main/res/values/strings.xml",
               '    <string name="XtelRemoveFromFavorites">Remove from Favorites</string>\n',
               '    <string name="XtelRemoveFromFavorites">Remove from Favorites</string>\n'
@@ -115,6 +110,73 @@ replace_exact("TMessagesProj/src/main/res/values/strings.xml",
               '    <string name="XtelNoMessagesYet">No messages yet</string>\n'
               '    <string name="XtelLoadingHistory">Loading history…</string>\n')
 print("ok  stage-42: Add to Folder + Go to first message wired")
+'''
+
+STAGE43_TAIL = r'''
+# --- stage-43: folder name visible next to Xtel even while stories are collapsed ---
+_stories = "TMessagesProj/src/main/java/org/telegram/ui/Stories/DialogStoriesCell.java"
+_dialogs = "TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java"
+
+# Public override the stories cell can show instead of "Stories" / null while collapsed
+replace_exact(_stories,
+              "    private CharSequence currentTitle;\n",
+              "    private CharSequence currentTitle;\n"
+              "    /** Xtel: composed brand + folder name pushed from DialogsActivity */\n"
+              "    public CharSequence xtelForcedTitle;\n")
+
+# Prefer xtelForcedTitle whenever the stories cell paints its title
+replace_exact(_stories,
+              "        if (!hasOverlayText) {\n"
+              "            titleView.setText(currentTitle, animated && !LocaleController.isRTL);\n"
+              "        }\n",
+              "        if (!hasOverlayText) {\n"
+              "            final CharSequence xtelTitle = xtelForcedTitle != null ? xtelForcedTitle : currentTitle;\n"
+              "            titleView.setText(xtelTitle, animated && !LocaleController.isRTL);\n"
+              "        }\n")
+
+replace_exact(_stories,
+              "            hasOverlayText = false;\n"
+              "            overlayTextId = 0;\n"
+              "            titleView.setText(currentTitle, !LocaleController.isRTL);\n"
+              "        }\n",
+              "            hasOverlayText = false;\n"
+              "            overlayTextId = 0;\n"
+              "            final CharSequence xtelTitle = xtelForcedTitle != null ? xtelForcedTitle : currentTitle;\n"
+              "            titleView.setText(xtelTitle, !LocaleController.isRTL);\n"
+              "        }\n")
+
+# After actionBar title is set, mirror the same CharSequence into the stories cell
+replace_exact(_dialogs,
+              "        if (filters.size() > 1 && selected > 0 && selected < filters.size()) {\n"
+              "            final MessagesController.DialogFilter filter = filters.get(selected);\n"
+              "            actionBar.setTitle(org.telegram.messenger.XtelChatsScreen.titleWithFolder(xtelBrandTitle, filter.name,\n"
+              "                    Theme.getColor(Theme.key_actionBarDefaultSubtitle)));\n"
+              "        } else {\n"
+              "            actionBar.setTitle(xtelBrandTitle, statusDrawable);\n"
+              "        }\n"
+              "    }\n",
+              "        if (filters.size() > 1 && selected > 0 && selected < filters.size()) {\n"
+              "            final MessagesController.DialogFilter filter = filters.get(selected);\n"
+              "            final CharSequence composed = org.telegram.messenger.XtelChatsScreen.titleWithFolder(xtelBrandTitle, filter.name,\n"
+              "                    Theme.getColor(Theme.key_actionBarDefaultSubtitle));\n"
+              "            actionBar.setTitle(composed);\n"
+              "            if (dialogStoriesCell != null) {\n"
+              "                dialogStoriesCell.xtelForcedTitle = composed;\n"
+              "                if (dialogStoriesCell.titleView != null) {\n"
+              "                    dialogStoriesCell.titleView.setText(composed, !LocaleController.isRTL);\n"
+              "                }\n"
+              "            }\n"
+              "        } else {\n"
+              "            actionBar.setTitle(xtelBrandTitle, statusDrawable);\n"
+              "            if (dialogStoriesCell != null) {\n"
+              "                dialogStoriesCell.xtelForcedTitle = xtelBrandTitle;\n"
+              "                if (dialogStoriesCell.titleView != null) {\n"
+              "                    dialogStoriesCell.titleView.setText(xtelBrandTitle, !LocaleController.isRTL);\n"
+              "                }\n"
+              "            }\n"
+              "        }\n"
+              "    }\n")
+print("ok  stage-43: folder name mirrored into DialogStoriesCell")
 '''
 
 def main():
@@ -133,13 +195,15 @@ def main():
     else:
         print("warn bootstrap: switch-row anchor not found; continuing with stock 624d954 script")
 
-    # Inject stage-42 before the final success print
     marker = 'print("ALL PATCHES APPLIED")'
     if marker not in text:
         sys.exit("PATCH FAILED: ALL PATCHES APPLIED marker missing")
     if "stage-42: item 19" not in text:
         text = text.replace(marker, STAGE42_TAIL + "\n" + marker, 1)
         print("ok  bootstrap: injected stage-42 item 19 wiring")
+    if "stage-43: folder name" not in text:
+        text = text.replace(marker, STAGE43_TAIL + "\n" + marker, 1)
+        print("ok  bootstrap: injected stage-43 stories folder title sync")
 
     out = pathlib.Path(__file__).resolve().parent / "_apply_patches_assembled.py"
     out.write_text(text, encoding="utf-8")
