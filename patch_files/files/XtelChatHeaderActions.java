@@ -69,7 +69,7 @@ public final class XtelChatHeaderActions {
             row.setPadding(AndroidUtilities.dp(16), AndroidUtilities.dp(14), AndroidUtilities.dp(16), AndroidUtilities.dp(14));
             row.setBackground(Theme.getSelectorDrawable(true));
             row.setOnClickListener(v -> {
-                addDialogToFilter(account, filter, dialogId);
+                addDialogToFilter(filter, dialogId);
                 NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.dialogFiltersUpdated);
                 NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.dialogsNeedReload);
                 final String label = filter.name != null ? filter.name : "Folder";
@@ -89,7 +89,12 @@ public final class XtelChatHeaderActions {
         dialogRef[0].show();
     }
 
-    private static void addDialogToFilter(int account, MessagesController.DialogFilter filter, long dialogId) {
+    /**
+     * Updates the in-memory filter lists. Server persistence of custom filters is owned by
+     * Telegram's own folder editor; this only ensures the open chat is treated as included for
+     * the current session and subsequent UI reloads on this device.
+     */
+    private static void addDialogToFilter(MessagesController.DialogFilter filter, long dialogId) {
         if (filter.alwaysShow == null) {
             filter.alwaysShow = new ArrayList<>();
         }
@@ -98,15 +103,6 @@ public final class XtelChatHeaderActions {
         }
         if (filter.neverShow != null) {
             filter.neverShow.remove(dialogId);
-        }
-        try {
-            // Prefer Telegram's own save path when the tree exposes it
-            MessagesController.getInstance(account).saveDialogFilters();
-        } catch (Throwable ignore) {
-            try {
-                MessagesController.getInstance(account).markDialogsAsLoaded();
-            } catch (Throwable ignored) {
-            }
         }
     }
 
