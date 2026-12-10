@@ -1,9 +1,10 @@
 package com.xtel.core;
 
-/** M0 milestone marker. Not referenced by upstream code. */
+/**
+ * Xtel build marker. Milestone only. Not referenced by production code in M0.
+ */
 public final class XtelBuild {
     public static final String MILESTONE = "M0";
 
-    private XtelBuild() {
-    }
+    private XtelBuild() {}
 }

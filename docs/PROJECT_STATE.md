@@ -10,4 +10,4 @@
 - Last owner-approved milestone: none
 - Last build-verified milestone: none until M0 CI is green
 - Release allowed: only after M0 gates pass
-- Next action: run clean release workflow (xtel-release.yml)
+- Next action: run clean release workflow (xtel-release.yml) and publish xtel-m0

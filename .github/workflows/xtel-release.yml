@@ -30,10 +30,11 @@ jobs:
       XTEL_KEYSTORE_B64: ${{ secrets.XTEL_KEYSTORE_B64 }}
       XTEL_KEYSTORE_PASS: ${{ secrets.XTEL_KEYSTORE_PASS }}
       XTEL_KEY_ALIAS: ${{ secrets.XTEL_KEY_ALIAS }}
-      NDK_VERSION: 21.4.7075529
-      BUILD_TOOLS: 34.0.0
-      COMPILE_SDK: 34
-      CMAKE_VERSION: 3.10.2
+      NDK_VERSION: "21.4.7075529"
+      BUILD_TOOLS: "34.0.0"
+      COMPILE_SDK: "34"
+      CMAKE_VERSION: "3.10.2"
+      MATRIX_ABI: ${{ matrix.abi }}
     steps:
       - uses: actions/checkout@v4
 
@@ -56,7 +57,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: "17"
 
       - name: Drop removed AGP buildconfig property if present
         run: |
@@ -69,7 +70,7 @@ jobs:
         run: |
           set -e
           grep -q '^APP_PACKAGE=com.xtel.app$' gradle.properties
-          find . -name google-services.json | while read -r f; do
+          find . -name google-services.json -print0 | while IFS= read -r -d '' f; do
             grep -q 'com.xtel.app' "$f"
           done
 
@@ -81,12 +82,12 @@ jobs:
           sed -i -E "s/(APP_ID[[:space:]]*=[[:space:]]*)[0-9]+/\1${TG_API_ID}/" "$F"
           sed -i -E "s/(APP_HASH[[:space:]]*=[[:space:]]*)\"[^\"]*\"/\1\"${TG_API_HASH}\"/" "$F"
           grep -qE "APP_ID[[:space:]]*=[[:space:]]*${TG_API_ID}[[:space:]]*;" "$F"
+          echo "API credentials injected (hash not logged)"
 
       - name: Install Android SDK components
         run: |
           set -e
-          SDK="$ANDROID_SDK_ROOT"
-          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          SM="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SM" --licenses >/dev/null || true
           install_part() {
             part="$1"
@@ -94,7 +95,8 @@ jobs:
               if "$SM" --install "$part"; then return 0; fi
               sleep 10
             done
-            echo "could not install $part"; exit 1
+            echo "could not install $part"
+            exit 1
           }
           install_part "platforms;android-${COMPILE_SDK}"
           install_part "build-tools;${BUILD_TOOLS}"
@@ -104,16 +106,16 @@ jobs:
       - name: Limit ABI to matrix cell
         run: |
           set -e
-          python3 - <<'PY'
-from pathlib import Path
-import re
-p = Path("TMessagesProj_App/build.gradle")
-t = p.read_text()
-abi = "${{ matrix.abi }}"
-t2 = re.sub(r'abiFilters\s+"[^"]+"(?:\s*,\s*"[^"]+")*', f'abiFilters "{abi}"', t)
-p.write_text(t2)
-print("abi filters set to", abi)
-PY
+          python3 -c "
+          from pathlib import Path
+          import re
+          p = Path('TMessagesProj_App/build.gradle')
+          t = p.read_text()
+          abi = '''${{ matrix.abi }}'''
+          t2 = re.sub(r'abiFilters\s+\"[^\"]+\"(?:\s*,\s*\"[^\"]+\")*', 'abiFilters \"' + abi + '\"', t)
+          p.write_text(t2)
+          print('abi filters set to', abi)
+          "
 
       - uses: gradle/actions/setup-gradle@v4
 
@@ -124,7 +126,7 @@ PY
           ./gradlew --no-daemon \
             ":TMessagesProj_App:assembleAfatRelease" \
             "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g" \
-            --stacktrace 2>&1 | tee gradle-${{ matrix.abi }}.log
+            --stacktrace 2>&1 | tee "gradle-${{ matrix.abi }}.log"
 
       - name: Upload gradle log on failure
         if: failure()
@@ -147,23 +149,24 @@ PY
         run: |
           set -euo pipefail
           BT=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -n1)
-          echo "$XTEL_KEYSTORE_B64" | base64 -d > xtel.jks
-          chmod 600 xtel.jks
-          "$BT/zipalign" -f -p 4 "out/Xtel-${{ matrix.abi }}-unsigned.apk" aligned.apk
+          echo "$XTEL_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/xtel.jks"
+          chmod 600 "$RUNNER_TEMP/xtel.jks"
+          "$BT/zipalign" -f -p 4 "out/Xtel-${{ matrix.abi }}-unsigned.apk" "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" sign \
-            --ks xtel.jks \
+            --ks "$RUNNER_TEMP/xtel.jks" \
             --ks-pass "pass:${XTEL_KEYSTORE_PASS}" \
             --key-pass "pass:${XTEL_KEYSTORE_PASS}" \
             --ks-key-alias "${XTEL_KEY_ALIAS}" \
             --out "signed/Xtel-${{ matrix.abi }}.apk" \
-            aligned.apk
+            "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" verify "signed/Xtel-${{ matrix.abi }}.apk"
           "$BT/aapt2" dump badging "signed/Xtel-${{ matrix.abi }}.apk" | tee badging.txt
           grep -q "name='com.xtel.app'" badging.txt
           if "$BT/aapt2" dump xmltree --file AndroidManifest.xml "signed/Xtel-${{ matrix.abi }}.apk" | grep -qi testOnly; then
-            echo "testOnly present"; exit 1
+            echo "testOnly present"
+            exit 1
           fi
-          rm -f xtel.jks aligned.apk
+          rm -f "$RUNNER_TEMP/xtel.jks" "$RUNNER_TEMP/aligned.apk"
 
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
@@ -175,14 +178,13 @@ PY
         uses: actions/upload-artifact@v4
         with:
           name: mapping-${{ matrix.abi }}
-          path: |
-            **/mapping.txt
+          path: "**/mapping.txt"
           if-no-files-found: ignore
 
   publish:
     name: Publish M0
     needs: build
-    if: ${{ needs.build.result == 'success' }}
+    if: needs.build.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -200,13 +202,13 @@ PY
           test -f apks/Xtel-arm64-v8a.apk
           test -f apks/Xtel-armeabi-v7a.apk
           notes=$(mktemp)
-          cat > "$notes" <<EOF
-          Xtel M0 — clean Telegram base
-
-          Upstream: release-11.4.2-5469 (fb2e545101f41303f1e2712de2e7611a9335f1c3)
-          Package: com.xtel.app
-          No feature UI beyond stock Telegram.
-          EOF
+          {
+            echo "Xtel M0 — clean Telegram base"
+            echo ""
+            echo "Upstream: release-11.4.2-5469 (fb2e545101f41303f1e2712de2e7611a9335f1c3)"
+            echo "Package: com.xtel.app"
+            echo "No feature UI beyond stock Telegram."
+          } > "$notes"
           gh release delete xtel-m0 --yes 2>/dev/null || true
           gh release create xtel-m0 apks/*.apk \
             --title "Xtel M0" \
