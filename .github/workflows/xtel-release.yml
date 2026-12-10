@@ -1,0 +1,213 @@
+name: Xtel clean release
+# build marker: M0 - clean Telegram base and new signing identity
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/xtel-release.yml
+
+concurrency:
+  group: xtel-release-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Release ${{ matrix.abi }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, armeabi-v7a]
+    env:
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      XTEL_KEYSTORE_B64: ${{ secrets.XTEL_KEYSTORE_B64 }}
+      XTEL_KEYSTORE_PASS: ${{ secrets.XTEL_KEYSTORE_PASS }}
+      XTEL_KEY_ALIAS: ${{ secrets.XTEL_KEY_ALIAS }}
+      NDK_VERSION: 21.4.7075529
+      BUILD_TOOLS: 34.0.0
+      COMPILE_SDK: 34
+      CMAKE_VERSION: 3.10.2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify required secret names exist
+        run: |
+          set -e
+          test -n "$TG_API_ID" || { echo "missing secret TG_API_ID"; exit 1; }
+          test -n "$TG_API_HASH" || { echo "missing secret TG_API_HASH"; exit 1; }
+          test -n "$XTEL_KEYSTORE_B64" || { echo "missing secret XTEL_KEYSTORE_B64"; exit 1; }
+          test -n "$XTEL_KEYSTORE_PASS" || { echo "missing secret XTEL_KEYSTORE_PASS"; exit 1; }
+          test -n "$XTEL_KEY_ALIAS" || { echo "missing secret XTEL_KEY_ALIAS"; exit 1; }
+          echo "all required secret names present"
+
+      - name: Free disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo docker image prune -af >/dev/null 2>&1 || true
+          df -h /
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Drop removed AGP buildconfig property if present
+        run: |
+          set -e
+          if [ -f gradle.properties ]; then
+            sed -i '/^android\.defaults\.buildfeatures\.buildconfig=/d' gradle.properties || true
+          fi
+
+      - name: Enforce package identity
+        run: |
+          set -e
+          grep -q '^APP_PACKAGE=com.xtel.app$' gradle.properties
+          find . -name google-services.json | while read -r f; do
+            grep -q 'com.xtel.app' "$f"
+          done
+
+      - name: Inject Telegram API credentials at build time
+        run: |
+          set -e
+          F=TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
+          test -f "$F"
+          sed -i -E "s/(APP_ID[[:space:]]*=[[:space:]]*)[0-9]+/\\1${TG_API_ID}/" "$F"
+          sed -i -E "s/(APP_HASH[[:space:]]*=[[:space:]]*)\"[^\"]*\"/\\1\"${TG_API_HASH}\"/" "$F"
+          grep -qE "APP_ID[[:space:]]*=[[:space:]]*${TG_API_ID}[[:space:]]*;" "$F"
+
+      - name: Install Android SDK components
+        run: |
+          set -e
+          SDK="$ANDROID_SDK_ROOT"
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SM" --licenses >/dev/null || true
+          install_part() {
+            part="$1"
+            for attempt in 1 2 3; do
+              if "$SM" --install "$part"; then return 0; fi
+              sleep 10
+            done
+            echo "could not install $part"; exit 1
+          }
+          install_part "platforms;android-${COMPILE_SDK}"
+          install_part "build-tools;${BUILD_TOOLS}"
+          install_part "ndk;${NDK_VERSION}"
+          install_part "cmake;${CMAKE_VERSION}"
+
+      - name: Limit ABI to matrix cell
+        run: |
+          set -e
+          python3 - <<'PY'
+from pathlib import Path
+import re
+p = Path("TMessagesProj_App/build.gradle")
+t = p.read_text()
+abi = "${{ matrix.abi }}"
+t2 = re.sub(r'abiFilters\s+"[^"]+"(?:\s*,\s*"[^"]+")*', f'abiFilters "{abi}"', t)
+p.write_text(t2)
+print("abi filters set to", abi)
+PY
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build release APK
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon \
+            ":TMessagesProj_App:assembleAfatRelease" \
+            "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g" \
+            --stacktrace 2>&1 | tee gradle-${{ matrix.abi }}.log
+
+      - name: Upload gradle log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-log-${{ matrix.abi }}
+          path: gradle-${{ matrix.abi }}.log
+          if-no-files-found: ignore
+
+      - name: Collect APK
+        run: |
+          set -euo pipefail
+          mkdir -p out signed
+          find . -type f -name '*.apk' -not -path '*/intermediates/*' -printf '%s %p\n' | sort -n | tee apks-report.txt
+          APK=$(awk '{print $2}' apks-report.txt | grep -E '/outputs/apk/' | tail -1)
+          test -n "$APK"
+          cp "$APK" "out/Xtel-${{ matrix.abi }}-unsigned.apk"
+
+      - name: Sign APK
+        run: |
+          set -euo pipefail
+          BT=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -n1)
+          echo "$XTEL_KEYSTORE_B64" | base64 -d > xtel.jks
+          chmod 600 xtel.jks
+          "$BT/zipalign" -f -p 4 "out/Xtel-${{ matrix.abi }}-unsigned.apk" aligned.apk
+          "$BT/apksigner" sign \
+            --ks xtel.jks \
+            --ks-pass "pass:${XTEL_KEYSTORE_PASS}" \
+            --key-pass "pass:${XTEL_KEYSTORE_PASS}" \
+            --ks-key-alias "${XTEL_KEY_ALIAS}" \
+            --out "signed/Xtel-${{ matrix.abi }}.apk" \
+            aligned.apk
+          "$BT/apksigner" verify "signed/Xtel-${{ matrix.abi }}.apk"
+          "$BT/aapt2" dump badging "signed/Xtel-${{ matrix.abi }}.apk" | tee badging.txt
+          grep -q "name='com.xtel.app'" badging.txt
+          if "$BT/aapt2" dump xmltree --file AndroidManifest.xml "signed/Xtel-${{ matrix.abi }}.apk" | grep -qi testOnly; then
+            echo "testOnly present"; exit 1
+          fi
+          rm -f xtel.jks aligned.apk
+
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Xtel-release-apk-${{ matrix.abi }}
+          path: signed/Xtel-${{ matrix.abi }}.apk
+
+      - name: Upload R8 mapping if present
+        uses: actions/upload-artifact@v4
+        with:
+          name: mapping-${{ matrix.abi }}
+          path: |
+            **/mapping.txt
+          if-no-files-found: ignore
+
+  publish:
+    name: Publish M0
+    needs: build
+    if: ${{ needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Xtel-release-apk-*
+          merge-multiple: true
+          path: apks
+      - name: Create release xtel-m0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ls -lh apks
+          test -f apks/Xtel-arm64-v8a.apk
+          test -f apks/Xtel-armeabi-v7a.apk
+          notes=$(mktemp)
+          cat > "$notes" <<EOF
+          Xtel M0 — clean Telegram base
+
+          Upstream: release-11.4.2-5469 (fb2e545101f41303f1e2712de2e7611a9335f1c3)
+          Package: com.xtel.app
+          No feature UI beyond stock Telegram.
+          EOF
+          gh release delete xtel-m0 --yes 2>/dev/null || true
+          gh release create xtel-m0 apks/*.apk \
+            --title "Xtel M0" \
+            --notes-file "$notes"
