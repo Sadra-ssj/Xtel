@@ -87,7 +87,6 @@ jobs:
       - name: Align cmake version with available SDK package
         run: |
           set -e
-          # upstream pins 3.10.2 which is no longer on the SDK index; use 3.22.1
           sed -i "s/version '3.10.2'/version '${CMAKE_VERSION}'/" TMessagesProj/build.gradle
           grep -n "version '${CMAKE_VERSION}'" TMessagesProj/build.gradle
 
@@ -123,8 +122,6 @@ jobs:
           p.write_text(t2)
           print('abi filters set to', abi)
           "
-
-      - uses: gradle/actions/setup-gradle@v4
 
       - name: Build release APK
         run: |
