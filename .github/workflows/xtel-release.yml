@@ -33,7 +33,7 @@ jobs:
       NDK_VERSION: "21.4.7075529"
       BUILD_TOOLS: "34.0.0"
       COMPILE_SDK: "34"
-      CMAKE_VERSION: "3.10.2"
+      CMAKE_VERSION: "3.22.1"
       MATRIX_ABI: ${{ matrix.abi }}
     steps:
       - uses: actions/checkout@v4
@@ -83,6 +83,13 @@ jobs:
           sed -i -E "s/(APP_HASH[[:space:]]*=[[:space:]]*)\"[^\"]*\"/\1\"${TG_API_HASH}\"/" "$F"
           grep -qE "APP_ID[[:space:]]*=[[:space:]]*${TG_API_ID}[[:space:]]*;" "$F"
           echo "API credentials injected (hash not logged)"
+
+      - name: Align cmake version with available SDK package
+        run: |
+          set -e
+          # upstream pins 3.10.2 which is no longer on the SDK index; use 3.22.1
+          sed -i "s/version '3.10.2'/version '${CMAKE_VERSION}'/" TMessagesProj/build.gradle
+          grep -n "version '${CMAKE_VERSION}'" TMessagesProj/build.gradle
 
       - name: Install Android SDK components
         run: |
