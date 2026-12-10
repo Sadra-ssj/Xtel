@@ -1,0 +1,4 @@
+Xtel — readable text of the 20 owner requests (source: Xtel new patch.pdf).
+
+This file is the durable text form of the owner PDF requirements.
+Full PDF remains in the owner offline package xtel-preserved-assets.zip.
