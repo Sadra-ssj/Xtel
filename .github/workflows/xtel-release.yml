@@ -1,5 +1,5 @@
 name: Xtel clean release
-# build marker: M0 - clean Telegram base and new signing identity
+# build marker: M0 gradle-8.7 fix + keep buildconfig property
 
 on:
   workflow_dispatch:
@@ -58,13 +58,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Drop removed AGP buildconfig property if present
-        run: |
-          set -e
-          if [ -f gradle.properties ]; then
-            sed -i '/^android\.defaults\.buildfeatures\.buildconfig=/d' gradle.properties || true
-          fi
 
       - name: Enforce package identity
         run: |
