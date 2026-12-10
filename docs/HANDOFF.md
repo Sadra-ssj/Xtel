@@ -1,9 +1,9 @@
 # Handoff
 
-- Repository was created empty; history starts at Telegram release-11.4.2-5469.
-- Preserved owner assets are in docs/reference/.
-- Active milestone: M0.
-- Upstream: release-11.4.2-5469 / fb2e545101f41303f1e2712de2e7611a9335f1c3.
-- Signing fingerprint: see docs/SIGNING.md.
-- M1 code must come from the architect; do not invent UI.
-- Prohibited: reintroducing old patch pipeline, old keystore, or undocumented upstream edits.
+- Milestone: M0
+- HEAD should be the Gradle-wrapper fix commit after this push
+- Upstream pin unchanged: release-11.4.2-5469 / fb2e545101f41303f1e2712de2e7611a9335f1c3
+- Package: com.xtel.app
+- CI: .github/workflows/xtel-release.yml matrix arm64-v8a + armeabi-v7a
+- Required secrets (names only): TG_API_ID, TG_API_HASH, XTEL_KEYSTORE_B64, XTEL_KEYSTORE_PASS, XTEL_KEY_ALIAS
+- Do not start M1 until both ABIs publish under release xtel-m0

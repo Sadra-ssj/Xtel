@@ -10,4 +10,5 @@
 - Last owner-approved milestone: none
 - Last build-verified milestone: none until M0 CI is green
 - Release allowed: only after M0 gates pass
-- Next action: run clean release workflow (xtel-release.yml) and publish xtel-m0
+- Known CI issue fixed: Gradle wrapper was 7.0.2 (incompatible with Java 17 / AGP 8.4.2); bumped to 8.7
+- Next action: green xtel-release for both ABIs and publish xtel-m0
