@@ -78,8 +78,8 @@ jobs:
           set -e
           F=TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
           test -f "$F"
-          sed -i -E "s/(APP_ID[[:space:]]*=[[:space:]]*)[0-9]+/\\1${TG_API_ID}/" "$F"
-          sed -i -E "s/(APP_HASH[[:space:]]*=[[:space:]]*)\"[^\"]*\"/\\1\"${TG_API_HASH}\"/" "$F"
+          sed -i -E "s/(APP_ID[[:space:]]*=[[:space:]]*)[0-9]+/\1${TG_API_ID}/" "$F"
+          sed -i -E "s/(APP_HASH[[:space:]]*=[[:space:]]*)\"[^\"]*\"/\1\"${TG_API_HASH}\"/" "$F"
           grep -qE "APP_ID[[:space:]]*=[[:space:]]*${TG_API_ID}[[:space:]]*;" "$F"
 
       - name: Install Android SDK components
