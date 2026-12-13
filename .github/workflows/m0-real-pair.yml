@@ -1,0 +1,47 @@
+name: Audit real M0 release pair
+on:
+  workflow_run:
+    workflows: ['Xtel clean release']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed main release build run ID
+        type: string
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check artifact provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" | jq -e '.path == ".github/workflows/xtel-release.yml" and .head_branch == "main" and .status == "completed" and (.event == "push" or .event == "workflow_dispatch")'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id || github.event.workflow_run.id }}
+          pattern: Xtel-release-apk-*
+          merge-multiple: true
+          path: apks
+      - name: Validate both signed artifacts
+        run: |
+          set -euo pipefail
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install 'build-tools;34.0.0'
+          bash Tools/verify-m0-pair.sh apks | tee m0-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-m0-sha256
+          path: m0-sha256.txt
+          if-no-files-found: error
