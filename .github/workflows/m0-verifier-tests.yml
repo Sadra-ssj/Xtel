@@ -1,0 +1,48 @@
+name: M0 verifier contract tests
+on:
+  push:
+    branches: [m0/verify-release-pair]
+  pull_request:
+    paths:
+      - Tools/verify-m0-pair.sh
+      - .github/workflows/m0-verifier-tests.yml
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise verifier with synthetic archives and stub tool output
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n Tools/verify-m0-pair.sh
+          export ANDROID_SDK_ROOT="$RUNNER_TEMP/mock-sdk"
+          bt="$ANDROID_SDK_ROOT/build-tools/34.0.0"
+          root=$(mktemp -d)
+          mkdir -p "$bt" "$root/apks"
+          export CERT=$(sed -n 's/^- Public certificate SHA-256: //p' docs/SIGNING.md | tr -d ':')
+          [[ $CERT =~ ^[A-F0-9]{64}$ ]]
+          export PKG=com.xtel.app
+          printf '%s\n' '#!/bin/bash' 'echo "Signer #1 certificate SHA-256 digest: $CERT"' > "$bt/apksigner"
+          printf '%s\n' '#!/bin/bash' 'echo "package: name=\x27$PKG\x27 versionCode=\x271\x27"' | sed "s/\\\\x27/'/g" > "$bt/aapt2"
+          chmod +x "$bt"/*
+          for abi in arm64-v8a armeabi-v7a; do
+            mkdir -p "$root/lib/$abi"
+            touch "$root/lib/$abi/test.so"
+            (cd "$root" && zip -q "apks/Xtel-$abi.apk" "lib/$abi/test.so")
+          done
+          verify() { bash Tools/verify-m0-pair.sh "$root/apks"; }
+          reject() { if verify; then echo "Unexpected acceptance: $1" >&2; exit 1; fi; }
+          verify
+          CERT=deadbeef reject signer
+          PKG=com.example.invalid reject package
+          (cd "$root" && zip -q apks/Xtel-arm64-v8a.apk lib/armeabi-v7a/test.so)
+          reject mixed-abi
+          (cd "$root" && zip -qd apks/Xtel-arm64-v8a.apk lib/armeabi-v7a/test.so)
+          verify
+          rm "$root/apks/Xtel-armeabi-v7a.apk"
+          reject missing-pair
