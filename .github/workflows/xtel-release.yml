@@ -1,23 +1,16 @@
 name: Xtel clean release
-# build marker: M0 gradle-8.7 fix + keep buildconfig property
-
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - .github/workflows/xtel-release.yml
-
-concurrency:
-  group: xtel-release-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
-  cancel-in-progress: false
-
+    paths: [.github/workflows/xtel-release.yml]
 permissions:
-  contents: write
-
+  contents: read
+concurrency:
+  group: xtel-m0-release
+  cancel-in-progress: false
 jobs:
   build:
-    name: Release ${{ matrix.abi }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -25,188 +18,108 @@ jobs:
       matrix:
         abi: [arm64-v8a, armeabi-v7a]
     env:
-      TG_API_ID: ${{ secrets.TG_API_ID }}
-      TG_API_HASH: ${{ secrets.TG_API_HASH }}
-      XTEL_KEYSTORE_B64: ${{ secrets.XTEL_KEYSTORE_B64 }}
-      XTEL_KEYSTORE_PASS: ${{ secrets.XTEL_KEYSTORE_PASS }}
-      XTEL_KEY_ALIAS: ${{ secrets.XTEL_KEY_ALIAS }}
-      NDK_VERSION: "21.4.7075529"
-      BUILD_TOOLS: "34.0.0"
-      COMPILE_SDK: "34"
-      CMAKE_VERSION: "3.22.1"
       MATRIX_ABI: ${{ matrix.abi }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Verify required secret names exist
-        run: |
-          set -e
-          test -n "$TG_API_ID" || { echo "missing secret TG_API_ID"; exit 1; }
-          test -n "$TG_API_HASH" || { echo "missing secret TG_API_HASH"; exit 1; }
-          test -n "$XTEL_KEYSTORE_B64" || { echo "missing secret XTEL_KEYSTORE_B64"; exit 1; }
-          test -n "$XTEL_KEYSTORE_PASS" || { echo "missing secret XTEL_KEYSTORE_PASS"; exit 1; }
-          test -n "$XTEL_KEY_ALIAS" || { echo "missing secret XTEL_KEY_ALIAS"; exit 1; }
-          echo "all required secret names present"
-
-      - name: Free disk
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL || true
-          sudo docker image prune -af >/dev/null 2>&1 || true
-          df -h /
-
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
-
-      - name: Enforce package identity
+          java-version: '17'
+      - name: Prepare runner
         run: |
-          set -e
-          grep -q '^APP_PACKAGE=com.xtel.app$' gradle.properties
-          find . -name google-services.json -print0 | while IFS= read -r -d '' f; do
-            grep -q 'com.xtel.app' "$f"
+          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune -af >/dev/null || true
+          sm="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          for part in 'platforms;android-34' 'build-tools;34.0.0' 'ndk;21.4.7075529' 'cmake;3.22.1'; do
+            "$sm" --install "$part" || "$sm" --install "$part" || "$sm" --install "$part"
           done
-
-      - name: Inject Telegram API credentials at build time
+      - name: Configure release
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
         run: |
-          set -e
-          F=TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
-          test -f "$F"
-          sed -i -E "s/(APP_ID[[:space:]]*=[[:space:]]*)[0-9]+/\1${TG_API_ID}/" "$F"
-          sed -i -E "s/(APP_HASH[[:space:]]*=[[:space:]]*)\"[^\"]*\"/\1\"${TG_API_HASH}\"/" "$F"
-          grep -qE "APP_ID[[:space:]]*=[[:space:]]*${TG_API_ID}[[:space:]]*;" "$F"
-          echo "API credentials injected (hash not logged)"
-
-      - name: Align cmake version with available SDK package
-        run: |
-          set -e
-          sed -i "s/version '3.10.2'/version '${CMAKE_VERSION}'/" TMessagesProj/build.gradle
-          grep -n "version '${CMAKE_VERSION}'" TMessagesProj/build.gradle
-
-      - name: Install Android SDK components
-        run: |
-          set -e
-          SM="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SM" --licenses >/dev/null || true
-          install_part() {
-            part="$1"
-            for attempt in 1 2 3; do
-              if "$SM" --install "$part"; then return 0; fi
-              sleep 10
-            done
-            echo "could not install $part"
-            exit 1
-          }
-          install_part "platforms;android-${COMPILE_SDK}"
-          install_part "build-tools;${BUILD_TOOLS}"
-          install_part "ndk;${NDK_VERSION}"
-          install_part "cmake;${CMAKE_VERSION}"
-
-      - name: Limit ABI to matrix cell
-        run: |
-          set -e
-          python3 -c "
-          from pathlib import Path
-          import re
-          p = Path('TMessagesProj_App/build.gradle')
-          t = p.read_text()
-          abi = '''${{ matrix.abi }}'''
-          t2 = re.sub(r'abiFilters\s+\"[^\"]+\"(?:\s*,\s*\"[^\"]+\")*', 'abiFilters \"' + abi + '\"', t)
-          p.write_text(t2)
-          print('abi filters set to', abi)
-          "
-
-      - name: Build release APK
+          set -euo pipefail
+          [[ "$TG_API_ID" =~ ^[0-9]+$ && "$TG_API_HASH" =~ ^[0-9a-fA-F]{32}$ ]]
+          grep -qx 'APP_PACKAGE=com.xtel.app' gradle.properties
+          while IFS= read -r -d '' f; do grep -q 'com.xtel.app' "$f"; done < <(find . -name google-services.json -print0)
+          f=TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
+          sed -i -E "s/(APP_ID[[:space:]]*=[[:space:]]*)[0-9]+/\1${TG_API_ID}/;s/(APP_HASH[[:space:]]*=[[:space:]]*)\"[^\"]*\"/\1\"${TG_API_HASH}\"/" "$f"
+          grep -qE "APP_ID[[:space:]]*=[[:space:]]*${TG_API_ID}[[:space:]]*;" "$f"
+          grep -qE "APP_HASH[[:space:]]*=[[:space:]]*\"${TG_API_HASH}\"" "$f"
+          sed -i "s/version '3.10.2'/version '3.22.1'/" TMessagesProj/build.gradle
+          grep -q "version '3.22.1'" TMessagesProj/build.gradle
+          python3 - <<'PY'
+          import os,re,pathlib
+          p=pathlib.Path('TMessagesProj_App/build.gradle')
+          text,n=re.subn(r'abiFilters\s+"[^"]+"(?:\s*,\s*"[^"]+")*','abiFilters "'+os.environ['MATRIX_ABI']+'"',p.read_text())
+          if not n: raise SystemExit('No ABI filter found')
+          p.write_text(text)
+          PY
+      - name: Build APK
         run: |
           set -euo pipefail
           chmod +x gradlew
-          ./gradlew --no-daemon \
-            ":TMessagesProj_App:assembleAfatRelease" \
-            "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g" \
-            --stacktrace 2>&1 | tee "gradle-${{ matrix.abi }}.log"
-
-      - name: Upload gradle log on failure
-        if: failure()
+          ./gradlew --no-daemon :TMessagesProj_App:assembleAfatRelease '-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g' --stacktrace 2>&1 | tee gradle.log
+      - if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: gradle-log-${{ matrix.abi }}
-          path: gradle-${{ matrix.abi }}.log
+          path: gradle.log
           if-no-files-found: ignore
-
-      - name: Collect APK
+      - name: Sign exact variant
+        env:
+          KEY_B64: ${{ secrets.XTEL_KEYSTORE_B64 }}
+          KEY_PASS: ${{ secrets.XTEL_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.XTEL_KEY_ALIAS }}
         run: |
           set -euo pipefail
-          mkdir -p out signed
-          find . -type f -name '*.apk' -not -path '*/intermediates/*' -printf '%s %p\n' | sort -n | tee apks-report.txt
-          APK=$(awk '{print $2}' apks-report.txt | grep -E '/outputs/apk/' | tail -1)
-          test -n "$APK"
-          cp "$APK" "out/Xtel-${{ matrix.abi }}-unsigned.apk"
-
-      - name: Sign APK
-        run: |
-          set -euo pipefail
-          BT=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -n1)
-          echo "$XTEL_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/xtel.jks"
-          chmod 600 "$RUNNER_TEMP/xtel.jks"
-          "$BT/zipalign" -f -p 4 "out/Xtel-${{ matrix.abi }}-unsigned.apk" "$RUNNER_TEMP/aligned.apk"
-          "$BT/apksigner" sign \
-            --ks "$RUNNER_TEMP/xtel.jks" \
-            --ks-pass "pass:${XTEL_KEYSTORE_PASS}" \
-            --key-pass "pass:${XTEL_KEYSTORE_PASS}" \
-            --ks-key-alias "${XTEL_KEY_ALIAS}" \
-            --out "signed/Xtel-${{ matrix.abi }}.apk" \
-            "$RUNNER_TEMP/aligned.apk"
-          "$BT/apksigner" verify "signed/Xtel-${{ matrix.abi }}.apk"
-          "$BT/aapt2" dump badging "signed/Xtel-${{ matrix.abi }}.apk" | tee badging.txt
-          grep -q "name='com.xtel.app'" badging.txt
-          if "$BT/aapt2" dump xmltree --file AndroidManifest.xml "signed/Xtel-${{ matrix.abi }}.apk" | grep -qi testOnly; then
-            echo "testOnly present"
-            exit 1
-          fi
-          rm -f "$RUNNER_TEMP/xtel.jks" "$RUNNER_TEMP/aligned.apk"
-
-      - name: Upload signed APK
-        uses: actions/upload-artifact@v4
+          mapfile -d '' files < <(find TMessagesProj_App/build/outputs/apk -ipath '*/afat/release/*.apk' -print0)
+          [[ ${#files[@]} == 1 ]]
+          bt="$ANDROID_SDK_ROOT/build-tools/34.0.0"
+          tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+          printf %s "$KEY_B64" | base64 -d > "$tmp/key"
+          mkdir -p signed
+          out="signed/Xtel-$MATRIX_ABI.apk"
+          "$bt/zipalign" -f -p 4 "${files[0]}" "$tmp/aligned.apk"
+          "$bt/apksigner" sign --ks "$tmp/key" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEY_PASS --key-pass env:KEY_PASS --out "$out" "$tmp/aligned.apk"
+          "$bt/aapt2" dump xmltree --file AndroidManifest.xml "$out" > "$tmp/manifest"
+          if grep -qi testOnly "$tmp/manifest"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
         with:
           name: Xtel-release-apk-${{ matrix.abi }}
-          path: signed/Xtel-${{ matrix.abi }}.apk
-
-      - name: Upload R8 mapping if present
-        uses: actions/upload-artifact@v4
+          path: signed/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
         with:
           name: mapping-${{ matrix.abi }}
-          path: "**/mapping.txt"
+          path: '**/mapping.txt'
           if-no-files-found: ignore
-
   publish:
-    name: Publish M0
     needs: build
-    if: needs.build.result == 'success'
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           pattern: Xtel-release-apk-*
           merge-multiple: true
           path: apks
-      - name: Create release xtel-m0
+      - name: Verify release pair before publication
+        run: |
+          set -euo pipefail
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install 'build-tools;34.0.0'
+          bash Tools/verify-m0-pair.sh apks | tee SHA256SUMS
+      - name: Publish verified pair without replacing an existing release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          ls -lh apks
-          test -f apks/Xtel-arm64-v8a.apk
-          test -f apks/Xtel-armeabi-v7a.apk
-          notes=$(mktemp)
-          {
-            echo "Xtel M0 — clean Telegram base"
-            echo ""
-            echo "Upstream: release-11.4.2-5469 (fb2e545101f41303f1e2712de2e7611a9335f1c3)"
-            echo "Package: com.xtel.app"
-            echo "No feature UI beyond stock Telegram."
-          } > "$notes"
-          gh release delete xtel-m0 --yes 2>/dev/null || true
-          gh release create xtel-m0 apks/*.apk \
-            --title "Xtel M0" \
-            --notes-file "$notes"
+          if [[ -n $(git ls-remote --exit-code --tags origin refs/tags/xtel-m0 || true) ]]; then echo 'Release tag already exists'; exit 1; fi
+          gh release create xtel-m0 apks/Xtel-arm64-v8a.apk apks/Xtel-armeabi-v7a.apk SHA256SUMS --target "$GITHUB_SHA" --title 'Xtel M0' --notes 'Clean Telegram base. Both signed APKs validated before publication.'
