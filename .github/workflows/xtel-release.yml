@@ -3,7 +3,12 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/xtel-release.yml]
+    paths:
+      - '.github/workflows/xtel-release.yml'
+      - 'TMessagesProj/build.gradle'
+      - 'TMessagesProj_App/build.gradle'
+      - 'build.gradle'
+      - 'gradle.properties'
 permissions:
   contents: read
 concurrency:
