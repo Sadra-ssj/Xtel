@@ -9,6 +9,7 @@ on:
       - 'TMessagesProj_App/build.gradle'
       - 'build.gradle'
       - 'gradle.properties'
+      - 'xtel/**'
 permissions:
   contents: read
 concurrency:
@@ -58,10 +59,12 @@ jobs:
           python3 - <<'PY'
           import os,re,pathlib
           p=pathlib.Path('TMessagesProj_App/build.gradle')
-          text,n=re.subn(r'abiFilters\s+"[^"]+"(?:\s*,\s*"[^"]+")*','abiFilters "'+os.environ['MATRIX_ABI']+'"',p.read_text())
+          text,n=re.subn(r'abiFilters\s+\"[^\"]+\"(?:\s*,\s*\"[^\"]+\")*','abiFilters \"'+os.environ['MATRIX_ABI']+'\"',p.read_text())
           if not n: raise SystemExit('No ABI filter found')
           p.write_text(text)
           PY
+      - name: Xtel patches
+        run: python3 xtel/patches/apply_all.py
       - name: Build APK
         run: |
           set -euo pipefail
