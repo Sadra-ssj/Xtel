@@ -4,12 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/xtel-release.yml'
+      - 'xtel/RELEASE_TRIGGER'
       - 'TMessagesProj/build.gradle'
       - 'TMessagesProj_App/build.gradle'
       - 'build.gradle'
       - 'gradle.properties'
-      - 'xtel/**'
 permissions:
   contents: read
 concurrency:
