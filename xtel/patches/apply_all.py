@@ -88,3 +88,7 @@ if ab:
    f.write_text(t2[:idx]+helper+'\n    '+t2[idx:]);print('ACTIONBAR_CENTRAL_OK',1)
   else:print('ACTIONBAR_CENTRAL_FAIL',1)
  else:print('ACTIONBAR_CENTRAL_OK',0)
+import subprocess, sys
+for _s in ['patch_dialogs_title.py','gen_icons.py','gen_vectors.py']:
+    print('==',_s)
+    subprocess.run([sys.executable,'xtel/patches/'+_s],check=True)
