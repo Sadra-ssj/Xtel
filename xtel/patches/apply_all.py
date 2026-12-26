@@ -42,23 +42,49 @@ for f in R('.').rglob('strings.xml'):
  t2=re.sub(r'(<string[^>]*name="AppName(?:Beta)?"[^>]*>)[^<]*(</string>)',r'\1Xtel\2',t)
  if t2!=t:f.write_text(t2);n+=1
 print('APPNAME_FIXED',n)
-da=list(R('TMessagesProj/src/main/java').rglob('DialogsActivity.java'))
-if da:
- f=da[0];t=f.read_text()
- t2=re.sub(r'actionBar\.setTitle\((?:getString|LocaleController\.getString)\(R\.string\.AppName\), statusDrawable\);','__XTEL_APPNAME__',t)
- if '__XTEL_APPNAME__' not in t2:print('APPNAME_ANCHOR_MISSING')
- t2=re.sub(r'(actionBar\.setTitle\([^;]*\);)',r'\1 actionBar.setTitleTypeface(null);',t2)
- rep='actionBar.setTitle("Xtel", statusDrawable); try{actionBar.setTitleTypeface(androidx.core.content.res.ResourcesCompat.getFont(org.telegram.messenger.ApplicationLoader.applicationContext, org.telegram.messenger.R.font.special_elite));}catch(Throwable ignored){}'
- t2=t2.replace('__XTEL_APPNAME__',rep)
- if t2!=t:f.write_text(t2);print('DIALOGS_PATCHED',1)
- else:print('DIALOGS_PATCHED',0)
 ab=list(R('TMessagesProj/src/main/java').rglob('ActionBar.java'))
 if ab:
  f=ab[0];t=f.read_text()
- if 'setTitleTypeface' not in t:
-  m=re.search(r'public void setTitle\s*\(',t)
-  if m:
-   meth='public void setTitleTypeface(android.graphics.Typeface tf){if(titleTextView[0]!=null){titleTextView[0].setTypeface(tf);if(tf!=null){android.text.SpannableString ss=new android.text.SpannableString("Xtel");ss.setSpan(new android.text.style.RelativeSizeSpan(0.5f),1,4,android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);titleTextView[0].setText(ss);}}if(titleTextView[1]!=null){titleTextView[1].setTypeface(tf);if(tf!=null){android.text.SpannableString ss=new android.text.SpannableString("Xtel");ss.setSpan(new android.text.style.RelativeSizeSpan(0.5f),1,4,android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);titleTextView[1].setText(ss);}}}\n'
-   t=t[:m.start()]+meth+t[m.start():];f.write_text(t);print('ACTIONBAR_OK',1)
-  else:print('ACTIONBAR_MISS',1)
- else:print('ACTIONBAR_OK',0)
+ if 'applyXtelTitleTypeface' not in t:
+  helper='''
+    private android.graphics.Typeface xtelDefaultTitleTypeface = android.graphics.Typeface.DEFAULT_BOLD;
+    private android.graphics.Typeface xtelWordmarkTypeface;
+    private boolean xtelWordmarkInit;
+    private void applyXtelTitleTypeface(CharSequence xtelTitle) {
+        boolean xtelIsXtel = xtelTitle != null && "Xtel".contentEquals(xtelTitle.toString().trim());
+        if (xtelIsXtel && !xtelWordmarkInit) {
+            xtelWordmarkInit = true;
+            try {
+                xtelWordmarkTypeface = androidx.core.content.res.ResourcesCompat.getFont(
+                    org.telegram.messenger.ApplicationLoader.applicationContext,
+                    org.telegram.messenger.R.font.special_elite);
+            } catch (Throwable xtelErr) { xtelWordmarkTypeface = null; }
+        }
+        for (int xtelI = 0; xtelI < 2; xtelI++) {
+            if (titleTextView[xtelI] == null) continue;
+            if (xtelIsXtel) {
+                titleTextView[xtelI].setTag("xtel_wordmark");
+                titleTextView[xtelI].setTypeface(xtelWordmarkTypeface != null ? xtelWordmarkTypeface : xtelDefaultTitleTypeface);
+                final org.telegram.ui.ActionBar.SimpleTextView xtelTv = titleTextView[xtelI];
+                xtelTv.post(new Runnable() {
+                    @Override public void run() {
+                        if ("xtel_wordmark".equals(xtelTv.getTag())) {
+                            android.text.SpannableString xtelSs = new android.text.SpannableString("Xtel");
+                            xtelSs.setSpan(new android.text.style.RelativeSizeSpan(0.52f), 1, 4, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                            xtelTv.setText(xtelSs);
+                        }
+                    }
+                });
+            } else {
+                titleTextView[xtelI].setTag(null);
+                titleTextView[xtelI].setTypeface(xtelDefaultTitleTypeface);
+            }
+        }
+    }
+'''
+  t2=re.sub(r'(public\s+void\s+setTitle\s*\([^)]*CharSequence\s+(\w+)[^)]*\)\s*\{)',lambda m:m.group(1)+' applyXtelTitleTypeface('+m.group(2)+');',t)
+  idx=t2.find('public void setTitle(')
+  if idx!=-1 and 'applyXtelTitleTypeface' in t2:
+   f.write_text(t2[:idx]+helper+'\n    '+t2[idx:]);print('ACTIONBAR_CENTRAL_OK',1)
+  else:print('ACTIONBAR_CENTRAL_FAIL',1)
+ else:print('ACTIONBAR_CENTRAL_OK',0)
