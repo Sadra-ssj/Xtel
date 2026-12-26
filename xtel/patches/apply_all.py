@@ -93,3 +93,4 @@ for _s in ['patch_dialogs_title.py','gen_icons.py','gen_vectors.py','patch_wordm
     print('==',_s)
     subprocess.run([sys.executable,'xtel/patches/'+_s],check=True)
 subprocess.run([sys.executable,'xtel/patches/diag_e3.py'],check=True)
+subprocess.run([sys.executable,'xtel/patches/patch_splash_v21.py'],check=True)
