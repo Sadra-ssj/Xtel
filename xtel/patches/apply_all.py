@@ -89,12 +89,11 @@ if ab:
   else:print('ACTIONBAR_CENTRAL_FAIL',1)
  else:print('ACTIONBAR_CENTRAL_OK',0)
 import subprocess, sys
-for _s in ['patch_dialogs_title.py','gen_icons.py','gen_vectors.py','patch_wordmark.py']:
+for _s in ['patch_dialogs_title.py','gen_vectors.py','gen_icons.py','patch_wordmark.py']:
     print('==',_s)
     subprocess.run([sys.executable,'xtel/patches/'+_s],check=True)
 subprocess.run([sys.executable,'xtel/patches/diag_e3.py'],check=True)
 subprocess.run([sys.executable,'xtel/patches/patch_splash_v21.py'],check=True)
-subprocess.run([sys.executable,'xtel/patches/patch_story_hide.py'],check=True)
 import pathlib as _gP, re as _gRe
 _gA = list(_gP.Path('TMessagesProj/src/main/java').rglob('ActionBar.java'))
 if _gA:
