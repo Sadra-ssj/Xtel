@@ -95,3 +95,11 @@ for _s in ['patch_dialogs_title.py','gen_icons.py','gen_vectors.py','patch_wordm
 subprocess.run([sys.executable,'xtel/patches/diag_e3.py'],check=True)
 subprocess.run([sys.executable,'xtel/patches/patch_splash_v21.py'],check=True)
 subprocess.run([sys.executable,'xtel/patches/patch_story_hide.py'],check=True)
+import pathlib as _gP, re as _gRe
+_gA = list(_gP.Path('TMessagesProj/src/main/java').rglob('ActionBar.java'))
+if _gA:
+    _gT = _gA[0].read_text()
+    for _gPat in [r'titleTextView\[[^\]]+\]\.getTypeface\s*\(']:
+        if _gRe.search(_gPat, _gT):
+            raise SystemExit(f'GUARD_FAIL: {_gPat}')
+print('GUARD_ACTIONBAR_OK')
