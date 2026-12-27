@@ -102,3 +102,5 @@ if _gA:
         if _gRe.search(_gPat, _gT):
             raise SystemExit(f'GUARD_FAIL: {_gPat}')
 print('GUARD_ACTIONBAR_OK')
+import subprocess, sys
+subprocess.run([sys.executable, 'xtel/patches/diag_e8.py'], check=True)
