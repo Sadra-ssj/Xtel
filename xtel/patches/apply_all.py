@@ -89,7 +89,7 @@ if ab:
   else:print('ACTIONBAR_CENTRAL_FAIL',1)
  else:print('ACTIONBAR_CENTRAL_OK',0)
 import subprocess, sys
-for _s in ['patch_dialogs_title.py','gen_vectors.py','gen_icons.py','patch_wordmark.py']:
+for _s in ['patch_dialogs_title.py','gen_vectors.py','gen_icons.py','patch_wordmark.py','patch_wordmark_v3.py']:
     print('==',_s)
     subprocess.run([sys.executable,'xtel/patches/'+_s],check=True)
 subprocess.run([sys.executable,'xtel/patches/diag_e3.py'],check=True)
