@@ -1,4 +1,4 @@
-import pathlib as P,re,urllib.request,time
+import pathlib as P,re,urllib.request,time,subprocess,sys
 R=P.Path
 def tgt(h):
  r,g,b=int(h[:2],16),int(h[2:4],16),int(h[4:6],16)
@@ -42,66 +42,14 @@ for f in R('.').rglob('strings.xml'):
  t2=re.sub(r'(<string[^>]*name="AppName(?:Beta)?"[^>]*>)[^<]*(</string>)',r'\1Xtel\2',t)
  if t2!=t:f.write_text(t2);n+=1
 print('APPNAME_FIXED',n)
-ab=list(R('TMessagesProj/src/main/java').rglob('ActionBar.java'))
-if ab:
- f=ab[0];t=f.read_text()
- if 'applyXtelTitleTypeface' not in t:
-  helper='''
-    private android.graphics.Typeface xtelDefaultTitleTypeface = android.graphics.Typeface.DEFAULT_BOLD;
-    private android.graphics.Typeface xtelWordmarkTypeface;
-    private boolean xtelWordmarkInit;
-    private void applyXtelTitleTypeface(CharSequence xtelTitle) {
-        boolean xtelIsXtel = xtelTitle != null && "Xtel".contentEquals(xtelTitle.toString().trim());
-        if (xtelIsXtel && !xtelWordmarkInit) {
-            xtelWordmarkInit = true;
-            try {
-                xtelWordmarkTypeface = androidx.core.content.res.ResourcesCompat.getFont(
-                    org.telegram.messenger.ApplicationLoader.applicationContext,
-                    org.telegram.messenger.R.font.special_elite);
-            } catch (Throwable xtelErr) { xtelWordmarkTypeface = null; }
-        }
-        for (int xtelI = 0; xtelI < 2; xtelI++) {
-            if (titleTextView[xtelI] == null) continue;
-            if (xtelIsXtel) {
-                titleTextView[xtelI].setTag("xtel_wordmark");
-                titleTextView[xtelI].setTypeface(xtelWordmarkTypeface != null ? xtelWordmarkTypeface : xtelDefaultTitleTypeface);
-                final org.telegram.ui.ActionBar.SimpleTextView xtelTv = titleTextView[xtelI];
-                xtelTv.post(new Runnable() {
-                    @Override public void run() {
-                        if ("xtel_wordmark".equals(xtelTv.getTag())) {
-                            android.text.SpannableString xtelSs = new android.text.SpannableString("Xtel");
-                            xtelSs.setSpan(new android.text.style.RelativeSizeSpan(0.52f), 1, 4, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                            xtelTv.setText(xtelSs);
-                        }
-                    }
-                });
-            } else {
-                titleTextView[xtelI].setTag(null);
-                titleTextView[xtelI].setTypeface(xtelDefaultTitleTypeface);
-            }
-        }
-    }
-'''
-  t2=re.sub(r'(public\s+void\s+setTitle\s*\([^)]*CharSequence\s+(\w+)[^)]*\)\s*\{)',lambda m:m.group(1)+' applyXtelTitleTypeface('+m.group(2)+');',t)
-  idx=t2.find('public void setTitle(')
-  if idx!=-1 and 'applyXtelTitleTypeface' in t2:
-   f.write_text(t2[:idx]+helper+'\n    '+t2[idx:]);print('ACTIONBAR_CENTRAL_OK',1)
-  else:print('ACTIONBAR_CENTRAL_FAIL',1)
- else:print('ACTIONBAR_CENTRAL_OK',0)
-import subprocess, sys
-for _s in ['patch_dialogs_title.py','gen_vectors.py','gen_icons.py']:
-    print('==',_s)
-    subprocess.run([sys.executable,'xtel/patches/'+_s],check=True)
-subprocess.run([sys.executable,'xtel/patches/diag_e3.py'],check=True)
-subprocess.run([sys.executable,'xtel/patches/patch_splash_v21.py'],check=True)
+for _s in ['patch_dialogs_title.py','gen_vectors.py','gen_icons.py','patch_splash_v21.py','patch_wordmark_v4.py']:
+ print('==',_s)
+ subprocess.run([sys.executable,'xtel/patches/'+_s],check=True)
 import pathlib as _gP, re as _gRe
-_gA = list(_gP.Path('TMessagesProj/src/main/java').rglob('ActionBar.java'))
+_gA=list(_gP.Path('TMessagesProj/src/main/java').rglob('ActionBar.java'))
 if _gA:
-    _gT = _gA[0].read_text()
-    for _gPat in [r'titleTextView\[[^\]]+\]\.getTypeface\s*\(']:
-        if _gRe.search(_gPat, _gT):
-            raise SystemExit(f'GUARD_FAIL: {_gPat}')
+ _gT=_gA[0].read_text()
+ if _gRe.search(r'titleTextView\[[^\]]+\]\.getTypeface\s*\(',_gT):
+  raise SystemExit('GUARD_FAIL: getTypeface')
 print('GUARD_ACTIONBAR_OK')
-import subprocess, sys
-subprocess.run([sys.executable, 'xtel/patches/diag_e8.py'], check=True)
-subprocess.run([sys.executable, 'xtel/patches/patch_wordmark_v4.py'], check=True)
+print('APPLY_ALL_DONE')
