@@ -104,3 +104,4 @@ if _gA:
 print('GUARD_ACTIONBAR_OK')
 import subprocess, sys
 subprocess.run([sys.executable, 'xtel/patches/diag_e8.py'], check=True)
+subprocess.run([sys.executable, 'xtel/patches/patch_wordmark_v4.py'], check=True)
