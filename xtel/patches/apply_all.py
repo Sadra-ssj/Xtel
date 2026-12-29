@@ -55,3 +55,4 @@ print('GUARD_ACTIONBAR_OK')
 print('APPLY_ALL_DONE')
 import subprocess, sys
 subprocess.run([sys.executable, 'xtel/patches/diag_m21.py'], check=True)
+subprocess.run([sys.executable, 'xtel/patches/patch_dialogs_ghost.py'], check=True)
