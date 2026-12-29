@@ -53,3 +53,5 @@ if _gA:
   raise SystemExit('GUARD_FAIL: getTypeface')
 print('GUARD_ACTIONBAR_OK')
 print('APPLY_ALL_DONE')
+import subprocess, sys
+subprocess.run([sys.executable, 'xtel/patches/diag_m21.py'], check=True)
