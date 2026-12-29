@@ -45,6 +45,7 @@ print('APPNAME_FIXED',n)
 for _s in ['patch_dialogs_title.py','gen_vectors.py','gen_icons.py','patch_splash_v21.py','patch_wordmark_v4.py']:
  print('==',_s)
  subprocess.run([sys.executable,'xtel/patches/'+_s],check=True)
+subprocess.run([sys.executable,'xtel/patches/gen_all_launcher_icons.py'],check=True)
 import pathlib as _gP, re as _gRe
 _gA=list(_gP.Path('TMessagesProj/src/main/java').rglob('ActionBar.java'))
 if _gA:
