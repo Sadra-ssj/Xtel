@@ -57,3 +57,4 @@ import subprocess, sys
 subprocess.run([sys.executable, 'xtel/patches/diag_m21.py'], check=True)
 subprocess.run([sys.executable, 'xtel/patches/patch_dialogs_ghost.py'], check=True)
 subprocess.run([sys.executable, 'xtel/patches/patch_dialogs_ghost_v2.py'], check=True)
+subprocess.run([sys.executable, 'xtel/patches/patch_ghost_eyes.py'], check=True)
