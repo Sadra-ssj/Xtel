@@ -11,6 +11,12 @@ if not (p/'special_elite.ttf').exists():
   except:time.sleep(2)
  if d:(p/'special_elite.ttf').write_bytes(d);print('FONT_OK',len(d))
  else:print('FONT_FAIL')
+_fp = p/'special_elite.ttf'
+if _fp.exists():
+ _b = _fp.read_bytes()[:4]
+ print('FONT_MAGIC', _b.hex())
+ if _b not in (b'\x00\x01\x00\x00', b'true', b'OTTO', b'ttcf'):
+  raise SystemExit('FONT_BAD_MAGIC: ' + _b.hex())
 c=R('TMessagesProj/src/main/res/values/colors.xml');t=c.read_text()
 if 'xtel_pink' not in t:c.write_text(t.replace('</resources>','    <color name="xtel_pink">#E91E78</color>\n</resources>'))
 J=R('TMessagesProj/src/main/java/org/telegram/ui')
@@ -61,3 +67,4 @@ subprocess.run([sys.executable, 'xtel/patches/patch_ghost_eyes.py'], check=True)
 subprocess.run([sys.executable, 'xtel/patches/diag_m22.py'], check=True)
 subprocess.run([sys.executable, 'xtel/patches/diag_tab.py'], check=True)
 subprocess.run([sys.executable, 'xtel/patches/patch_capsule_tabs.py'], check=True)
+subprocess.run([sys.executable, 'xtel/patches/patch_font_diag.py'], check=True)
