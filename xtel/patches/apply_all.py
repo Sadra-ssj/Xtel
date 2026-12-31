@@ -60,3 +60,4 @@ subprocess.run([sys.executable, 'xtel/patches/patch_dialogs_ghost_v2.py'], check
 subprocess.run([sys.executable, 'xtel/patches/patch_ghost_eyes.py'], check=True)
 subprocess.run([sys.executable, 'xtel/patches/diag_m22.py'], check=True)
 subprocess.run([sys.executable, 'xtel/patches/diag_tab.py'], check=True)
+subprocess.run([sys.executable, 'xtel/patches/patch_capsule_tabs.py'], check=True)
