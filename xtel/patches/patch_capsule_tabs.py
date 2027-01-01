@@ -13,11 +13,11 @@ print('CAPSULE_ALL_DLG_OK')
 
 old_f = 'filterTabsView.addTab(a, filters.get(a).localId, filters.get(a).name, false, filters.get(a).locked);'
 new_f = ('filterTabsView.addTab(a, filters.get(a).localId, ('
-         'filters.get(a).isBots() ? "\\uD83E\\uDD16" : '
-         'filters.get(a).isChannels() ? "\\uD83D\\uDCE2" : '
-         'filters.get(a).isGroups() ? "\\uD83D\\uDC65" : '
-         'filters.get(a).isFavourites() ? "\\u2B50" : '
-         'filters.get(a).isContacts() ? "\\uD83D\\uDC64" : '
+         'filters.get(a).includeBots ? "\\uD83E\\uDD16" : '
+         'filters.get(a).includeChannels ? "\\uD83D\\uDCE2" : '
+         'filters.get(a).includeGroups ? "\\uD83D\\uDC65" : '
+         'false ? "\\u2B50" : '
+         'filters.get(a).includeContacts ? "\\uD83D\\uDC64" : '
          '"\\uD83D\\uDCC1"), '
          'false, filters.get(a).locked);')
 
@@ -42,3 +42,25 @@ FT.write_text(ftt, encoding='utf-8')
 print(f'CAPSULE_FT_OK short={c1} all={c2}')
 
 print('CAPSULE_OK')
+
+import pathlib as _cpP
+import re as _cpRe
+_cpFound = False
+_cpFields = []
+for _cpF in _cpP.Path('.').rglob('*.java'):
+    try:
+        _cpT = _cpF.read_text(errors='ignore')
+        if 'class DialogFilter' in _cpT and 'includeBots' in _cpT:
+            _cpFound = True
+            _cpFields = _cpRe.findall(r'public\s+(?:boolean|int|Boolean)\s+((?:include|is|has|exclude)\w+)\s*;', _cpT)
+            print('DF_FIELDS_CLASS_IN', str(_cpF))
+            print('DF_FIELDS_LIST', sorted(set(_cpFields))[:50])
+            break
+    except: pass
+if not _cpFound:
+    print('DF_FIELDS_NOT_FOUND')
+    raise SystemExit('DF_FIELDS_NOT_FOUND')
+if 'includeBots' not in _cpFields or 'includeChannels' not in _cpFields or 'includeGroups' not in _cpFields:
+    print('DF_FIELDS_MISSING_NEEDED')
+    raise SystemExit('DF_FIELDS_MISSING_NEEDED')
+print('DF_FIELDS_VERIFIED')
